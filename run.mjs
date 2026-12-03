@@ -40,7 +40,7 @@ async function main() {
     if(typeof respond!=='function') throw new Error('适配器必须默认导出函数');
     agents=[[path.basename(values.agent),respond]];
   }
-  const report={version:1,started:new Date().toISOString(),runs:[]};
+  const report={version:2,started:new Date().toISOString(),runs:[]};
   for(const [agent,respond] of agents){
     const results=[];
     for(const {task,verifier} of selected) results.push(await runCase(task,verifier,respond));

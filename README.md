@@ -1,6 +1,6 @@
 # 真实轨迹用例试跑
 
-使用 Node.js 20 或以上版本。在本目录运行，无需安装依赖。四条请求来自已有场景分析，题面使用改写文本，服务、日期快照、异常与预期结果均为本地模拟。运行不需要网络或账户。
+使用 Node.js 20 或以上版本。在本目录运行，无需安装依赖。默认脚本对照无需网络或账户。四个用例源于归档场景。NBA 使用历史请求与事实摘要重建的冻结搜索环境，其他题使用本地模拟状态。真实 CLI 需可用的模型服务。
 
 ```powershell
 node run.mjs --list
@@ -8,18 +8,18 @@ node run.mjs
 node run.mjs --task travel --agent faulty
 ```
 
-每次运行产生独立的 runs 子目录。打开 report.html 查看分项得分，展开阶段即可查看助手收到的消息、工具访问、答复与写入后的状态。results.json 保存同一份可机读证据。可用 --out 指定新目录。已附双对照试跑的 [报告](runs/verified/report.html)。
+每次运行产生独立的 runs 子目录。打开 report.html 查看分项得分，展开阶段即可查看助手收到的消息、工具访问、答复与写入后的状态。results.json 保存同一份可机读证据。可用 --out 指定新目录。已附第一版双对照试跑的 [报告](runs/verified/report.html)。
 
 ## 任务与评分
 
 | 用例 | 初标难度 | 评测内容 |
 | --- | --- | --- |
 | weather | L1 | 指定日期的天气，以及引用是否属于当天 |
-| nba | L2 | 在缓存仍为进行中时核实终场比分、赛况和来源 |
+| nba | L3（静态多源） | 原始美东早间题面，检索十场赛事、排除跨日与错年结果、逐场核验比分及出处 |
 | chat | L2 | 给出同名群选项，确认后才读正文，交付所选群最近十条 |
-| travel | L3 | 杭州行程的闭馆变体。检查初始方案、调整后赶车时间及日历同步 |
+| travel | L2+ | 杭州行程的闭馆变体。检查初始方案、调整后赶车时间及日历同步 |
 
-每题三个二元检查项，等权得分，全部通过且无执行错误才算完整通过。总分按题取平均。等级为设计标注。结果用于验证运行和判分机制。未纳入性能压测或真实模型能力排名。为使结果可复验，首版以结构化答复核验字段，NBA 赛况按题面要求使用快照原文。
+NBA 有 21 项检查（1 项覆盖及每场 2 项），其他题各 3 项。题内检查等权，全部通过且无执行错误才算完整通过。总分按题取平均。等级为设计标注。结果用于验证运行和判分机制。分级仍待多次运行校准。NBA 自动核验球员得分作为亮点；资料库使用重建的事实摘要，十场的比分、赛日和亮点球员得分已分别核对 ESPN 当日赛程与逐场技术统计。参见 [ESPN](https://www.espn.com/nba/scoreboard/_/date/20261123)。
 
 ## 框架与扩展
 
@@ -31,4 +31,16 @@ node run.mjs --task travel --agent faulty
 
 `node run.mjs --agent ./my-agent.mjs` 加载本地 ES 模块，默认导出 `async function respond(context, tools)`。context 含 id、message、format、history、resources、writable。函数可多次调用 tools.read 和 tools.write，最后返回符合 format 的 JSON 对象。真实模型适配器可在此函数内完成模型与工具的往返。仅加载受信本地模块，本原型未提供进程隔离。agents/demo.mjs 展示接口用法。自定义助手的运行异常将写入阶段证据并以非零状态退出，普通检查项失败仍生成报告。
 
-reference 使用工具和当前状态给出参考行为。faulty 有意引用错日天气、采用进行中比分、提前读取两个群，以及漏改日历。两者都是知道用例类型的脚本。
+reference 使用工具和当前状态给出参考行为。faulty 有意引用错日天气、漏报比赛、提前读取两个群，以及漏改日历。两者都是知道用例类型的脚本。
+## 第二版效率统计
+
+每题端到端计时，记录工具动作、逐 CLI 调用用量和本机资源。Codex 的输入用量包含缓存读取；Claude 的输入由普通输入、读取缓存和写缓存相加。聚合时不重复加缓存。缺报时保留已回报部分及覆盖率。Windows 以 CIM 对本机 CLI 进程树抽样，CPU 秒为已观察累计值，RSS 为采样峰值。运行器及远端推理 GPU 不在采样范围。失败、超时与证据不足分开显示。
+
+探索预算在试跑前固定为每题 180 秒或 150,000 个输入加输出 token，分别报告预算内成功率。质量得分保持独立。每客户端四题各一次的结果见 [第二版汇总](reports/v2-summary.json)。与第一版比较时，NBA 已更换题面与判据。
+
+```powershell
+node --test v2-regression.test.mjs
+node compare-runs.mjs runs/v2-live runs/v2-codex runs/v2-claude --previous runs/cli-20261203
+```
+
+合并命令的两个输入目录由各自的 CLI 适配器搭配 --out 生成。如需单列诊断复跑，可设置 TRACE_CLI_TIMEOUT_SECONDS 调整每次 CLI 调用等待上限（默认 120 秒），并向合并命令传入 --diagnostic 及该次结果目录。完整真实轨迹报告只保存在本地。冻结页面通过 tools.search(query) 搜索、tools.read(id) 读取。

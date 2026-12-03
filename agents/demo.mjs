@@ -12,10 +12,15 @@ function run(ctx, tools, faulty) {
       return {...row, source: faulty ? forecasts.find(item => item.date !== row.date).source : row.source};
     }
     case 'nba': {
-      const cached = read('cache');
-      const game = !faulty && cached.status !== '终场' ? read('official') : cached;
-      return {home: game.home, away: game.away, score: game.score, date: game.date,
-        source: game.source, highlight: game.highlight ?? '第四节仍领先。'};
+      if(faulty)return {games:[]};
+      const games=[];
+      for(const hit of tools.search('NBA').filter(x=>x.id.startsWith('g'))){
+        const {text}=read(hit.id);
+        const m=text.match(/\(([A-Z]+)\) (\d+), [^.]+?\(([A-Z]+)\) (\d+)\. (.+?) scored (\d+) points/);
+        games.push({date:'2026-11-23',winner:m[1],winnerScore:Number(m[2]),loser:m[3],
+          loserScore:Number(m[4]),highlight:m[5]+' scored '+m[6]+' points.',sources:[hit.id]});
+      }
+      return {games};
     }
     case 'chat': {
       const groups = read('groups');

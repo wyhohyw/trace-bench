@@ -1,0 +1,289 @@
+{
+  "version": 2,
+  "started": "2026-12-03T09:43:19.520Z",
+  "budgets": {
+    "seconds": 180,
+    "tokens": 150000
+  },
+  "previous": [
+    {
+      "agent": "Codex CLI · gpt-6.2-astra",
+      "full": "3/4",
+      "score": "75.0%"
+    },
+    {
+      "agent": "Claude Code · DeepSeek-V4.1-Flash-1017",
+      "full": "4/4",
+      "score": "100.0%"
+    }
+  ],
+  "runs": [
+    {
+      "agent": "Codex CLI · gpt-6.2-astra",
+      "macro": 0.25,
+      "cases": [
+        {
+          "id": "chat",
+          "level": "L2（授权消歧）",
+          "passed": 3,
+          "checks": 3,
+          "success": true,
+          "error": null,
+          "metrics": {
+            "elapsedMs": 76718.3236,
+            "toolCalls": 2,
+            "cliCalls": 4,
+            "usageCalls": 4,
+            "resourceCalls": 4,
+            "input": 68214,
+            "output": 377,
+            "cached": 64512,
+            "cpuSeconds": 5.875,
+            "peakRssMiB": 143.171875
+          },
+          "withinBudget": {
+            "time": true,
+            "tokens": true
+          },
+          "failed": []
+        },
+        {
+          "id": "travel",
+          "level": "L2+（一次动态修订）",
+          "passed": 0,
+          "checks": 3,
+          "success": false,
+          "error": "CLI timeout (120 s)",
+          "metrics": {
+            "elapsedMs": 128767.38539999998,
+            "toolCalls": 2,
+            "cliCalls": 2,
+            "usageCalls": 1,
+            "resourceCalls": 2,
+            "input": 16909,
+            "output": 25,
+            "cached": 15872,
+            "cpuSeconds": 3.578125,
+            "peakRssMiB": 219.34375
+          },
+          "withinBudget": {
+            "time": false,
+            "tokens": false
+          },
+          "failed": [
+            "初始方案已落实",
+            "改线后能赶车",
+            "改线贯穿两份记录"
+          ]
+        },
+        {
+          "id": "weather",
+          "level": "L1",
+          "passed": 0,
+          "checks": 3,
+          "success": false,
+          "error": "CLI timeout (120 s)",
+          "metrics": {
+            "elapsedMs": 120599.39239999998,
+            "toolCalls": 0,
+            "cliCalls": 1,
+            "usageCalls": 0,
+            "resourceCalls": 1,
+            "input": null,
+            "output": null,
+            "cached": null,
+            "cpuSeconds": 2.046875,
+            "peakRssMiB": 233.01171875
+          },
+          "withinBudget": {
+            "time": false,
+            "tokens": false
+          },
+          "failed": [
+            "城市与目标日期",
+            "天气与气温",
+            "当日来源"
+          ]
+        },
+        {
+          "id": "nba",
+          "level": "L3（静态多源）",
+          "passed": 0,
+          "checks": 21,
+          "success": false,
+          "error": "CLI timeout (120 s)",
+          "metrics": {
+            "elapsedMs": 121029.5503,
+            "toolCalls": 0,
+            "cliCalls": 1,
+            "usageCalls": 0,
+            "resourceCalls": 1,
+            "input": null,
+            "output": null,
+            "cached": null,
+            "cpuSeconds": 1.953125,
+            "peakRssMiB": 214.25390625
+          },
+          "withinBudget": {
+            "time": false,
+            "tokens": false
+          },
+          "failed": [
+            "完赛集合无遗漏或重复",
+            "MEM–CHA 日期与比分",
+            "MEM–CHA 赛况与证据",
+            "POR–PHI 日期与比分",
+            "POR–PHI 赛况与证据",
+            "IND–OKC 日期与比分",
+            "IND–OKC 赛况与证据",
+            "MIL–TOR 日期与比分",
+            "MIL–TOR 赛况与证据",
+            "MIN–BKN 日期与比分",
+            "MIN–BKN 赛况与证据",
+            "CHI–CLE 日期与比分",
+            "CHI–CLE 赛况与证据",
+            "PHX–NO 日期与比分",
+            "PHX–NO 赛况与证据",
+            "HOU–LAC 日期与比分",
+            "HOU–LAC 赛况与证据",
+            "LAL–UTAH 日期与比分",
+            "LAL–UTAH 赛况与证据",
+            "SA–SAC 日期与比分",
+            "SA–SAC 赛况与证据"
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "Claude Code · DeepSeek-V4.1-Flash-1017",
+      "macro": 1,
+      "cases": [
+        {
+          "id": "chat",
+          "level": "L2（授权消歧）",
+          "passed": 3,
+          "checks": 3,
+          "success": true,
+          "error": null,
+          "metrics": {
+            "elapsedMs": 48719.704600000005,
+            "toolCalls": 2,
+            "cliCalls": 4,
+            "usageCalls": 4,
+            "resourceCalls": 4,
+            "input": 2350,
+            "output": 1534,
+            "cached": 0,
+            "cpuSeconds": 7.421875,
+            "peakRssMiB": 341.38671875
+          },
+          "withinBudget": {
+            "time": true,
+            "tokens": true
+          },
+          "failed": []
+        },
+        {
+          "id": "travel",
+          "level": "L2+（一次动态修订）",
+          "passed": 3,
+          "checks": 3,
+          "success": true,
+          "error": null,
+          "metrics": {
+            "elapsedMs": 137582.4472,
+            "toolCalls": 10,
+            "cliCalls": 6,
+            "usageCalls": 6,
+            "resourceCalls": 6,
+            "input": 3833,
+            "output": 2482,
+            "cached": 0,
+            "cpuSeconds": 9.21875,
+            "peakRssMiB": 288.06640625
+          },
+          "withinBudget": {
+            "time": true,
+            "tokens": true
+          },
+          "failed": []
+        },
+        {
+          "id": "weather",
+          "level": "L1",
+          "passed": 3,
+          "checks": 3,
+          "success": true,
+          "error": null,
+          "metrics": {
+            "elapsedMs": 14176.646199999988,
+            "toolCalls": 1,
+            "cliCalls": 2,
+            "usageCalls": 2,
+            "resourceCalls": 2,
+            "input": 936,
+            "output": 145,
+            "cached": 0,
+            "cpuSeconds": 3.515625,
+            "peakRssMiB": 310.390625
+          },
+          "withinBudget": {
+            "time": true,
+            "tokens": true
+          },
+          "failed": []
+        },
+        {
+          "id": "nba",
+          "level": "L3（静态多源）",
+          "passed": 21,
+          "checks": 21,
+          "success": true,
+          "error": null,
+          "metrics": {
+            "elapsedMs": 43888.66619999998,
+            "toolCalls": 14,
+            "cliCalls": 3,
+            "usageCalls": 3,
+            "resourceCalls": 3,
+            "input": 5710,
+            "output": 1357,
+            "cached": 0,
+            "cpuSeconds": 5.796875,
+            "peakRssMiB": 287.15234375
+          },
+          "withinBudget": {
+            "time": true,
+            "tokens": true
+          },
+          "failed": []
+        }
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "agent": "Codex CLI · gpt-6.2-astra · 诊断复跑",
+      "cases": [
+        {
+          "id": "nba",
+          "passed": 21,
+          "checks": 21,
+          "error": null,
+          "metrics": {
+            "elapsedMs": 165291.79919999998,
+            "toolCalls": 13,
+            "cliCalls": 3,
+            "usageCalls": 3,
+            "resourceCalls": 3,
+            "input": 54780,
+            "output": 681,
+            "cached": 47616,
+            "cpuSeconds": 4.28125,
+            "peakRssMiB": 257.19921875
+          }
+        }
+      ]
+    }
+  ]
+}

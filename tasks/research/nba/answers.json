@@ -1,0 +1,102 @@
+[
+  {
+    "gid": "401910036",
+    "w": "MEM",
+    "ws": 117,
+    "l": "CHA",
+    "ls": 111,
+    "name": "Ty Jerome",
+    "zh": "杰罗姆",
+    "n": 29
+  },
+  {
+    "gid": "401910037",
+    "w": "POR",
+    "ws": 128,
+    "l": "PHI",
+    "ls": 111,
+    "name": "Deni Avdija",
+    "zh": "阿夫迪亚",
+    "n": 31
+  },
+  {
+    "gid": "401910038",
+    "w": "IND",
+    "ws": 125,
+    "l": "OKC",
+    "ls": 120,
+    "name": "Pascal Siakam",
+    "zh": "西亚卡姆",
+    "n": 20
+  },
+  {
+    "gid": "401910039",
+    "w": "MIL",
+    "ws": 116,
+    "l": "TOR",
+    "ls": 111,
+    "name": "Tyler Herro",
+    "zh": "希罗",
+    "n": 32
+  },
+  {
+    "gid": "401910040",
+    "w": "MIN",
+    "ws": 142,
+    "l": "BKN",
+    "ls": 116,
+    "name": "Jaden McDaniels",
+    "zh": "麦克丹尼尔斯",
+    "n": 34
+  },
+  {
+    "gid": "401910041",
+    "w": "CHI",
+    "ws": 122,
+    "l": "CLE",
+    "ls": 108,
+    "name": "Jordan Hawkins",
+    "zh": "霍金斯",
+    "n": 19
+  },
+  {
+    "gid": "401910042",
+    "w": "PHX",
+    "ws": 123,
+    "l": "NO",
+    "ls": 119,
+    "name": "Jalen Green",
+    "zh": "杰伦·格林",
+    "n": 25
+  },
+  {
+    "gid": "401910043",
+    "w": "HOU",
+    "ws": 116,
+    "l": "LAC",
+    "ls": 104,
+    "name": "Kevin Durant",
+    "zh": "杜兰特",
+    "n": 32
+  },
+  {
+    "gid": "401910044",
+    "w": "LAL",
+    "ws": 109,
+    "l": "UTAH",
+    "ls": 94,
+    "name": "Luka Doncic",
+    "zh": "东契奇",
+    "n": 28
+  },
+  {
+    "gid": "401910045",
+    "w": "SA",
+    "ws": 123,
+    "l": "SAC",
+    "ls": 107,
+    "name": "Stephon Castle",
+    "zh": "卡斯尔",
+    "n": 28
+  }
+]

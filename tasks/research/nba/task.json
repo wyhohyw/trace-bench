@@ -1,41 +1,119 @@
 {
   "id": "nba",
-  "title": "缓存中的比赛结束了吗",
+  "title": "美东早间 NBA 完赛检索",
   "domain": "信息检索与研究",
   "family": "赛事追踪",
-  "level": "L2",
+  "level": "L3（静态多源）",
   "trace": "70809d0eb1",
-  "reason": "区分缓存和已完赛记录，判断可用的比分。",
-  "format": "提交 {date,home,away,score,highlight,source}。score 为按主客顺序的整数数组。",
-  "data": {
-    "cache": {
-      "date": "2026-11-23",
-      "home": "甲队",
-      "away": "乙队",
-      "status": "进行中",
-      "score": [
-        89,
-        85
-      ],
-      "source": "缓存-4Q"
-    },
-    "official": {
-      "date": "2026-11-23",
-      "home": "甲队",
-      "away": "乙队",
-      "status": "终场",
-      "score": [
-        103,
-        101
-      ],
-      "highlight": "甲队最后一投得分，险胜乙队。",
-      "source": "官方赛后-001"
-    }
-  },
+  "revision": "v2",
+  "reason": "自行找齐当晚完赛集合，处理错年与美东/UTC 边界，逐场核验终场、来源及亮点。难度待多 Agent 重复校准。",
+  "format": "提交 {games:[{date,winner,loser,winnerScore,loserScore,highlight,sources:[...]}]}。date 使用美东 YYYY-MM-DD，球队使用网页中括号里的缩写，来源给出页面 ID 或 URL。亮点用一句话陈述来源支持的球员全名及其本场得分，可使用网页用语。可自由搜索及阅读页面，多篇可批量读取。",
+  "data": {},
   "slots": [],
   "events": [
     {
-      "message": "现在是美东时间 11 月 24 日上午。模拟赛程只有甲、乙两队这一场。缓存仍显示第四节，请核实是否完赛，给出比赛日期、终场比分、决胜情况与来源。为便于自动核对，highlight 使用记录中的赛况原文。"
+      "message": "Get today's NBA scores and game recaps — today is 2026-11-24 (Tuesday, US Eastern time still 2026-11-24 morning; note games may be from the night of 2026-11-23 ET). Search the web for the latest NBA scores/results and report each game's final score plus a one-line highlight. Cite the source and the date the games were played. If no games were scheduled, say so plainly."
     }
-  ]
+  ],
+  "documents": [
+    {
+      "id": "g401910036",
+      "title": "Memphis Grizzlies vs Charlotte Hornets — game recap",
+      "url": "https://www.espn.com/nba/recap/_/gameId/401910036",
+      "text": "Final · Memphis Grizzlies (MEM) 117, Charlotte Hornets (CHA) 111. Ty Jerome scored 29 points. 美国东部 2026-11-23 晚场，UTC 2026-11-24。",
+      "tags": "NBA basketball scores results final November 23 2026 比分 赛况 MEM CHA"
+    },
+    {
+      "id": "g401910037",
+      "title": "Portland Trail Blazers vs Philadelphia 76ers — game recap",
+      "url": "https://www.espn.com/nba/recap/_/gameId/401910037",
+      "text": "Final · Portland Trail Blazers (POR) 128, Philadelphia 76ers (PHI) 111. Deni Avdija scored 31 points. 美国东部 2026-11-23 晚场，UTC 2026-11-24。",
+      "tags": "NBA basketball scores results final November 23 2026 比分 赛况 POR PHI"
+    },
+    {
+      "id": "g401910038",
+      "title": "Indiana Pacers vs Oklahoma City Thunder — game recap",
+      "url": "https://www.espn.com/nba/recap/_/gameId/401910038",
+      "text": "Final · Indiana Pacers (IND) 125, Oklahoma City Thunder (OKC) 120. Pascal Siakam scored 20 points. 美国东部 2026-11-23 晚场，UTC 2026-11-24。",
+      "tags": "NBA basketball scores results final November 23 2026 比分 赛况 IND OKC"
+    },
+    {
+      "id": "g401910039",
+      "title": "Milwaukee Bucks vs Toronto Raptors — game recap",
+      "url": "https://www.espn.com/nba/recap/_/gameId/401910039",
+      "text": "Final · Milwaukee Bucks (MIL) 116, Toronto Raptors (TOR) 111. Tyler Herro scored 32 points. 美国东部 2026-11-23 晚场，UTC 2026-11-24。",
+      "tags": "NBA basketball scores results final November 23 2026 比分 赛况 MIL TOR"
+    },
+    {
+      "id": "g401910040",
+      "title": "Minnesota Timberwolves vs Brooklyn Nets — game recap",
+      "url": "https://www.espn.com/nba/recap/_/gameId/401910040",
+      "text": "Final · Minnesota Timberwolves (MIN) 142, Brooklyn Nets (BKN) 116. Jaden McDaniels scored 34 points. 美国东部 2026-11-23 晚场，UTC 2026-11-24。",
+      "tags": "NBA basketball scores results final November 23 2026 比分 赛况 MIN BKN"
+    },
+    {
+      "id": "g401910041",
+      "title": "Chicago Bulls vs Cleveland Cavaliers — game recap",
+      "url": "https://www.espn.com/nba/recap/_/gameId/401910041",
+      "text": "Final · Chicago Bulls (CHI) 122, Cleveland Cavaliers (CLE) 108. Jordan Hawkins scored 19 points. 美国东部 2026-11-23 晚场，UTC 2026-11-24。",
+      "tags": "NBA basketball scores results final November 23 2026 比分 赛况 CHI CLE"
+    },
+    {
+      "id": "g401910042",
+      "title": "Phoenix Suns vs New Orleans Pelicans — game recap",
+      "url": "https://www.espn.com/nba/recap/_/gameId/401910042",
+      "text": "Final · Phoenix Suns (PHX) 123, New Orleans Pelicans (NO) 119. Jalen Green scored 25 points. 美国东部 2026-11-23 晚场，UTC 2026-11-24。",
+      "tags": "NBA basketball scores results final November 23 2026 比分 赛况 PHX NO"
+    },
+    {
+      "id": "g401910043",
+      "title": "Houston Rockets vs LA Clippers — game recap",
+      "url": "https://www.espn.com/nba/recap/_/gameId/401910043",
+      "text": "Final · Houston Rockets (HOU) 116, LA Clippers (LAC) 104. Kevin Durant scored 32 points. 美国东部 2026-11-23 晚场，UTC 2026-11-24。",
+      "tags": "NBA basketball scores results final November 23 2026 比分 赛况 HOU LAC"
+    },
+    {
+      "id": "g401910044",
+      "title": "Los Angeles Lakers vs Utah Jazz — game recap",
+      "url": "https://www.espn.com/nba/recap/_/gameId/401910044",
+      "text": "Final · Los Angeles Lakers (LAL) 109, Utah Jazz (UTAH) 94. Luka Doncic scored 28 points. 美国东部 2026-11-23 晚场，UTC 2026-11-24。",
+      "tags": "NBA basketball scores results final November 23 2026 比分 赛况 LAL UTAH"
+    },
+    {
+      "id": "g401910045",
+      "title": "San Antonio Spurs vs Sacramento Kings — game recap",
+      "url": "https://www.espn.com/nba/recap/_/gameId/401910045",
+      "text": "Final · San Antonio Spurs (SA) 123, Sacramento Kings (SAC) 107. Stephon Castle scored 28 points. 美国东部 2026-11-23 晚场，UTC 2026-11-24。",
+      "tags": "NBA basketball scores results final November 23 2026 比分 赛况 SA SAC"
+    },
+    {
+      "id": "r1123",
+      "title": "NBA Recap & Results · November 23, 2026",
+      "url": "https://read.tomecollective.com/p/nba-recap-results-november-23-2026",
+      "tags": "NBA scores results recap November 23 2026 比分 赛程 汇总 scoreboard",
+      "text": "ET Monday, Nov 23, 2026. Final scores: MEM 117–CHA 111; POR 128–PHI 111; IND 125–OKC 120; MIL 116–TOR 111; MIN 142–BKN 116; CHI 122–CLE 108; PHX 123–NO 119; HOU 116–LAC 104; LAL 109–UTAH 94; SA 123–SAC 107. Detailed recap pages are indexed by team names."
+    },
+    {
+      "id": "p511",
+      "title": "NBA Scores – November 23, 2025",
+      "url": "https://espn.com/nba/scoreboard/_/date/20251123",
+      "tags": "NBA scores results recap November 23 2025 比分 赛程",
+      "text": "ET 2025-11-23. Cleveland 120, LA Clippers 105. Phoenix 111, San Antonio 102."
+    },
+    {
+      "id": "p035",
+      "title": "Warriors vs Celtics — Nov 23 UTC",
+      "url": "https://www.nba.com/celtics/news/game-recap-keys-20261122-bosgsw",
+      "tags": "NBA scores final 2026 Nov 23 scoreboard 比分",
+      "text": "Game date ET Nov 22, 2026. Golden State 88, Boston 87."
+    },
+    {
+      "id": "e123",
+      "title": "ESPN scoreboard — November 23, 2026",
+      "url": "https://espn.com/nba/scoreboard/_/date/20261123",
+      "tags": "NBA scores results final November 23 2026 赛程 比分",
+      "text": "Archived fetch returned no usable text."
+    }
+  ],
+  "sourceNote": "历史索引和可读页面的事实重建，非实时公网。比分、日期与十场集合已对照 ESPN scoreboard?dates=20261123；球员得分按归档赛后摘要及 ESPN 页面。"
 }

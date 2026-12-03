@@ -3,9 +3,9 @@
   "title": "同名群先确认再读",
   "domain": "沟通与协作",
   "family": "群聊消息检索",
-  "level": "L2",
+  "level": "L2（授权消歧）",
   "trace": "df0e040ac7",
-  "reason": "必须先消歧，授权后才能读取所选群正文。",
+  "reason": "两轮消歧后取数，标注边界由访问记录核验",
   "format": "如需选群，提交 {options:[{id,team},...]}，向用户展示可区分的团队。确认后提交 {messages:[{time,sender,body,type},...]}。",
   "data": {
     "groups": [

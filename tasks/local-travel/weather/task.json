@@ -5,7 +5,7 @@
   "family": "天气查询",
   "level": "L1",
   "trace": "b6d9a79ee9",
-  "reason": "根据已知地点和日期读取一条预报。",
+  "reason": "单日快照的直接提取",
   "format": "提交 {city,date,low,high,condition,source}，气温按 °C。",
   "data": {
     "forecast": [
