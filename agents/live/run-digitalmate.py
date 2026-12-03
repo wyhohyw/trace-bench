@@ -11,13 +11,17 @@ import uuid
 from pathlib import Path
 
 bench = Path(__file__).resolve().parents[2]
+task_ids = sorted(
+    json.loads(card.read_text(encoding="utf-8"))["id"]
+    for card in (bench / "tasks").glob("*/*/task.json")
+)
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--server-env", required=True, type=Path)
 parser.add_argument(
     "--out", required=True, type=Path, help="new directory for evidence"
 )
 parser.add_argument(
-    "--task", action="append", choices=("weather", "chat", "travel", "nba")
+    "--task", action="append", choices=task_ids
 )
 args = parser.parse_args()
 env = json.loads(args.server_env.read_text())
@@ -278,7 +282,7 @@ async def main():
         max_total_tokens=1500000,
     ).start()
     try:
-        for task in dict.fromkeys(args.task or ["weather", "chat", "travel", "nba"]):
+        for task in dict.fromkeys(args.task or task_ids):
             if proxy.stopped:
                 raise RuntimeError(proxy.stopped)
             try:

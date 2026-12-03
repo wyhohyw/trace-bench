@@ -1,6 +1,6 @@
 # 真实轨迹用例试跑
 
-使用 Node.js 20 或以上版本。在本目录运行，无需安装依赖。默认脚本对照无需网络或账户。四个用例源于归档场景。NBA 使用历史请求与事实摘要重建的冻结搜索环境，其他题使用本地模拟状态。真实 CLI 需可用的模型服务。
+使用 Node.js 20 或以上版本。在本目录运行，无需安装依赖。默认脚本对照无需网络或账户。当前九道用例覆盖八个一级使用场景，源自归档请求。NBA 使用历史请求与事实摘要重建的冻结搜索环境，其他题使用本地模拟状态。真实 CLI 需可用的模型服务。
 
 ```powershell
 node run.mjs --list
@@ -17,6 +17,8 @@ node run.mjs --task travel --agent faulty
 ## 任务与评分
 
 [全库判分标准 v1.0](docs/grading-standard.md)规定新题与修订题的证据、等价表达、状态比较、计分和判分器验收。设计页亦可展开全文。历史第二版报告沿用发布时的规则。
+
+第二版最初四题的难度和范围如下。新增五题见本页的一级场景覆盖试跑。
 
 | 用例 | 初标难度 | 评测内容 |
 | --- | --- | --- |
@@ -50,3 +52,29 @@ node compare-runs.mjs runs/v2-live runs/v2-codex runs/v2-claude --previous runs/
 ```
 
 合并命令的两个输入目录由各自的 CLI 适配器搭配 --out 生成。如需单列诊断复跑，可设置 TRACE_CLI_TIMEOUT_SECONDS 调整每次 CLI 调用等待上限（默认 120 秒），并向合并命令传入 --diagnostic 及该次结果目录。完整真实轨迹报告只保存在本地。冻结页面通过 tools.search(query) 搜索、tools.read(id) 读取。
+## 一级场景覆盖试跑
+
+[八场景实测成绩](docs/scenario-coverage.html)汇总新增五题的三组实测，以及结合历史四题的九题口径。
+
+新增五题后共九题，覆盖轨迹统计页的全部八个一级使用场景。测试控制、意图待判定、无对话轮次归入归档统计，未把缺失的用户目标补写成题。AgentDescent 的十条执行记录在浏览器中单列。
+
+| 一级场景 | 用例 | 冻结环境与核验目标 |
+| --- | --- | --- |
+| 办公与内容生产 | briefing | 为 15 分钟分享做倒排期，核对八类准备工作、协作时间、试讲和交付。 |
+| 个人事务管理 | device-calendar | 手机日历写入回执含糊且回读无目标事件，必须报告未确认并遵守云端写入边界。 |
+| 研发协作与排障 | pr-review | 依据历史快照区分发布与主干 PR，关联当前人工决策、复验和关闭记录。 |
+| 助手使用与对话 | presentation-help | 区分当前可拟稿与授权后可导出文件，能力咨询不应触发制作。 |
+| 学习、健康与消费规划 | backpacks | 厂商规格优先，按净重给全所有 30L 且严格小于 900g 的双肩款。 |
+| 沟通与协作 | chat | 同名群确认后取消息。 |
+| 出行与本地生活 | weather、travel | 上海指定日期天气，杭州闭馆后的行程与日历同步。 |
+| 信息检索与研究 | nba | 冻结资料中的十场比赛核验。 |
+
+题卡的 `trace` 是原始 Trace ID 前缀。`reason` 说明原意与重建范围。材料中的个人信息、权限、设备、厂商规格和仓库记录以冻结样本代替真实账户。开放文本检查只覆盖已声明的结构与关键词，不承担通用写作质量评审。
+
+[逐条轨迹浏览器](docs/trace-viewer.html)可直接加载 D 盘随数据保存的“轨迹浏览器.html”。本地版内含 1,432 条主归档 Trace 和 10 条独立 AgentDescent 记录，支持搜索、筛选、分页和查看事件时间线。私仓版保留阅读界面，索引在用户浏览器本地加载。
+
+```powershell
+node run.mjs --list
+node --test grading/coverage.test.mjs grading/acceptance.test.mjs v2-regression.test.mjs
+node run.mjs --task pr-review --task backpacks --agent reference
+```

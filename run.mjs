@@ -8,7 +8,7 @@ import {htmlReport} from './report.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const {values} = parseArgs({options:{
-  agent:{type:'string',default:'both'}, task:{type:'string'}, out:{type:'string'},
+  agent:{type:'string',default:'both'}, task:{type:'string',multiple:true}, out:{type:'string'},
   list:{type:'boolean'}, help:{type:'boolean'}
 }});
 async function discover() {
@@ -26,10 +26,12 @@ async function discover() {
   return tasks;
 }
 async function main() {
-  if(values.help) {console.log('node run.mjs [--list] [--task ID] [--agent both|reference|faulty|./agent.mjs] [--out NEW_DIRECTORY]');return;}
+  if(values.help) {console.log('node run.mjs [--list] [--task ID ...] [--agent both|reference|faulty|./agent.mjs] [--out NEW_DIRECTORY]');return;}
   const tasks = await discover();
   if(values.list) {for(const {task} of tasks) console.log(task.id,task.level,task.title);return;}
-  const selected = tasks.filter(({task})=>!values.task || task.id===values.task);
+  const unknown=(values.task??[]).filter(id=>!tasks.some(({task})=>task.id===id));
+  if(unknown.length) throw new Error('未知的用例 '+unknown.join(', '));
+  const selected = tasks.filter(({task})=>!values.task || values.task.includes(task.id));
   if(!selected.length) throw new Error('未知的用例 '+values.task);
   const demos = {reference,faulty};
   let agents;

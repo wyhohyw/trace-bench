@@ -31,7 +31,7 @@ try {
 
 使用 Linux 或 WSL、Node.js 20+ 和 DigitalMate 已安装的 Hive 服务环境。配置 `HIVE_QA_API_BASE`、`HIVE_QA_MODEL_NAME` 和 `HIVE_QA_API_KEY`。服务环境由 DigitalMate 仓的 `tests/eval/hive-live/build_server_env.py` 生成，包含 `server-env.json` 和对应的 Python 虚拟环境。首次实测使用 DigitalMate 提交 `481c4b20b4a2a3e30bae1e8183b987fa343dbdbb`。
 
-在 trace-bench 根目录，使用该环境的解释器启动。输出目录应为新目录。省略 `--task weather` 会顺序运行全部四题。
+在 trace-bench 根目录，使用该环境的解释器启动。输出目录应为新目录。省略 `--task weather` 会顺序运行当前题库的全部用例。
 
 ```sh
 /path/to/server-env/venv/bin/python agents/live/run-digitalmate.py \

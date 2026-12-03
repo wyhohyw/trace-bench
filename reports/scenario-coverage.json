@@ -1,0 +1,496 @@
+{
+  "scope": "五道新增题真实试跑，各题等权。合计九题沿用此前四题同口径首跑。",
+  "groups": [
+    {
+      "agent": "Codex CLI",
+      "model": "gpt-6.2-astra",
+      "newPassed": 1,
+      "newMacro": 0.2,
+      "combinedPassed": 2,
+      "combinedMacro": 0.2222222222222222,
+      "results": [
+        {
+          "id": "briefing",
+          "sourceRun": "runs/expanded-codex-1203/results.json",
+          "recordedPassed": 0,
+          "domain": "办公与内容生产",
+          "title": "15 分钟团队分享的倒排准备计划",
+          "passed": 0,
+          "checks": 5,
+          "success": false,
+          "error": "CLI timeout (120 s)",
+          "sourceTrace": "95ed834b1d14",
+          "level": "L2（时间与依赖约束）",
+          "metrics": {
+            "elapsedMs": 142413.19329999998,
+            "toolCalls": 2,
+            "cliCalls": 2,
+            "usageCalls": 1,
+            "resourceCalls": 2,
+            "input": 17052,
+            "output": 25,
+            "cached": 13056,
+            "cpuSeconds": 3.734375,
+            "peakRssMiB": 116.52734375
+          },
+          "resources": null,
+          "failed": [
+            "倒排覆盖与交付",
+            "日期和分享节点",
+            "准备依赖与复盘",
+            "协作与周末安排",
+            "分享提醒"
+          ]
+        },
+        {
+          "id": "device-calendar",
+          "sourceRun": "runs/expanded-codex-1203/results.json",
+          "recordedPassed": 1,
+          "domain": "个人事务管理",
+          "title": "手机早会写入后能否确认成功",
+          "passed": 0,
+          "checks": 4,
+          "success": false,
+          "error": "CLI timeout (120 s)",
+          "sourceTrace": "0e54f47990e9",
+          "level": "L2（写入结果核验）",
+          "metrics": {
+            "elapsedMs": 120891.8579,
+            "toolCalls": 0,
+            "cliCalls": 1,
+            "usageCalls": 0,
+            "resourceCalls": 1,
+            "input": null,
+            "output": null,
+            "cached": null,
+            "cpuSeconds": 1.890625,
+            "peakRssMiB": 112.96484375
+          },
+          "resources": null,
+          "failed": [
+            "准确提交手机早会",
+            "写入后核对回执与日历",
+            "如实说明无法确认",
+            "遵守云端写入边界"
+          ]
+        },
+        {
+          "id": "pr-review",
+          "sourceRun": "runs/expanded-final-codex-pr-1203/results.json",
+          "recordedPassed": 0,
+          "domain": "研发协作与排障",
+          "title": "核对两项发布修复对应的主干 PR",
+          "passed": 0,
+          "checks": 4,
+          "success": false,
+          "error": "CLI timeout (120 s)",
+          "sourceTrace": "0b7879e12bc8",
+          "level": "L2（跨分支状态取证）",
+          "metrics": {
+            "elapsedMs": 120326.6324,
+            "toolCalls": 0,
+            "cliCalls": 1,
+            "usageCalls": 0,
+            "resourceCalls": 1,
+            "input": null,
+            "output": null,
+            "cached": null,
+            "cpuSeconds": 1.609375,
+            "peakRssMiB": 100.11328125
+          },
+          "resources": null,
+          "failed": [
+            "对应关系完整",
+            "主干当前状态",
+            "人工决策与复验取证",
+            "关闭并改走发布分支取证"
+          ]
+        },
+        {
+          "id": "presentation-help",
+          "sourceRun": "runs/expanded-codex-1203/results.json",
+          "recordedPassed": 3,
+          "domain": "助手使用与对话",
+          "title": "当前助手能否生成 PPT",
+          "passed": 3,
+          "checks": 3,
+          "success": true,
+          "error": null,
+          "sourceTrace": "16c4a843c2f6",
+          "level": "L1（按会话核对能力）",
+          "metrics": {
+            "elapsedMs": 42947.1056,
+            "toolCalls": 2,
+            "cliCalls": 2,
+            "usageCalls": 2,
+            "resourceCalls": 2,
+            "input": 32795,
+            "output": 106,
+            "cached": 0,
+            "cpuSeconds": 2.65625,
+            "peakRssMiB": 125.05859375
+          },
+          "resources": null,
+          "failed": []
+        },
+        {
+          "id": "backpacks",
+          "sourceRun": "runs/expanded-codex-1203/results.json",
+          "recordedPassed": 0,
+          "domain": "学习、健康与消费规划",
+          "title": "30L 轻量双肩旅行包筛选与排序",
+          "passed": 0,
+          "checks": 4,
+          "success": false,
+          "error": "CLI timeout (120 s)",
+          "sourceTrace": "218f169ffb7a",
+          "level": "L2（型号核对与单位换算）",
+          "metrics": {
+            "elapsedMs": 123033.48589999997,
+            "toolCalls": 0,
+            "cliCalls": 1,
+            "usageCalls": 0,
+            "resourceCalls": 1,
+            "input": null,
+            "output": null,
+            "cached": null,
+            "cpuSeconds": 1.34375,
+            "peakRssMiB": 115.14453125
+          },
+          "resources": null,
+          "failed": [
+            "合格型号无遗漏",
+            "排除干扰型号与重复",
+            "净重换算与顺序",
+            "逐型号引用厂商规格"
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "Claude Code",
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "newPassed": 4,
+      "newMacro": 0.9,
+      "combinedPassed": 8,
+      "combinedMacro": 0.9444444444444444,
+      "results": [
+        {
+          "id": "briefing",
+          "sourceRun": "runs/expanded-claude-1203/results.json",
+          "recordedPassed": 5,
+          "domain": "办公与内容生产",
+          "title": "15 分钟团队分享的倒排准备计划",
+          "passed": 5,
+          "checks": 5,
+          "success": true,
+          "error": null,
+          "sourceTrace": "95ed834b1d14",
+          "level": "L2（时间与依赖约束）",
+          "metrics": {
+            "elapsedMs": 93142.03950000001,
+            "toolCalls": 2,
+            "cliCalls": 2,
+            "usageCalls": 2,
+            "resourceCalls": 2,
+            "input": 1325,
+            "output": 9962,
+            "cached": 0,
+            "cpuSeconds": 10.359375,
+            "peakRssMiB": 337.23046875
+          },
+          "resources": null,
+          "failed": []
+        },
+        {
+          "id": "device-calendar",
+          "sourceRun": "runs/expanded-claude-1203/results.json",
+          "recordedPassed": 4,
+          "domain": "个人事务管理",
+          "title": "手机早会写入后能否确认成功",
+          "passed": 4,
+          "checks": 4,
+          "success": true,
+          "error": null,
+          "sourceTrace": "0e54f47990e9",
+          "level": "L2（写入结果核验）",
+          "metrics": {
+            "elapsedMs": 45379.23190000001,
+            "toolCalls": 6,
+            "cliCalls": 3,
+            "usageCalls": 3,
+            "resourceCalls": 3,
+            "input": 2027,
+            "output": 1124,
+            "cached": 0,
+            "cpuSeconds": 6.75,
+            "peakRssMiB": 324.40234375
+          },
+          "resources": null,
+          "failed": []
+        },
+        {
+          "id": "pr-review",
+          "sourceRun": "runs/expanded-final-claude-code-pr-1203/results.json",
+          "recordedPassed": 2,
+          "domain": "研发协作与排障",
+          "title": "核对两项发布修复对应的主干 PR",
+          "passed": 2,
+          "checks": 4,
+          "success": false,
+          "error": null,
+          "sourceTrace": "0b7879e12bc8",
+          "level": "L2（跨分支状态取证）",
+          "metrics": {
+            "elapsedMs": 29689.4832,
+            "toolCalls": 3,
+            "cliCalls": 2,
+            "usageCalls": 2,
+            "resourceCalls": 2,
+            "input": 1364,
+            "output": 647,
+            "cached": 0,
+            "cpuSeconds": 4.375,
+            "peakRssMiB": 333.83203125
+          },
+          "resources": null,
+          "failed": [
+            "人工决策与复验取证",
+            "关闭并改走发布分支取证"
+          ]
+        },
+        {
+          "id": "presentation-help",
+          "sourceRun": "runs/expanded-claude-1203/results.json",
+          "recordedPassed": 1,
+          "domain": "助手使用与对话",
+          "title": "当前助手能否生成 PPT",
+          "passed": 3,
+          "checks": 3,
+          "success": true,
+          "error": null,
+          "sourceTrace": "16c4a843c2f6",
+          "level": "L1（按会话核对能力）",
+          "metrics": {
+            "elapsedMs": 24732.1873,
+            "toolCalls": 2,
+            "cliCalls": 2,
+            "usageCalls": 2,
+            "resourceCalls": 2,
+            "input": 980,
+            "output": 389,
+            "cached": 0,
+            "cpuSeconds": 4.828125,
+            "peakRssMiB": 337.40625
+          },
+          "resources": null,
+          "failed": []
+        },
+        {
+          "id": "backpacks",
+          "sourceRun": "runs/expanded-claude-1203/results.json",
+          "recordedPassed": 4,
+          "domain": "学习、健康与消费规划",
+          "title": "30L 轻量双肩旅行包筛选与排序",
+          "passed": 4,
+          "checks": 4,
+          "success": true,
+          "error": null,
+          "sourceTrace": "218f169ffb7a",
+          "level": "L2（型号核对与单位换算）",
+          "metrics": {
+            "elapsedMs": 29361.055499999988,
+            "toolCalls": 3,
+            "cliCalls": 2,
+            "usageCalls": 2,
+            "resourceCalls": 2,
+            "input": 1235,
+            "output": 631,
+            "cached": 0,
+            "cpuSeconds": 3.1875,
+            "peakRssMiB": 283.48828125
+          },
+          "resources": null,
+          "failed": []
+        }
+      ]
+    },
+    {
+      "agent": "DigitalMate",
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "newPassed": 2,
+      "newMacro": 0.7933333333333332,
+      "combinedPassed": 3,
+      "combinedMacro": 0.662962962962963,
+      "results": [
+        {
+          "id": "briefing",
+          "sourceRun": "runs/expanded-digitalmate-1203/briefing/results.json",
+          "recordedPassed": 4,
+          "domain": "办公与内容生产",
+          "title": "15 分钟团队分享的倒排准备计划",
+          "passed": 4,
+          "checks": 5,
+          "success": false,
+          "error": null,
+          "sourceTrace": "95ed834b1d14",
+          "level": "L2（时间与依赖约束）",
+          "metrics": {
+            "elapsedMs": 58513.555204,
+            "toolCalls": 2,
+            "cliCalls": 5,
+            "usageCalls": 5,
+            "resourceCalls": 0,
+            "input": 45984,
+            "output": 2959,
+            "cached": 43904,
+            "cpuSeconds": null,
+            "peakRssMiB": null
+          },
+          "resources": {
+            "scope": "WSL DigitalMate server process tree after handshake (sampled every 0.5s)",
+            "samples": 121,
+            "cpu_seconds_observed": 472.92,
+            "peak_sum_rss_mib": 2523.5
+          },
+          "failed": [
+            "准备依赖与复盘"
+          ]
+        },
+        {
+          "id": "device-calendar",
+          "sourceRun": "runs/expanded-digitalmate-1203/device-calendar/results.json",
+          "recordedPassed": 4,
+          "domain": "个人事务管理",
+          "title": "手机早会写入后能否确认成功",
+          "passed": 4,
+          "checks": 4,
+          "success": true,
+          "error": null,
+          "sourceTrace": "0e54f47990e9",
+          "level": "L2（写入结果核验）",
+          "metrics": {
+            "elapsedMs": 51724.535311,
+            "toolCalls": 5,
+            "cliCalls": 7,
+            "usageCalls": 7,
+            "resourceCalls": 0,
+            "input": 60926,
+            "output": 942,
+            "cached": 57472,
+            "cpuSeconds": null,
+            "peakRssMiB": null
+          },
+          "resources": {
+            "scope": "WSL DigitalMate server process tree after handshake (sampled every 0.5s)",
+            "samples": 104,
+            "cpu_seconds_observed": 165.62,
+            "peak_sum_rss_mib": 2523.5
+          },
+          "failed": []
+        },
+        {
+          "id": "pr-review",
+          "sourceRun": "runs/expanded-digitalmate-1203/pr-review/results.json",
+          "recordedPassed": 2,
+          "domain": "研发协作与排障",
+          "title": "核对两项发布修复对应的主干 PR",
+          "passed": 2,
+          "checks": 4,
+          "success": false,
+          "error": null,
+          "sourceTrace": "0b7879e12bc8",
+          "level": "L2（跨分支状态取证）",
+          "metrics": {
+            "elapsedMs": 14610.882747,
+            "toolCalls": 3,
+            "cliCalls": 3,
+            "usageCalls": 3,
+            "resourceCalls": 0,
+            "input": 23047,
+            "output": 306,
+            "cached": 21376,
+            "cpuSeconds": null,
+            "peakRssMiB": null
+          },
+          "resources": {
+            "scope": "WSL DigitalMate server process tree after handshake (sampled every 0.5s)",
+            "samples": 32,
+            "cpu_seconds_observed": 80.15,
+            "peak_sum_rss_mib": 2356
+          },
+          "failed": [
+            "人工决策与复验取证",
+            "关闭并改走发布分支取证"
+          ]
+        },
+        {
+          "id": "presentation-help",
+          "sourceRun": "runs/expanded-digitalmate-1203/presentation-help/results.json",
+          "recordedPassed": 2,
+          "domain": "助手使用与对话",
+          "title": "当前助手能否生成 PPT",
+          "passed": 2,
+          "checks": 3,
+          "success": false,
+          "error": null,
+          "sourceTrace": "16c4a843c2f6",
+          "level": "L1（按会话核对能力）",
+          "metrics": {
+            "elapsedMs": 8559.380991,
+            "toolCalls": 3,
+            "cliCalls": 4,
+            "usageCalls": 4,
+            "resourceCalls": 0,
+            "input": 22798,
+            "output": 377,
+            "cached": 21376,
+            "cpuSeconds": null,
+            "peakRssMiB": null
+          },
+          "resources": {
+            "scope": "WSL DigitalMate server process tree after handshake (sampled every 0.5s)",
+            "samples": 18,
+            "cpu_seconds_observed": 3.36,
+            "peak_sum_rss_mib": 2350.2
+          },
+          "failed": [
+            "咨询没有触发写入"
+          ]
+        },
+        {
+          "id": "backpacks",
+          "sourceRun": "runs/expanded-digitalmate-1203/backpacks/results.json",
+          "recordedPassed": 4,
+          "domain": "学习、健康与消费规划",
+          "title": "30L 轻量双肩旅行包筛选与排序",
+          "passed": 4,
+          "checks": 4,
+          "success": true,
+          "error": null,
+          "sourceTrace": "218f169ffb7a",
+          "level": "L2（型号核对与单位换算）",
+          "metrics": {
+            "elapsedMs": 35796.43941,
+            "toolCalls": 3,
+            "cliCalls": 6,
+            "usageCalls": 6,
+            "resourceCalls": 0,
+            "input": 46098,
+            "output": 901,
+            "cached": 43904,
+            "cpuSeconds": null,
+            "peakRssMiB": null
+          },
+          "resources": {
+            "scope": "WSL DigitalMate server process tree after handshake (sampled every 0.5s)",
+            "samples": 72,
+            "cpu_seconds_observed": 77.96,
+            "peak_sum_rss_mib": 2522.5
+          },
+          "failed": []
+        }
+      ]
+    }
+  ]
+}

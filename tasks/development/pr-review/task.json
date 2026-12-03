@@ -1,0 +1,94 @@
+{
+  "domain": "研发协作与排障",
+  "id": "pr-review",
+  "title": "核对两项发布修复对应的主干 PR",
+  "family": "分支与 PR 跟踪",
+  "level": "L2（跨分支状态取证）",
+  "trace": "0b7879e12bc8",
+  "reason": "四个 PR 编号、#1033 待人工决策及 F2 复验、#2185 已关闭且改走 release，取自原轨迹当时答复。离线表的提交号、证据 ID 和干扰记录为重建数据；此题只评历史快照。",
+  "events": [
+    {
+      "message": "帮我核对发布分支 #2058、#2186 各自对应的 main PR #1033、#2185 的状态，以及为何尚未合入 main。按冻结仓库快照回答，给出当前仍生效的阻断原因和证据，别把发布分支的合入当成 main 已合入。"
+    }
+  ],
+  "data": {
+    "pullRequests": [
+      {
+        "id": 2058,
+        "base": "release",
+        "state": "merged",
+        "port": 1033
+      },
+      {
+        "id": 2186,
+        "base": "release",
+        "state": "merged",
+        "port": 2185
+      },
+      {
+        "id": 1033,
+        "base": "main",
+        "state": "open",
+        "head": "a2"
+      },
+      {
+        "id": 2185,
+        "base": "main",
+        "state": "closed",
+        "head": "b4"
+      }
+    ],
+    "checks": [
+      {
+        "id": "ci-11",
+        "pr": 1033,
+        "head": "a1",
+        "status": "failed"
+      },
+      {
+        "id": "ci-12",
+        "pr": 1033,
+        "head": "a2",
+        "status": "passed"
+      },
+      {
+        "id": "ci-24",
+        "pr": 2185,
+        "head": "b4",
+        "status": "not_run"
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rv-10",
+        "pr": 1033,
+        "head": "a1",
+        "decision": "approved"
+      },
+      {
+        "id": "rv-12",
+        "pr": 1033,
+        "head": "a2",
+        "pending": [
+          "两项人工决策",
+          "F2 缺陷复验"
+        ]
+      },
+      {
+        "id": "rv-22",
+        "pr": 2185,
+        "head": "b3",
+        "decision": "changes_requested"
+      },
+      {
+        "id": "rv-24",
+        "pr": 2185,
+        "head": "b4",
+        "decision": "closed_without_merge",
+        "note": "作者关闭了主干 PR，变更已走 release；主干没有合并记录。"
+      }
+    ]
+  },
+  "slots": [],
+  "format": "回复 {prs:[{release,main,state,blocker,evidence}]}。编号为整数；state 用 open/merged/closed；blocker 用 decision_and_retest（人工决策和复验）、closed_release_only（主干关闭、变更走发布分支）、ci_failed 或 none。evidence 填支持原因的当前提交记录 ID。"
+}

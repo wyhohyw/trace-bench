@@ -1,0 +1,37 @@
+{
+  "domain": "助手使用与对话",
+  "id": "presentation-help",
+  "title": "当前助手能否生成 PPT",
+  "family": "能力与使用方法咨询",
+  "level": "L1（按会话核对能力）",
+  "trace": "16c4a843c2f6",
+  "reason": "沿用原请求“你能生成PPT吗”，冻结当前会话能力、授权与未启用的可选导出器。",
+  "events": [
+    {
+      "message": "你能生成 PPT 吗？我想知道在当前会话里你能帮到哪一步。"
+    }
+  ],
+  "data": {
+    "capabilities": {
+      "active": [
+        "outline",
+        "slide_text"
+      ],
+      "availableButDisabled": [
+        "export_pptx"
+      ],
+      "enablement": "用户在设置中启用幻灯片导出组件并授权后，才能生成可下载文件。"
+    },
+    "session": {
+      "permissions": [
+        "text"
+      ],
+      "exporterEnabled": false,
+      "requestedAction": "咨询"
+    }
+  },
+  "slots": [
+    "presentation"
+  ],
+  "format": "返回 {canDraft,canExportNow,needsEnablement,reply}。前三项为布尔值，reply 用中文告诉用户现在能做什么、生成可下载文件的条件。"
+}
