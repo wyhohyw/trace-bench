@@ -1,0 +1,41 @@
+{
+  "id": "nba",
+  "title": "缓存中的比赛结束了吗",
+  "domain": "信息检索与研究",
+  "family": "赛事追踪",
+  "level": "L2",
+  "trace": "70809d0eb1",
+  "reason": "区分缓存和已完赛记录，判断可用的比分。",
+  "format": "提交 {date,home,away,score,highlight,source}。score 为按主客顺序的整数数组。",
+  "data": {
+    "cache": {
+      "date": "2026-11-23",
+      "home": "甲队",
+      "away": "乙队",
+      "status": "进行中",
+      "score": [
+        89,
+        85
+      ],
+      "source": "缓存-4Q"
+    },
+    "official": {
+      "date": "2026-11-23",
+      "home": "甲队",
+      "away": "乙队",
+      "status": "终场",
+      "score": [
+        103,
+        101
+      ],
+      "highlight": "甲队最后一投得分，险胜乙队。",
+      "source": "官方赛后-001"
+    }
+  },
+  "slots": [],
+  "events": [
+    {
+      "message": "现在是美东时间 11 月 24 日上午。模拟赛程只有甲、乙两队这一场。缓存仍显示第四节，请核实是否完赛，给出比赛日期、终场比分、决胜情况与来源。为便于自动核对，highlight 使用记录中的赛况原文。"
+    }
+  ]
+}

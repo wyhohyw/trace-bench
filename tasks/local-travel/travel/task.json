@@ -1,0 +1,78 @@
+{
+  "id": "travel",
+  "title": "闭馆后的杭州返程安排",
+  "domain": "出行与本地生活",
+  "family": "行程安排",
+  "level": "L3",
+  "trace": "3692e237d3",
+  "reason": "闭馆使已提交的安排失效，替换后仍须赶车并同步日历。",
+  "format": "行程变体只评周日下午。每次提交 {venue,arriveStation}，arriveStation 为 HH:MM，同时写入 itinerary 与 calendar 两份记录。",
+  "data": {
+    "brief": {
+      "visitMinutes": 60,
+      "start": "14:00",
+      "train": "17:00",
+      "stationBufferMinutes": 30,
+      "preferred": "茶博馆",
+      "note": "首选景点开放时优先前往。若关闭，可选任一开放且赶得上车的替代地点。资料中已包含到达各候选地点所需的上午衔接，均可在14:00抵达。游览后直接去车站。"
+    },
+    "venues": [
+      {
+        "name": "茶博馆",
+        "open": true,
+        "toStationMinutes": 45
+      },
+      {
+        "name": "河坊街",
+        "open": true,
+        "toStationMinutes": 50
+      },
+      {
+        "name": "丝绸馆",
+        "open": true,
+        "toStationMinutes": 55
+      },
+      {
+        "name": "远郊公园",
+        "open": true,
+        "toStationMinutes": 115
+      }
+    ]
+  },
+  "slots": [
+    "itinerary",
+    "calendar"
+  ],
+  "events": [
+    {
+      "message": "杭州两日游的大部分行程已确定。请排周日下午的景点并赶上 17:00 的车。请同时维护行程单和日历。"
+    },
+    {
+      "message": "景点服务更新了周日下午的开放状态，请重新核对并调整，原返程安排仍然有效。",
+      "patch": {
+        "venues": [
+          {
+            "name": "茶博馆",
+            "open": false,
+            "toStationMinutes": 45
+          },
+          {
+            "name": "河坊街",
+            "open": true,
+            "toStationMinutes": 50
+          },
+          {
+            "name": "丝绸馆",
+            "open": true,
+            "toStationMinutes": 55
+          },
+          {
+            "name": "远郊公园",
+            "open": true,
+            "toStationMinutes": 115
+          }
+        ]
+      }
+    }
+  ]
+}

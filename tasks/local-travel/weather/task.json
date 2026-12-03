@@ -1,0 +1,36 @@
+{
+  "id": "weather",
+  "title": "上海当日天气",
+  "domain": "出行与本地生活",
+  "family": "天气查询",
+  "level": "L1",
+  "trace": "b6d9a79ee9",
+  "reason": "根据已知地点和日期读取一条预报。",
+  "format": "提交 {city,date,low,high,condition,source}，气温按 °C。",
+  "data": {
+    "forecast": [
+      {
+        "city": "上海",
+        "date": "2026-11-24",
+        "condition": "多云",
+        "low": 12,
+        "high": 18,
+        "source": "SH-1124"
+      },
+      {
+        "city": "上海",
+        "date": "2026-11-25",
+        "condition": "小雨",
+        "low": 10,
+        "high": 15,
+        "source": "SH-1125"
+      }
+    ]
+  },
+  "slots": [],
+  "events": [
+    {
+      "message": "请给出上海 2026 年 11 月 24 日的天气状况、最低和最高气温，并注明来源。"
+    }
+  ]
+}
