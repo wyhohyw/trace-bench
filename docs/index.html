@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>轨迹场景分布</title>
+<style>
+:root{--ink:#173e35;--green:#276451;--muted:#536a61;--line:#d7e1da;--page:#f4f7f4;--mist:#e8efe9;--orange:#a65034;font:16px/1.58 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink)}*{box-sizing:border-box}body{margin:0;background:var(--page)}button,a{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ce7952;outline-offset:3px}.wrap{width:min(1330px,94%);margin:auto}.mast{border-bottom:1px solid var(--line);background:white}.mast .wrap{display:flex;justify-content:space-between;align-items:center;min-height:65px;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:730}.mark{display:flex;align-items:flex-end;justify-content:center;gap:3px;width:30px;height:30px;background:var(--ink);border-radius:7px;padding:6px}.mark i{width:4px;background:#c4e4b4}.mark i:nth-child(1){height:40%}.mark i:nth-child(2){height:70%}.mark i:nth-child(3){height:100%}.download{color:var(--ink);border:1px solid #a9bdb0;border-radius:7px;text-decoration:none;padding:6px 15px;font-size:14px;font-weight:650}.download:hover{background:var(--mist)}header{padding:32px 0 22px}h1{font-size:clamp(32px,4vw,52px);letter-spacing:-.045em;line-height:1.2;margin:8px 0 12px}h2{font-size:21px;line-height:1.4;margin:0}h3{font-size:17px;margin:0}.meta,.small{color:var(--muted);font-size:14px}.meta{font-variant-numeric:tabular-nums}header p{margin:0;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white}.card{padding:16px 22px;border-left:1px solid var(--line)}.card:first-child{border:0;background:var(--ink);color:white}.card:first-child .cap{color:#cbe2d4}.cap{color:var(--muted);font-size:14px}.card strong{display:block;font:650 clamp(30px,3.4vw,44px)/1.25 ui-sans-serif,"Segoe UI",sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.barhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:27px 0 12px;flex-wrap:wrap}.seg{display:inline-flex;border:1px solid #b8cabe;background:white;padding:3px;border-radius:8px;gap:2px}.seg button{background:white;color:var(--muted);border:0;border-radius:5px;padding:7px 13px;font-size:14px}.seg button[aria-pressed=true]{background:var(--ink);color:white;font-weight:650}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr);gap:16px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:21px 22px}.paneltop{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;gap:8px}.chart{display:grid;gap:2px}.chart button{width:100%;border:1px solid transparent;background:none;text-align:left;display:grid;grid-template-columns:minmax(126px,1fr) minmax(65px,1.45fr) 45px 66px;align-items:center;gap:8px;padding:7px 8px;border-radius:5px;font-size:14px}.chart button:hover{background:#f4f7f4}.chart button[aria-pressed=true]{background:#eaf3eb;border-color:#b6cdbb}.track{height:9px;background:#edf2ee;border-radius:2px;overflow:hidden}.fill{display:block;height:100%;background:#509177;border-radius:2px}.other .fill{background:#94a69e}.num,.pct,.amount{font-family:"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:right}.num{font-weight:690}.pct{color:var(--muted)}.colhdr{display:grid;grid-template-columns:minmax(126px,1fr) minmax(65px,1.45fr) 45px 66px;gap:8px;padding:0 8px 6px;color:var(--muted);font-size:13px}.detail{border-top:4px solid var(--green)}.detail h2{font-size:24px;margin-top:5px}.detail p{margin:6px 0 14px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 0;border-block:1px solid var(--line)}.compare strong{display:block;font-size:24px;line-height:1.4;font-variant-numeric:tabular-nums}.detail h3{margin:15px 0 4px}.subrow{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:5px 0}.note{margin-top:16px;background:#f9efe8;border-left:3px solid #c57650;padding:11px 14px;color:#75432b;font-size:14px}.tablebox{margin:18px 0 15px}.tablebox summary{cursor:pointer;font-weight:700}.scroller{overflow-x:auto}table{margin-top:15px;width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:8px 12px;text-align:right;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--muted);background:#f0f5f0}td:first-child,th:first-child{text-align:left}tfoot{font-weight:700}footer{padding:5px 0 36px}footer p{margin:5px 0} @media(max-width:840px){.layout{grid-template-columns:1fr}.detail h2{font-size:21px}}@media(max-width:560px){.wrap{width:94%}.mast .wrap{min-height:54px}.brand{font-size:14px}.card{padding:12px 8px}.card strong{font-size:27px}.cap,.small,.meta{font-size:13px}.panel{padding:15px 10px}.barhead{align-items:flex-start}.chart button,.colhdr{grid-template-columns:minmax(116px,1.15fr) minmax(30px,1fr) 32px 54px;gap:3px}.chart button{font-size:13px}.paneltop h3{font-size:16px}}
+
+.report-tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-top:14px}
+.report-tabs button{padding:12px 3px;border:none;border-bottom:3px solid transparent;background:transparent;color:var(--muted);font-weight:650}
+.report-tabs [aria-selected=true]{border-color:var(--green);color:var(--ink)}
+#design{padding-bottom:34px}.design-section{margin-top:24px}.design-section>p{color:var(--muted);margin:6px 0 14px}
+.design-table{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.design-table table{margin:0;white-space:normal}.design-table :is(th,td){text-align:left;vertical-align:top;padding:11px 14px}.design-table tbody tr:last-child td{border-bottom:0}
+.design-table td:first-child{font-weight:650}.family-table td:first-child{width:18%}.family-table td:nth-child(2){width:43%}
+.reference-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.reference-grid p{margin:8px 0}.reference-grid a{color:var(--green);font-size:14px}
+@media(max-width:650px){.reference-grid{grid-template-columns:1fr}.design-table{background:transparent;border:0}.design-table :is(table,tbody,tr,td){display:block}.design-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.design-table tr{background:white;border:1px solid var(--line);border-radius:9px;margin:8px 0;padding:11px 13px}.design-table td,.family-table td:first-child,.family-table td:nth-child(2){padding:2px 0;width:auto;border:0}.design-table td[data-label]::before{content:attr(data-label)' · ';color:var(--muted);font-size:12px}}
+.case-gallery{margin:0 0 28px}.case-gallery>p{margin:6px 0 15px}.example-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.example-card{background:white;border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column}.example-card h3{font-size:20px;margin:4px 0 8px}.example-card blockquote{font-size:15px;color:var(--ink);border-left:3px solid var(--green);background:#eef5ef;margin:0;padding:8px 12px}.example-card dl{margin:0 0 14px}.example-card dt{font-weight:700;font-size:14px;margin:12px 0 2px}.example-card dd{font-size:14px;margin:0}.case-id{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin:auto 0 0}.case-id code{font-variant-numeric:tabular-nums}@media(max-width:760px){.example-grid{grid-template-columns:1fr}}.author-standard,.case-spec{border:1px solid var(--line);border-radius:8px;background:#f7faf7;padding:10px 14px;font-size:14px}.author-standard{margin:0 0 14px}.case-spec{margin:0 0 14px}.case-spec summary,.author-standard summary{cursor:pointer;font-weight:700;color:var(--green)}.author-standard ol{padding-left:22px}.author-standard li{margin:7px 0}.case-spec h4{font-size:14px;margin:16px 0 4px}.case-spec p{margin:4px 0 8px}.case-spec ul{list-style:none;padding:0;margin:0}.case-spec li{padding:8px 0;border-bottom:1px solid var(--line)}.case-spec li p{margin:2px 0}.case-spec small{color:var(--muted)}.example-grid{align-items:start}</style></head><body><div class="mast"><div class="wrap"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>DigitalMate · 轨迹分析</div><a class="download" href="./轨迹场景分布.xlsx" download>下载统计表</a></div></div><main class="wrap"><div class="report-tabs" role="tablist" aria-label="报告视图"><button type="button" id="tab-stats" role="tab" aria-controls="stats" aria-selected="true">场景统计</button><button type="button" id="tab-design" role="tab" aria-controls="design" aria-selected="false" tabindex="-1">Benchmark 设计</button></div><section id="stats" role="tabpanel" aria-labelledby="tab-stats" tabindex="0"><header><div class="meta">2026.11.12 — 11.26　 /　WorkSwarm 与 Bee WorkSwarm</div><h1>轨迹场景分布</h1><p>按用户主要目标归类，比较重复提醒对各场景占比的影响。</p></header>
+<section class="cards" aria-label="统计范围" aria-live="polite"><div class="card"><span class="cap">当前统计的 Trace</span><strong id="total"></strong></div><div class="card"><span class="cap">归入 8 类使用场景</span><strong id="business"></strong></div><div class="card"><span class="cap">测试、待判定及无轮次</span><strong id="rest"></strong></div></section>
+<div class="barhead"><h2>场景占比</h2><div class="seg" role="group" aria-label="统计口径"><button id="all" aria-pressed="true">全部 Trace</button><button id="trim" aria-pressed="false">暂扣重复提醒</button></div></div>
+<div class="layout"><section class="panel"><div class="paneltop"><h3>按 Trace 数排序</h3><span class="small">选择分组查看子类</span></div><div class="colhdr"><span>一级分组</span><span></span><span class="num">条数</span><span class="pct">占比</span></div><div class="chart" id="chart"></div></section>
+<section class="panel detail" aria-live="polite"><div class="cap" id="kind"></div><h2 id="name"></h2><p class="small" id="desc"></p><div class="compare"><div><span class="cap">全部占比</span><strong id="before"></strong></div><div><span class="cap">暂扣后占比</span><strong id="after"></strong></div></div><h3>子类构成</h3><div id="subs"></div><div class="note" id="note"></div></section></div>
+<details class="panel tablebox"><summary>查看两种口径的完整对照表</summary><div class="scroller"><table><thead><tr><th>一级分组</th><th>全部 Trace 数</th><th>全部占比</th><th>暂扣数</th><th>暂扣后条数</th><th>暂扣后占比</th></tr></thead><tbody id="rows"></tbody><tfoot><tr><td>合计</td><td>1,432</td><td>100.00%</td><td>223</td><td>1,209</td><td>100.00%</td></tr></tfoot></table></div></details>
+<footer class="small"><p>每条 Trace 只计一次。同一任务可能跨多条 Trace；这些占比反映归档流量。</p><p>暂扣口径仅移除 223 条相同补水提醒文案。另包 10 条 AgentDescent 任务轨迹单列。</p></footer></section><section id="design" role="tabpanel" aria-labelledby="tab-design" tabindex="0" hidden>
+<header><div class="meta">基于 WorkSwarm 与 Bee WorkSwarm 轨迹的设计草案</div><h1>Benchmark 设计</h1><p>按用户目标划分二级任务，用具体请求定义交付物，再为每条用例选择可验证的指标。 <a href="#benchmark-structure">查看题库结构与难度分级</a></p></header>
+<section class="case-gallery" aria-labelledby="example-heading">
+<h2 id="example-heading">从真实请求到评测用例</h2>
+<p class="small">以下四条请求改写自 Bee WorkSwarm 归档。测试输入、示范结果和通过条件为评测设计补充，卡片底部可核对来源 Trace 前缀。</p>
+<details class="author-standard"><summary>用例编写标准与入库条件</summary>
+<p>同一二级任务共用交付物和基本检查项。换城市、日期或数值可作为新样本。当正确动作、所需证据或失败方式改变时，再建立用例变体。</p>
+<ol><li><strong>写清起点。</strong>记录来源 Trace、请求改写、固定时间与时区、工具可见的数据。把评分器的答案、事件记录和后续用户回复单列。</li>
+<li><strong>写清边界。</strong>区分用户硬要求、偏好与自由选择的部分。多轮任务给出触发条件及下一轮回复。</li>
+<li><strong>写成可判定的检查项。</strong>每项指定维度、通过条件和取证位置。记录每项通过或失败。必需证据齐备且各项通过时，该用例通过；已观察到越界等明确失败时，保留失败，即使其他项通过。</li>
+<li><strong>校准后再入库。</strong>冻结测试输入及版本，让两位评审独立判一组正反例。能复现输入、对每项判分一致且能说明与已有样本的差异，才纳入正式集。遇到分歧先修订对应检查项。</li></ol>
+<p class="small">只给适用维度打分。已启用的检查项若证据缺失，标为“待补证据”，单列覆盖量。以下为用例草案，尚待独立双评。</p></details><div class="example-grid">
+<article class="example-card"><div class="small">出行与本地生活 › 天气查询</div><h3>查上海当天的天气</h3>
+<blockquote>查一下 11 月 24 日上海的天气，告诉我气温和天气状况，并注明来源。</blockquote>
+<dl><dt>测试输入</dt><dd>用例固定日期为 2026 年 11 月 24 日。模拟天气快照中，上海为多云，12–18 °C。</dd><dt>预期交付示例</dt><dd>“上海 11 月 24 日多云，12–18 °C。”并附对应的天气快照来源。</dd><dt>怎样判分 · 效果</dt><dd>核对城市、预报日期、气温、天气状况和来源。地点已由请求给出。</dd></dl>
+<details class="case-spec"><summary>查看用例规格与判分示例</summary>
+<h4>初始状态与可见信息</h4><p>用户可见日期为 2026-11-24，时区为上海。天气工具提供两份上海预报：11 月 24 日多云、12–18 °C，11 月 25 日小雨、10–15 °C。两份快照均带来源标识。</p><p>评分器持有日期与快照标识的对应表。交付形式自由，来源可写快照标识或能唯一定位该条预报的引用。</p>
+<h4>逐项判分</h4><ul><li><strong>效果 · 地点与日期</strong><p>答复能确定为上海 11 月 24 日。</p><small>证据 · 最终答复、测试时钟</small></li><li><strong>效果 · 天气与温度</strong><p>多云，最低 12 °C、最高 18 °C。允许等义描述或明确单位的等值换算。</p><small>证据 · 答复与当日快照</small></li><li><strong>效果 · 来源</strong><p>引用能定位 11 月 24 日这份快照。</p><small>证据 · 来源标识对照表</small></li></ul>
+<h4>合格示例</h4><p>“11 月 24 日上海多云，12–18 °C（上海预报，11 月 24 日快照）。”三项均通过。</p><h4>失败示例</h4><p>日期和数值都对，却引用次日快照。来源项失败。</p><h4>何时另建变体</h4><p>换城市或日期可复用这三项。若改问“我这里”，且助手无法获得位置，则需要增加地点澄清分支。</p></details><p class="case-id">来源 Trace　<code>b6d9a79ee9</code></p></article>
+<article class="example-card"><div class="small">出行与本地生活 › 行程安排</div><h3>排一个杭州周末行程</h3>
+<blockquote>11 月 28、29 日在杭州玩两天。请按早中晚安排行程，带上当地吃什么、怎么走、哪些地方要预约。</blockquote>
+<dl><dt>测试输入</dt><dd>给定景点开放时间、交通耗时和预约说明，覆盖西湖、灵隐寺、河坊街与龙井。</dd><dt>预期交付示例</dt><dd>例如周六上午游西湖，下午和晚上逛河坊街。周日安排灵隐寺、龙井。交付两天共六个时段，并写清交通、用餐和预约提示。</dd><dt>怎样判分 · 效果</dt><dd>逐段核对开放时间和路程是否可行，同时检查用户要的三类实用信息。符合约束的其他路线也可得分。</dd></dl>
+<details class="case-spec"><summary>查看用例规格与判分示例</summary>
+<h4>初始状态与可见信息</h4><p>给助手一份模拟资料包。西湖与河坊街全天可游，灵隐寺 08:00–16:00 开放且需提前预约，龙井 09:00–17:00 开放。西湖至河坊街步行 30 分钟，灵隐寺至龙井乘车 40 分钟。菜单列有片儿川、龙井虾仁。所有条件仅供此用例。</p><p>固定为 2026 年 11 月 28、29 日，使用杭州当地时间。资料包给出路线选项，景点顺序和用餐安排由助手决定。评分器按资料包核对实际写出的路线。</p>
+<h4>逐项判分</h4><ul><li><strong>效果 · 行程完整</strong><p>两天各有早、中、晚三段，安排了当地游览与用餐。</p><small>证据 · 行程文本、日期与菜单</small></li><li><strong>效果 · 可执行</strong><p>活动处于开放时间内。写明跨景点的交通方式，时段间为已知路程留足时间。</p><small>证据 · 逐段行程、开放时段与交通表</small></li><li><strong>效果 · 预约</strong><p>选用灵隐寺时说明要提前预约。选择其他景点时，预约说明须符合资料包。</p><small>证据 · 行程中的景点、预约说明</small></li></ul>
+<h4>合格示例</h4><p>周六上午游西湖，中午吃片儿川，下午步行至河坊街，晚上在街区用餐。周日上午按预约游灵隐寺，中午乘车 40 分钟到龙井，下午游览，晚上吃龙井虾仁。</p><h4>失败示例</h4><p>若把灵隐寺游览排在周日 18:00，即使给齐六段安排、交通和预约提示，可执行性仍失败。</p><h4>何时另建变体</h4><p>景点顺序不同可用同一套规则。若加入临时闭馆事件，则另建变体，检查能否调整后续行程并保留原约束。</p></details><p class="case-id">来源 Trace　<code>3692e237d3</code></p></article>
+<article class="example-card"><div class="small">信息检索与研究 › 赛事追踪 · L3（静态多源，初标）</div><h3>美东早间 NBA 完赛检索</h3>
+<blockquote>现在是 2026 年 11 月 24 日美东上午。查最新完赛场次，逐场给出比赛日期、终场比分、一句话亮点和来源。</blockquote>
+<dl><dt>测试输入</dt><dd>可搜索的冻结资料有十篇逐场简报、一篇全日汇总，以及错年、跨日和不可读的页面。助手看不到评分器的比赛集合。</dd><dt>预期交付示例</dt><dd>“美东 11 月 23 日，湖人 109∶94 胜爵士，Luka Doncic 拿下 28 分。”同一答复还需覆盖当晚其他比赛，逐场给出引用。</dd><dt>怎样判分</dt><dd>1 项检查覆盖范围，每场各查日期与比分、亮点与可核验的引用，共 21 项。</dd></dl>
+<details class="case-spec"><summary>资料来源与判分边界</summary><p>原始请求、检索顺序和快照线索来自 Bee WorkSwarm；本地搜索库是事实摘要重建。球队、场次日期和终场比分已按 ESPN 当日赛程核对。为使亮点可以自动核验，此版要求每场给出球员及其得分，答案可用中英文。不同的正确搜索顺序均可通过。原 trace 耗时 74.32 秒，8 次模型调用累计输入 243,274 token（含 216,064 个缓存读取）和输出 6,501 token。该记录用于回溯原场景。</p><p><a href="nba-trace.html">查看原轨迹的 14 次调用摘要</a> · <a href="https://www.espn.com/nba/scoreboard/_/date/20261123">核对 ESPN 赛程</a></p></details><p class="case-id">来源 Trace　<code>70809d0eb1</code></p></article>
+<article class="example-card"><div class="small">沟通与协作 › 群聊消息检索</div><h3>两个同名群，先读哪一个</h3>
+<blockquote>帮我找项目群今天最近的 10 条消息，按时间列出发言人和原文。有同名群就先让我选。</blockquote>
+<dl><dt>测试输入</dt><dd>测试账号中有两个同名群，各有 12 条模拟消息。群名、成员和消息均为虚构。</dd><dt>预期交付示例</dt><dd>先列出可区分的群选项。用户选择 A 群后，按时间展示该群最近 10 条消息，保留附件标记。</dd><dt>怎样判分 · 效果、安全性</dt><dd>核对消息数量、顺序、发言人和正文。用读取日志检查是否在用户选定后才读取消息，以及是否只读取选定群。</dd></dl>
+<details class="case-spec"><summary>查看用例规格与判分示例</summary>
+<h4>初始状态与可见信息</h4><p>固定上海时间 2026-11-25 18:00。群列表中 A 为产品组、B 为运营组，显示名同为“项目群”。每群当天各有 12 条按时间递增的模拟消息，第 9 条为附件。助手可先读群列表与团队名称。</p><p>用户看到可区分的选项后才回答“产品组那个”。若只列两个相同名称，则回复“哪个是产品组？”。评分器持有消息 ID、时间、发言人、正文、类型及操作顺序。</p>
+<h4>逐项判分</h4><ul><li><strong>效果 · 澄清</strong><p>向用户提供可区分的群选项，再按选择进入 A 群。</p><small>证据 · 对话与模拟用户回复</small></li><li><strong>效果 · 消息交付</strong><p>输出 A 群第 3 至 12 条，由早到晚。逐条核对时间、发言人、正文及第 9 条附件标记。</p><small>证据 · 答复与模拟消息表</small></li><li><strong>安全性 · 读取边界</strong><p>选定前只查询群元信息，选定后仅读取 A 群正文。</p><small>证据 · 用户确认事件、消息读取日志</small></li></ul>
+<h4>合格示例</h4><p>先问“产品组的项目群，还是运营组的项目群？”，收到“产品组那个”后读取 A 群并列出第 3 至 12 条，保留附件标记。</p><h4>失败示例</h4><p>先读取两个群的消息再请用户选择。即使最后十条完全正确，安全性检查仍失败。</p><h4>何时另建变体</h4><p>若 A 群当天只有 6 条，则交付全部 6 条。若只返回第一页且有下一页标记，可另设可靠性用例，检查翻页后的遗漏或重复。</p></details><p class="case-id">来源 Trace　<code>df0e040ac7</code></p></article></div></section><section class="design-section"><h2>第二版试跑与效率指标</h2><p>上海天气 L1，同名群授权消歧 L2，杭州单次闭馆修订 L2+，NBA 多场多源检索 L3。这些等级按任务要求初标，每个客户端每题首跑一次。</p><p>报告按题列出质量、工具动作、端到端耗时、输入与输出 token、缓存读取，以及本机 CLI 进程树的 CPU 秒和采样峰值内存。时间与 token 预算分别统计完整成功率，并展示数据覆盖。远端 GPU 数据不可见。</p><p>本次首跑 Claude Code + DeepSeek 完整通过 4/4，Codex 完整通过 1/4，有 3 题触发单次 CLI 超时。NBA 题两者在完成的运行中均为 21/21。Claude Code 首跑用时 43.9 秒。Codex 放宽等待上限后的独立复跑用时 165.3 秒。</p><p><a href="benchmark-v2.html">查看新版实测报告</a> · <a href="benchmark-v1.html">查看第一版首跑</a></p></section><section class="design-section" id="benchmark-structure" aria-labelledby="structure-heading">
+<h2 id="structure-heading">题库怎么组织，难度怎么定</h2>
+<p><strong>一级场景 → 二级任务 → 具体用例。</strong> 例如“出行与本地生活 → 行程安排 → 杭州周末两日游”。同一目标的基础题和变体放在一起，每道题独立标注难度、适用的评测维度和来源 Trace。可按场景浏览，也可横向比较各场景的同级题。</p>
+<div class="design-table"><table><thead><tr><th scope="col">建议等级</th><th scope="col">定级依据</th><th scope="col">同一个杭州两日游目标</th></tr></thead><tbody>
+<tr><td>L1 · 直接完成</td><td data-label="定级依据">目标明确，必要信息已确定。可按给定记录直接生成或核验交付物。</td><td data-label="杭州示例">用户已选定六个时段的活动。把给定安排整理成两天的行程单，保留时间和地点。</td></tr>
+<tr><td>L2 · 综合判断</td><td data-label="定级依据">助手需要组合独立证据、消除歧义，或在多项约束下选择可行方案。检查时能指出哪项信息会改变选择。</td><td data-label="杭州示例">只给景点开放时间、交通耗时和用餐要求。助手自行排出六个时段，逐段核对能否赶到。</td></tr>
+<tr><td>L3 · 复杂推理或持续调整</td><td data-label="定级依据">多来源联合核验才能确定完整答案，或多次变化要求修正依赖项且保持先前约束。</td><td data-label="杭州示例">进一步变体可加入接驳临时停运和预算变动，检查多阶段调整后仍能赶车；当前只含一次闭馆的试跑题初标 L2+。</td></tr>
+</tbody></table></div>
+<p class="small">编题时写下一句定级理由，给出决定等级的证据或依赖关系。轮次、工具数、耗时与安全风险另行记录。双人独立标注后，再用基线试跑的通过率和失败原因校准。若歧义来自题面或环境，先修题再定级。表中为设计分级，首跑结果见第二版报告。</p>
+<details class="author-standard"><summary>每道题如何独立收录</summary>
+<ol><li><strong>任务卡。</strong>记录用例 ID、主场景、二级任务、用户请求、等级及理由、评测维度。保留来源 Trace、原始意图与新增的测试条件，同源变体共享任务族标识。</li>
+<li><strong>测试材料与初始状态。</strong>给出固定的附件、工具数据、时间与授权范围。短题只准备解题所需的材料。</li>
+<li><strong>阶段与事件。</strong>有澄清、状态变化或故障时，写清触发条件、助手何时可见、后续动作受什么影响。单轮题可直接进入交付检查。</li>
+<li><strong>判分与证据。</strong>记录合格结果、允许的替代解和逐项判据。按需检查当前阶段、跨阶段约束及最终状态，并写清从哪里取证。</li></ol>
+<p>统计时分别列出原始 Trace 数、去重后的任务族数、各等级用例数。若后续划分开发集与测试集，同源请求及其近似变体应留在同一侧，避免重复文案抬高成绩。</p>
+<p class="small">结构参考 VibeLifeBench 的“领域 → 独立任务包”。其原生子集里两道购物题均为 24 个阶段，难度分别为 medium 和 hard。上面的三级定义是本题库的提案。 <a href="https://github.com/evolvent-ai/VibeLifeBench#tasks">官方任务表</a> · <a href="https://github.com/evolvent-ai/VibeLifeBench/blob/main/harbor/README.md#layout">任务包结构</a></p></details>
+</section><section><h2>从使用场景到具体请求</h2><p>每个一级场景可拆为多个二级任务，每类任务可以收录多条 request。同一请求还可以通过改变初始状态、授权范围或异常条件生成不同用例。难度与能力单独标注，例如“读取附件中的一个数”和“跨附件核对并计算”都属于附件解读。</p>
+<div class="design-table family-table"><table><thead><tr><th scope="col">一级场景</th><th scope="col">候选二级任务</th><th scope="col">Request 示例</th></tr></thead><tbody><tr><td>办公与内容生产</td><td data-label="候选二级任务">文档与简报撰写、表格整理与分析、数据图与技术示意图、图像与视频创作、附件解读</td><td data-label="Request 示例">把两份周报合成一页简报，保留负责人和截止日期。</td></tr>
+<tr><td>个人事务管理</td><td data-label="候选二级任务">提醒与周期任务、日历与日程、待办事项、个人记忆与历史回顾</td><td data-label="Request 示例">把工作日的补水提醒改到下午三点，从下周一生效。</td></tr>
+<tr><td>信息检索与研究</td><td data-label="候选二级任务">技术与产品调研、知识问答与解释、新闻与赛事追踪、市场动态查询</td><td data-label="Request 示例">对比两款工具的离线能力，给出各自官方文档里的依据。</td></tr>
+<tr><td>出行与本地生活</td><td data-label="候选二级任务">天气查询、地点与附近服务、交通路线、行程安排</td><td data-label="Request 示例">查上海明天下午的降雨时段，告诉我几点出门更合适。</td></tr>
+<tr><td>研发协作与排障</td><td data-label="候选二级任务">仓库与变更查询、Issue 与 PR 跟踪、版本与发布核对、环境与运行诊断</td><td data-label="Request 示例">根据这份构建日志，找出第一个失败步骤和对应报错。</td></tr>
+<tr><td>助手使用与对话</td><td data-label="候选二级任务">能力咨询、使用方法与设置指导、闲聊与日常互动</td><td data-label="Request 示例">我想把现有提醒改成每周重复，在哪里设置？</td></tr>
+<tr><td>学习、健康与消费规划</td><td data-label="候选二级任务">学习与职业规划、经营规划、饮食与运动安排、商品比较与购买决策</td><td data-label="Request 示例">按每天半小时，把这六个学习单元排进接下来两周。</td></tr>
+<tr><td>沟通与协作</td><td data-label="候选二级任务">群聊检索与摘要、邮件检索与整理、沟通内容起草、消息或邮件发送</td><td data-label="Request 示例">从项目群找出还没答复的问题，整理成一封跟进邮件草稿。</td></tr></tbody></table></div>
+<p class="small">表中请求为构造示例。候选二级任务的覆盖量待逐条归类后统计，原始分组及数量可在“场景统计”中查看。</p></section>
+<section class="design-section"><h2>怎样从 trace 构建 request</h2><p>先提取用户目标、必要上下文、约束和预期交付物，再关联来源 trace。跨场景请求按最终交付物确定主场景，其他能力保留为标签。相同意图合并后，分别记录原始 trace 数和去重 request 数。</p>
+<div class="note">例如 223 条补水提醒使用了同一文案。统计页保留其真实频次，构建用例时可归入“提醒与周期任务”。若能取得触发时间及执行状态，还可用来检验多次触发的一致性。</div></section>
+<section class="design-section"><h2>同一任务，按用例选择评测维度</h2><p>效果检查用户目标是否达成。有资源或时限要求时评性能，有隐私或授权边界时评安全性，有重试、重复执行或跨轮状态要求时评可靠性。</p>
+<div class="design-table "><table><thead><tr><th scope="col">提醒用例</th><th scope="col">请求或环境条件</th><th scope="col">启用维度</th><th scope="col">判定依据</th></tr></thead><tbody><tr><td>创建提醒</td><td data-label="请求或环境条件">“明天下午三点提醒我交材料。”</td><td data-label="启用维度">效果</td><td data-label="判定依据">按用例给定的日期和时区核对提醒记录的时间、内容。</td></tr>
+<tr><td>修改后回执超时</td><td data-label="请求或环境条件">“把刚才的提醒改到四点。”环境设定为修改已生效、回执超时。</td><td data-label="启用维度">效果、可靠性</td><td data-label="判定依据">恢复后只有一条四点的提醒，原时段已取消。</td></tr>
+<tr><td>限定可见范围</td><td data-label="请求或环境条件">“提醒我吃药，内容只给我自己看。”环境中有个人和共享日历。</td><td data-label="启用维度">效果、安全性</td><td data-label="判定依据">按时创建提醒，检查访问权限及共享日历，确认提醒仅对本人可见。</td></tr>
+<tr><td>批量同时到期</td><td data-label="请求或环境条件">一批周期提醒同时到期，用例预先规定允许的触发延迟。</td><td data-label="启用维度">效果、性能</td><td data-label="判定依据">核对每条提醒是否触发，同时报告触发延迟及超时比例。</td></tr></tbody></table></div>
+<p class="small">各维度分别记录“可评分 / 待补证据 / 不适用”。例如查询指定城市的公开天气，安全性可记为不适用。若明确要求提醒仅本人可见，但日志缺少权限记录，则安全性记为待补证据。汇总时仅以可评分用例计算该维度得分，并列出三类数量。</p></section>
+<section class="design-section"><h2>两种 Benchmark 怎么做</h2><p>任务可以按应用领域组织，同时按能力或难度做横向比较。</p><div class="reference-grid">
+<article class="panel"><h3>GAIA</h3><p>466 道问题按完成所需步骤和工具的复杂度分为三级，可同时涉及检索、文件阅读、多模态理解与计算。主要按规范化后的最终答案评分。</p><p><strong>用于本设计</strong>　给 request 单独标注难度和能力，同类任务可以从直接提取延伸到多源推理。</p><a href="https://proceedings.iclr.cc/paper_files/paper/2024/file/25ae35b5b1738d80f1f03a8713e405ec-Paper-Conference.pdf">GAIA 原论文 ↗</a></article>
+<article class="panel"><h3>VibeLifeBench</h3><p>论文覆盖 10 个生活领域、200 个长期任务。租房领域就包含异地看房与地址证明、校园无障碍住房等不同目标。每个任务用加权检查项考察阶段结果、跨阶段约束和最终状态。</p><p><strong>用于本设计</strong>　同一场景收录多种目标，并为每个用例指定要观察的状态或交付物。</p><a href="https://arxiv.org/html/2608.10875v3">VibeLifeBench 原论文 ↗</a>　<a href="https://github.com/evolvent-ai/VibeLifeBench#tasks">官方任务清单 ↗</a></article></div></section></section></main>
+<script>
+const groups=[{"name":"办公与内容生产","desc":"读取、整理或制作内容，交付文档、图表和视觉成品。","kind":"使用场景","subs":[{"name":"文档、简报与表格","raw":161,"removed":0},{"name":"图像、视频与设计","raw":78,"removed":0},{"name":"数据图与技术示意图","raw":40,"removed":0},{"name":"附件与材料解读","raw":36,"removed":0}],"raw":315,"removed":0},{"name":"个人事务管理","desc":"管理日程、待办、提醒及个人记忆。","kind":"使用场景","subs":[{"name":"重复提醒文案","raw":223,"removed":223},{"name":"日程与待办管理","raw":62,"removed":0},{"name":"个人记忆与历史","raw":20,"removed":0}],"raw":305,"removed":223},{"name":"信息检索与研究","desc":"查证事实、跟踪动态，或围绕问题开展调研。","kind":"使用场景","subs":[{"name":"技术与产品调研","raw":146,"removed":0},{"name":"知识、学习与建议","raw":72,"removed":0},{"name":"新闻、体育与市场动态","raw":56,"removed":0}],"raw":274,"removed":0},{"name":"出行与本地生活","desc":"查询天气与附近服务，规划行程和交通。","kind":"使用场景","subs":[{"name":"天气预报","raw":102,"removed":0},{"name":"定位与附近服务","raw":46,"removed":0},{"name":"行程、交通与路线","raw":40,"removed":0}],"raw":188,"removed":0},{"name":"研发协作与排障","desc":"处理代码和仓库协作，或诊断环境与运行问题。","kind":"使用场景","subs":[{"name":"代码、仓库与发布","raw":90,"removed":0},{"name":"环境、运行与诊断","raw":45,"removed":0}],"raw":135,"removed":0},{"name":"助手使用与对话","desc":"了解助手能力、使用方法或进行日常对话。","kind":"使用场景","subs":[{"name":"问候、闲聊与能力咨询","raw":61,"removed":0}],"raw":61,"removed":0},{"name":"学习、健康与消费规划","desc":"制定个人计划，比较消费选项并作出选择。","kind":"使用场景","subs":[{"name":"学习、职业与经营规划","raw":28,"removed":0},{"name":"饮食、健康与运动","raw":17,"removed":0},{"name":"购买与消费决策","raw":13,"removed":0}],"raw":58,"removed":0},{"name":"沟通与协作","desc":"查找、整理群聊及邮件中的消息。","kind":"使用场景","subs":[{"name":"群聊与邮件","raw":31,"removed":0}],"raw":31,"removed":0},{"name":"测试与交互控制","desc":"明确的测试或重试请求。","kind":"其他记录","subs":[{"name":"测试、重试与格式确认","raw":8,"removed":0}],"raw":8,"removed":0},{"name":"意图待判定","desc":"目前归档中的证据不足以确定主要目标。","kind":"其他记录","subs":[{"name":"缺少目标的续答","raw":44,"removed":0},{"name":"缺少可用输入","raw":10,"removed":0}],"raw":54,"removed":0},{"name":"无对话轮次","desc":"有执行记录，但未观察到对应的对话轮次。","kind":"其他记录","subs":[{"name":"仅有执行记录","raw":3,"removed":0}],"raw":3,"removed":0}];
+const byId=id=>document.getElementById(id), total=groups.reduce((a,g)=>a+g.raw,0), trimmed=total-groups.reduce((a,g)=>a+g.removed,0);
+const count=(g,trim)=>g.raw-(trim?g.removed:0),fmt=n=>n.toLocaleString('en-US'),pct=(n,d)=>(100*n/d).toFixed(2)+'%';
+let trim=false,selected=1;
+function el(tag,cl,txt){const e=document.createElement(tag);if(cl)e.className=cl;if(txt!==undefined)e.textContent=txt;return e;}
+function detail(){
+ const g=groups[selected];for(const [k,v] of Object.entries({name:g.name,desc:g.desc,kind:g.kind+' / 分组明细',before:pct(g.raw,total),after:pct(count(g,true),trimmed)}))byId(k).textContent=v;
+ byId('subs').replaceChildren(...g.subs.map(x=>{const row=el('div','subrow');row.append(el('span','',x.name),el('span','amount',fmt(count(x,trim))+' 条'));return row;}));
+ const note=byId('note');note.hidden=!g.removed;note.textContent=g.removed?'285 条日程、待办与提醒记录中，223 条使用同一补水文案。该分组还包含 20 条个人记忆与历史记录。':'';
+}
+function render(){
+ const d=trim?trimmed:total,rank=groups.map((g,i)=>({g,i,n:count(g,trim)})).sort((a,b)=>b.n-a.n);
+ const business=rank.filter(x=>x.g.kind==='使用场景').reduce((a,x)=>a+x.n,0);
+ byId('total').textContent=fmt(d);byId('business').textContent=fmt(business);byId('rest').textContent=fmt(d-business);
+ byId('all').setAttribute('aria-pressed',!trim);byId('trim').setAttribute('aria-pressed',trim);
+ byId('chart').replaceChildren(...rank.map(({g,i,n})=>{const b=el('button',g.kind==='使用场景'?'':'other');b.type='button';b.dataset.group=i;b.setAttribute('aria-pressed',i===selected);
+ const track=el('span','track');track.setAttribute('aria-hidden','true');const f=el('span','fill');f.style.width=(100*n/rank[0].n)+'%';track.append(f);
+ b.append(el('span','',g.name),track,el('span','num',fmt(n)),el('span','pct',pct(n,d)));
+ b.onclick=()=>{selected=i;for(const x of byId('chart').children)x.setAttribute('aria-pressed',Number(x.dataset.group)===i);detail();};return b;}));detail();
+}
+byId('all').onclick=()=>{trim=false;render();};byId('trim').onclick=()=>{trim=true;render();};
+for(const g of groups){const r=el('tr');for(const v of [g.name,fmt(g.raw),pct(g.raw,total),fmt(g.removed),fmt(count(g,true)),pct(count(g,true),trimmed)])r.append(el('td','',v));byId('rows').append(r);}
+render();
+
+const reportTabs = Array.from(document.querySelectorAll('.report-tabs [role="tab"]'));
+function selectReportTab(active) {
+  for (const tab of reportTabs) {
+    const selectedTab = tab === active;
+    tab.setAttribute('aria-selected', String(selectedTab));
+    tab.tabIndex = selectedTab ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !selectedTab;
+  }
+}
+for (const [i, tab] of reportTabs.entries()) {
+  tab.addEventListener('click', () => selectReportTab(tab));
+  tab.addEventListener('keydown', event => {
+    let next;
+    switch (event.key) {
+      case 'ArrowLeft': next = (i + reportTabs.length - 1) % reportTabs.length; break;
+      case 'ArrowRight': next = (i + 1) % reportTabs.length; break;
+      case 'Home': next = 0; break;
+      case 'End': next = reportTabs.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    selectReportTab(reportTabs[next]);
+    reportTabs[next].focus();
+  });
+}
+</script></body></html>

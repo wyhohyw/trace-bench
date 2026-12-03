@@ -10,6 +10,10 @@ node run.mjs --task travel --agent faulty
 
 每次运行产生独立的 runs 子目录。打开 report.html 查看分项得分，展开阶段即可查看助手收到的消息、工具访问、答复与写入后的状态。results.json 保存同一份可机读证据。可用 --out 指定新目录。已附第一版双对照试跑的 [报告](runs/verified/report.html)。
 
+## HTML 页面
+
+[轨迹场景统计与用例设计](docs/index.html)可切换统计和设计标签、下载统计表，并查看 NBA 原轨迹的 14 次工具调用摘要。[第二版实测报告](docs/benchmark-v2.html)列出逐题成绩、预算与资源消耗，[第一版报告](docs/benchmark-v1.html)保留首次试跑结果。克隆仓库后，用浏览器打开 `docs/index.html` 即可交互浏览。
+
 ## 任务与评分
 
 | 用例 | 初标难度 | 评测内容 |
