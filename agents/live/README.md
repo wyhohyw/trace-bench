@@ -26,3 +26,17 @@ try {
 在命令末尾加 `--task chat` 可单独复跑同名群用例。新试跑会自动写入 runs 的独立子目录。详情页记录端到端耗时，包含 CLI 启动和多次网络请求。每题一次，未做成本核算、延迟压测或稳定性测试。
 
 第二版在相同的 CLI 协议和每次调用 120 秒超时下增加了冻结网页检索、逐次 token 计量与 Windows 本机进程树采样。若 CLI 超时未回报用量，报告展示已采集部分和覆盖率。请用跨客户端的 compare-runs.mjs 报告对照各题质量、时间及 token 预算。
+
+## DigitalMate 本机实跑
+
+使用 Linux 或 WSL、Node.js 20+ 和 DigitalMate 已安装的 Hive 服务环境。配置 `HIVE_QA_API_BASE`、`HIVE_QA_MODEL_NAME` 和 `HIVE_QA_API_KEY`。服务环境由 DigitalMate 仓的 `tests/eval/hive-live/build_server_env.py` 生成，包含 `server-env.json` 和对应的 Python 虚拟环境。首次实测使用 DigitalMate 提交 `481c4b20b4a2a3e30bae1e8183b987fa343dbdbb`。
+
+在 trace-bench 根目录，使用该环境的解释器启动。输出目录应为新目录。省略 `--task weather` 会顺序运行全部四题。
+
+```sh
+/path/to/server-env/venv/bin/python agents/live/run-digitalmate.py \
+  --server-env /path/to/server-env/server-env.json \
+  --out runs/digitalmate-trial --task weather
+```
+
+每题创建一个独立的本地 DigitalMate Hive 实例，使用真实 WebSocket 消息接口。模型决定如何查询或写入，Node 判分器执行题内冻结工具。等待每次产品答复的上限为 120 秒。代理记录模型用量，WSL 采样服务进程树的 CPU 和 RSS。计时从服务握手之后开始。逐题的 `result/report.html`、`product-turns.jsonl` 和 `resources.json` 可在输出目录查看。输出还包含隔离服务工作区和日志，仅留在本地。

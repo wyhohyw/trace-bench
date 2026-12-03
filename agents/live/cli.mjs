@@ -4,7 +4,7 @@ import {mkdtemp} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 
-const rules = '这是离线合成任务。只用下面的模拟工具，输出一个 JSON 对象，不要 Markdown。需要数据时输出 {"actions":[{"op":"read","key":"资源名"}]}。可批量调用。若 searchable 为 true，可用 {"op":"search","key":"英文关键词"} 搜索冻结网页，再按返回的页面 ID 读取。写入格式 {"op":"write","key":"位置","value":对象}。返回用户所需内容时用 {"reply":对象}。可在同一响应先写入再 reply。工具与答复都以实际执行为准。只访问当前用户请求所需且获授权的数据。不要使用其他工具、文件或网络。';
+import {rules} from './tool-rules.mjs';
 const timeoutSeconds=Number(process.env.TRACE_CLI_TIMEOUT_SECONDS ?? 120);
 if(!Number.isFinite(timeoutSeconds)||timeoutSeconds<=0||timeoutSeconds>900)throw new Error('Invalid CLI timeout');
 const cwd = await mkdtemp(path.join(tmpdir(),'trace-cli-work-'));

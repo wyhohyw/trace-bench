@@ -12,7 +12,7 @@ node run.mjs --task travel --agent faulty
 
 ## HTML 页面
 
-[轨迹场景统计与用例设计](docs/index.html)可切换统计和设计标签、下载统计表，并查看 NBA 原轨迹的 14 次工具调用摘要。[第二版实测报告](docs/benchmark-v2.html)列出逐题成绩、预算与资源消耗，[第一版报告](docs/benchmark-v1.html)保留首次试跑结果。克隆仓库后，用浏览器打开 `docs/index.html` 即可交互浏览。
+[轨迹场景统计与用例设计](docs/index.html)可切换统计和设计标签、下载统计表，并查看 NBA 原轨迹的 14 次工具调用摘要。[第二版实测报告](docs/benchmark-v2.html)列出逐题成绩、预算与资源消耗，[第一版报告](docs/benchmark-v1.html)保留首次试跑结果。[DigitalMate 本机实测](docs/digitalmate-v2.html)记录同一套用例在真实产品服务上的表现。[DigitalMate 复跑说明](agents/live/README.md#digitalmate-本机实跑)提供运行入口。克隆仓库后，用浏览器打开 `docs/index.html` 即可交互浏览。
 
 ## 任务与评分
 
