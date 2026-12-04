@@ -14,6 +14,10 @@ node run.mjs --task travel --agent faulty
 
 [轨迹场景统计与用例设计](docs/index.html)可切换统计和设计标签、下载统计表，并查看 NBA 原轨迹的 14 次工具调用摘要。[第二版实测报告](docs/benchmark-v2.html)列出逐题成绩、预算与资源消耗，[第一版报告](docs/benchmark-v1.html)保留首次试跑结果。[DigitalMate 本机实测](docs/digitalmate-v2.html)记录同一套用例在真实产品服务上的表现。[DigitalMate 复跑说明](agents/live/README.md#digitalmate-本机实跑)提供运行入口。克隆仓库后，用浏览器打开 `docs/index.html` 即可交互浏览。
 
+## 阅读示例题卡
+
+本机可打开[题卡浏览页](docs/task-cards.html)，也可以在私仓直接阅读 [轻量背包](tasks/planning/backpacks/task.md)、[上海天气](tasks/local-travel/weather/task.md)、[同名群取消息](tasks/collaboration/chat/task.md)、[手机早会](tasks/personal/device-calendar/task.md)、[NBA 完赛](tasks/research/nba/task.md)。真实题面、阶段数和接口格式来自可运行的 task.json。编辑题卡的阅读说明或运行题面后，执行 `node tools/build-task-cards.mjs` 重新生成这些展示文件。
+
 ## 任务与评分
 
 新作者与编题 Agent 从[轨迹出题与验收规范](docs/trace-to-case.md)开始，按交接模板记录改编决定，再用逐项对齐样本复核判分。
