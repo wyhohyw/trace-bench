@@ -33,7 +33,7 @@
  <li>1,432 条中，1,121 条可从轮次消息信封或同链路、时间匹配的代理输入确认来源为 web，238 条为定时触发，73 条来源未确认（含无对话轮次）。网页来源中另扣除 8 条测试、重试与格式控制，余下 1,113 轮。网页入口也可能用于人工测试。</li>
  <li>提问包括请求、指令和追问。对提取出的任务正文做 Unicode NFKC 和空白归一，在同一工作区内按全文相同去重。不同措辞、不同时点的不同文本和依赖上下文的追问分别保留，未做语义合并；重复文本取最早的记录归类。文案以归档可提取的部分为准。</li>
  <li>去重数相同时，依次比较有效网页提问轮次、原始轨迹数，再以固定工作区顺序打破并列。份额分母为 1,024 次工作区内去重提问。</li></ul></section></section><section id="design" role="tabpanel" aria-labelledby="tab-design" tabindex="0" hidden>
-<header><div class="meta">基于 WorkSwarm 与 Bee WorkSwarm 轨迹的设计草案</div><h1>Benchmark 设计</h1><p>按用户目标划分二级任务，用具体请求定义交付物，再为每条用例选择可验证的指标。 <a href="#benchmark-structure">查看题库结构与难度分级</a> · <a href="#calendar-case">查看手机早会案例</a></p></header><section class="case-study" id="calendar-case" aria-labelledby="calendar-case-title">
+<header><div class="meta">基于 WorkSwarm 与 Bee WorkSwarm 轨迹的设计草案</div><h1>Benchmark 设计</h1><p>按用户目标划分二级任务，用具体请求定义交付物，再为每条用例选择可验证的指标。 <a href="#benchmark-structure">查看题库结构与难度分级</a> · <a href="#calendar-case">查看手机早会案例</a></p></header><section class="design-section" id="authoring-guide"><h2>如何把新轨迹编成一道题</h2><p>出题与验收规范含选材判断、交接模板、任务包接口、逐项判分样本和独立复核流程。<a href="https://github.com/wyhohyw/trace-bench/blob/main/docs/trace-to-case.md">阅读排版版文档（私仓）</a> · <a href="trace-to-case.md">打开本地 Markdown</a></p></section><section class="case-study" id="calendar-case" aria-labelledby="calendar-case-title">
  <div class="case-slice" id="calendar-structure"><h2 id="calendar-case-title">案例拆解 · 手机早会写进去了吗？</h2>
  <p class="case-context">个人事务管理 / 日程与待办管理　·　L2 写入结果核验　·　Trace <code>0e54f47990e9</code></p>
  <p>原始请求有两种结局：能回读到目标早会，就报告成功；只有含糊回执，就说明卡点。题卡固定了第二种结局，让每个 Agent 面对相同的证据。</p>
