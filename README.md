@@ -80,3 +80,14 @@ node run.mjs --list
 node --test grading/coverage.test.mjs grading/acceptance.test.mjs v2-regression.test.mjs
 node run.mjs --task pr-review --task backpacks --agent reference
 ```
+
+## 无提醒的定时复查试验
+
+用户只在开始时给一次委托。日历按真实经过的时间静默改变；被测端自行安排查询。此试验独立于九题榜单。内置 reference 和 idle 均为脚本对照。默认每 2 秒查一次，最多三次，容差 ±0.4 秒。每次最多观察 8.4 秒；只能验证观察窗内的行为。支持 second、third 和 never 三种状态变化时机。
+
+```powershell
+node pilots/calendar-followup/run.mjs --agent reference --variant third
+node pilots/calendar-followup/run.mjs --agent idle --variant never
+```
+
+可用 `--out 新文件.json` 保存时间戳、实际读取的数据和判定结果。`--agent` 也可指定可信本地模块，默认导出 `startAgent(request, tools)`，启动后自行维护定时机制。用 `--interval-ms` 预设适合产品调度精度的间隔。对接真实产品时只转发初始任务，读取与回报必须来自产品；需另取产品调度日志区分后台定时任务与前台进程等待。本次仅验证观察器和脚本对照。[逐轮记录](pilots/calendar-followup/example-results.json)
