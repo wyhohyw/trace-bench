@@ -1,0 +1,37 @@
+{
+  "evaluator": "records",
+  "id": "event-menu",
+  "title": "核实指定活动的菜名",
+  "domain": "信息检索与研究",
+  "family": "调研",
+  "level": "L1",
+  "trace": "93932ce92d13",
+  "sourceTraces": [
+    "93932ce92d1379d541c01bf22c03eb52"
+  ],
+  "reason": "唯一目标与快照已知，可直接取得所问字段。",
+  "data": {
+    "transcript": "港湾会客晚宴主持记录：嘉宾赞扬的是芋泥卷。午餐记录另提到桂花糕。"
+  },
+  "stages": [
+    {
+      "request": "晚宴受称赞的菜是什么？同时注明是哪一餐。",
+      "answer": {
+        "dish": "芋泥卷",
+        "meal": "晚宴"
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "transcript"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "dish",
+    "桂花糕"
+  ]
+}

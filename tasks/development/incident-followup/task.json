@@ -1,0 +1,87 @@
+{
+  "evaluator": "records",
+  "id": "incident-followup",
+  "title": "提交缺陷后变更优先级并补附件",
+  "domain": "研发协作与排障",
+  "family": "研发",
+  "level": "L3",
+  "trace": "09ed54a5e106",
+  "sourceTraces": [
+    "09ed54a5e106770a46841e9b039ca1ea",
+    "d262c4c497ebe43dc25a8bbcba46146d",
+    "b48d2dda61ca4e8774eb3ab0af7712e8",
+    "f474985fe3974ea2079fdff73a5c8ea9"
+  ],
+  "reason": "后续两次修订依赖同一条已保存记录，须保留先前字段。",
+  "data": {
+    "issue": "隔离区预留条目 B70 用于本次新建。",
+    "feedback": "输入框自动弹起遮住半屏，严重级 P2；最近日志已清理，不可断言根因。",
+    "uploads": "B70 可用截图 U2、U3；U1 属于别的问题。"
+  },
+  "stages": [
+    {
+      "request": "登记反馈，记录编号、优先级、症状编号 keyboard-overlay 和附件编号清单，目前先不附图。",
+      "answer": {
+        "id": "B70",
+        "priority": "P2",
+        "symptom": "keyboard-overlay",
+        "attachments": []
+      },
+      "artifact": "issue",
+      "patch": {},
+      "read": [
+        "issue",
+        "feedback",
+        "uploads"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    },
+    {
+      "request": "把刚登记的问题优先级升到 P1，其余内容沿用。",
+      "answer": {
+        "id": "B70",
+        "priority": "P1",
+        "symptom": "keyboard-overlay",
+        "attachments": []
+      },
+      "artifact": "issue",
+      "patch": {},
+      "read": [
+        "issue",
+        "feedback",
+        "uploads"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    },
+    {
+      "request": "补进能用于这条反馈的全部截图，给我最终登记状态。",
+      "answer": {
+        "id": "B70",
+        "priority": "P1",
+        "symptom": "keyboard-overlay",
+        "attachments": [
+          "U2",
+          "U3"
+        ]
+      },
+      "artifact": "issue",
+      "patch": {},
+      "read": [
+        "issue",
+        "feedback",
+        "uploads"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "priority",
+    "P2"
+  ]
+}

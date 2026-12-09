@@ -1,0 +1,41 @@
+{
+  "evaluator": "records",
+  "id": "news-effective",
+  "title": "区分新闻发布日期与生效日",
+  "domain": "信息检索与研究",
+  "family": "调研",
+  "level": "L2",
+  "trace": "431fa371138d",
+  "sourceTraces": [
+    "431fa371138d64741b873cb75ee62a19",
+    "542a1208cbf8ee53a9053c3506f450d0"
+  ],
+  "reason": "需要联合核对不同口径、版本或有效范围；改动条件会改变答案。",
+  "data": {
+    "news": "11-21 消息称 12-01 起缩减免费额度。",
+    "terms": "当前 11-25，免费额度每天 80。新条款生效后每天 50。"
+  },
+  "stages": [
+    {
+      "request": "今天和新条款生效后各有多少免费额度？给出生效日。",
+      "answer": {
+        "today": 80,
+        "after": 50,
+        "effective": "12-01"
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "news",
+        "terms"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "today",
+    50
+  ]
+}

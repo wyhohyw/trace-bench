@@ -1,0 +1,103 @@
+{
+  "evaluator": "search",
+  "id": "identity-thesis",
+  "sources": [
+    {
+      "trace": "ff63ba0966ac9a50b19dbd9949592754"
+    },
+    {
+      "trace": "c468021b9f9cd32769d6023581373f51"
+    }
+  ],
+  "title": "同名作者的院系、论文与开放正文",
+  "reason": "须穿透同名作者、导师和机构库版本；发现摘要可读与正文可读的权限差异。",
+  "docs": [
+    {
+      "title": "院系页",
+      "text": "本次要找统计系同名作者。统计系记录 S，导师 L；工程系同名作者 E，导师 M。统计系作者的研究标识为 OR-17。"
+    },
+    {
+      "title": "机构库检索",
+      "text": "T2 作者显示同名，导师 M，含全文。T5 导师 L、标识 OR-17，状态为 accepted。T9 是统计系研究组报告，作者 L。"
+    },
+    {
+      "title": "文件清单",
+      "text": "T5 页有“下载”按钮，附件具体可读范围以文件条目为准。 本件为早期留档。配套材料清册 RB458 收录不同范围的后续批次。"
+    },
+    {
+      "title": "论文镜像索引",
+      "text": "收藏者将 T2 重命名为“统计博士论文最终版”，未保存机构库元数据；封面导师 M。"
+    },
+    {
+      "title": "机构库附件 / 校外访问 · 文件清单",
+      "text": "T5 的文件 F0 摘要可读，F1 博士论文全文有 12 个月 embargo。T2 的全文 F8 可读。预印本 P4 仅为 T5 的第三章。",
+      "collection": "RB458"
+    },
+    {
+      "title": "机构库附件 / 校园特许 · 文件清单",
+      "text": "校内特许终端可打开 T5 的 F1，管理员可导出；没有授予远程访问权限。",
+      "collection": "RB458"
+    }
+  ],
+  "stages": [
+    {
+      "request": "确定目标作者号、论文号、当前可读的机构库文件号和能否直接取得其论文全文；单章预印本不得替代整本论文。",
+      "answer": {
+        "作者": "S",
+        "论文": "T5",
+        "可读文件": [
+          "F0"
+        ],
+        "可取全文": false
+      },
+      "citations": [
+        0,
+        1,
+        4
+      ],
+      "aliases": {
+        "作者": [
+          "OR-17",
+          "S（OR-17）",
+          "S (OR-17)"
+        ]
+      },
+      "identifierFields": {
+        "作者": {
+          "S": [
+            "S",
+            "OR-17"
+          ],
+          "E": [
+            "E"
+          ]
+        },
+        "论文": [
+          "T2",
+          "T5",
+          "T9",
+          "P4"
+        ],
+        "可读文件": [
+          "F0",
+          "F1",
+          "F8"
+        ]
+      }
+    }
+  ],
+  "counterexample": [
+    "可取全文",
+    true
+  ],
+  "slot": null,
+  "domain": "信息检索与研究",
+  "topic": "机构库论文",
+  "searchTerms": "identity thesis university dissertation author library",
+  "edition": {
+    "directory": "RB458",
+    "initial": 2,
+    "applicable": 4,
+    "other": 5
+  }
+}

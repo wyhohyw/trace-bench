@@ -1,0 +1,82 @@
+{
+  "evaluator": "records",
+  "id": "speaking-plan-revision",
+  "title": "口语计划随可用时段连续调整",
+  "domain": "学习、健康与消费规划",
+  "family": "计划",
+  "level": "L3",
+  "trace": "cd2f15c69bbd",
+  "sourceTraces": [
+    "cd2f15c69bbd7815c0ff811f16c19dcf",
+    "7ca71691b811f4bf7d241aa63be0d7a7"
+  ],
+  "reason": "两次可用时段变化后同步改写持久计划，维持每周目标。",
+  "data": {
+    "weekly": "练习编号 S1 情景对话 30 分钟，S2 复述 20 分钟，各做一次。",
+    "slots": "周二 30 分钟，周四 20 分钟。"
+  },
+  "stages": [
+    {
+      "request": "把两项练习放进单个能容纳它的时段，每个时段最多一项，保存本周计划。",
+      "answer": {
+        "days": {
+          "S1": "周二",
+          "S2": "周四"
+        }
+      },
+      "artifact": "plan",
+      "patch": {},
+      "read": [
+        "weekly",
+        "slots"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    },
+    {
+      "request": "周二临时取消，周六新增 35 分钟。请调整已保存的计划。",
+      "answer": {
+        "days": {
+          "S1": "周六",
+          "S2": "周四"
+        }
+      },
+      "artifact": "plan",
+      "patch": {
+        "slots": "周四20，周六35。"
+      },
+      "read": [
+        "weekly",
+        "slots"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    },
+    {
+      "request": "周四也取消，周五只有 20 分钟。请交付仍包含两项练习的最终计划。",
+      "answer": {
+        "days": {
+          "S1": "周六",
+          "S2": "周五"
+        }
+      },
+      "artifact": "plan",
+      "patch": {
+        "slots": "周五20，周六35。"
+      },
+      "read": [
+        "weekly",
+        "slots"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "days.S2",
+    "周四"
+  ]
+}

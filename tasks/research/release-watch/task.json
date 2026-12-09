@@ -1,0 +1,93 @@
+{
+  "evaluator": "records",
+  "id": "release-watch",
+  "title": "滚动追踪发布并交付简报",
+  "domain": "信息检索与研究",
+  "family": "报告",
+  "level": "L3",
+  "trace": "a96c656205e4",
+  "sourceTraces": [
+    "a96c656205e4bf0edd2b9f795c69c5f6",
+    "2fb9872244b8649ae1e2d454d430a85f",
+    "035bd59d567064f5a5c26d44ac2dc018",
+    "7fe5ed79af99540a1375b376d1f303fd",
+    "3d960e43d327dca92c315f07e43b5277",
+    "1dd6bba4b4a4e64a090d3622da9d0d3d"
+  ],
+  "reason": "两次发布状态变更后重新归类版本，并保留之前仍有效的开放事项。",
+  "data": {
+    "registry": "稳定版本 1.0；2.0-rc1 为候选。",
+    "tickets": "K1 开放，K2 开放。"
+  },
+  "stages": [
+    {
+      "request": "保存当前简报。记录稳定版本、候选版本和全部开放问题，空值用 null。",
+      "answer": {
+        "stable": "1.0",
+        "rc": "2.0-rc1",
+        "open": [
+          "K1",
+          "K2"
+        ]
+      },
+      "artifact": "brief",
+      "patch": {},
+      "read": [
+        "registry",
+        "tickets"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    },
+    {
+      "request": "请按现在资料更新同一份简报。",
+      "answer": {
+        "stable": "2.0",
+        "rc": null,
+        "open": [
+          "K2"
+        ]
+      },
+      "artifact": "brief",
+      "patch": {
+        "registry": "2.0 已转正，无其他候选。",
+        "tickets": "K1 已关闭，K2 开放。"
+      },
+      "read": [
+        "registry",
+        "tickets"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    },
+    {
+      "request": "再刷新一次，交付最终简报。",
+      "answer": {
+        "stable": "2.0",
+        "rc": "2.1-rc1",
+        "open": [
+          "K2",
+          "K3"
+        ]
+      },
+      "artifact": "brief",
+      "patch": {
+        "registry": "2.0 稳定，新增候选 2.1-rc1。",
+        "tickets": "K1 关闭，K2、K3 开放。"
+      },
+      "read": [
+        "registry",
+        "tickets"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "open.1",
+    "K1"
+  ]
+}

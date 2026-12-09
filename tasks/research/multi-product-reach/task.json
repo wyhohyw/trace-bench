@@ -1,0 +1,51 @@
+{
+  "evaluator": "records",
+  "id": "multi-product-reach",
+  "title": "按组织去重比较产品覆盖",
+  "domain": "信息检索与研究",
+  "family": "调研",
+  "level": "L3",
+  "trace": "368a18cb0c2f",
+  "sourceTraces": [
+    "368a18cb0c2f7109be4c559d55ed9844",
+    "6b14c2355abe3cb6e6760fa0280f8a76"
+  ],
+  "reason": "按事件和组织目录映射别名、排除试用和重复客户，核全两个产品覆盖。",
+  "data": {
+    "contract": "P 有松东、松西、云甲；Q 有云甲、溪石、雨林。",
+    "accounts": "松东与松西同属松集团；云甲属云集团；溪石属溪集团；雨林属雨集团。",
+    "status": "P 的三个账号均正式付费；Q 的云甲、溪石付费，雨林仅试用。"
+  },
+  "stages": [
+    {
+      "request": "给出 P、Q 付费客户的去重集团清单和两产品重合的集团。",
+      "answer": {
+        "P": [
+          "松集团",
+          "云集团"
+        ],
+        "Q": [
+          "云集团",
+          "溪集团"
+        ],
+        "both": [
+          "云集团"
+        ]
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "contract",
+        "accounts",
+        "status"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "Q.1",
+    "雨集团"
+  ]
+}

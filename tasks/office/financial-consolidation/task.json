@@ -1,0 +1,47 @@
+{
+  "evaluator": "records",
+  "id": "financial-consolidation",
+  "title": "按合并范围编制业务对比表",
+  "domain": "办公与内容生产",
+  "family": "报告",
+  "level": "L3",
+  "trace": "8a7540af2ea4",
+  "sourceTraces": [
+    "8a7540af2ea4f6d4bf8b2296c8e5c392"
+  ],
+  "reason": "逐实体查报告期与持有范围，剔除内部交易和期后收购，核出各业务及总额。",
+  "data": {
+    "scope": "FY25 集团含母公司 P 与子公司 S，T 于 FY26 才并入。",
+    "sales": "P 外部硬件60、外部服务20、向 S 销售硬件10；S 外部硬件15、外部服务25；T 外部服务50。",
+    "rule": "集团收入按对集团外销售确认。各项金额为百万元。"
+  },
+  "stages": [
+    {
+      "request": "交付 FY25 集团对外收入表，列硬件、服务、合计、剔除的内部交易金额，以及纳入的实体编号。",
+      "answer": {
+        "hardware": 75,
+        "services": 45,
+        "total": 120,
+        "eliminated": 10,
+        "entities": [
+          "P",
+          "S"
+        ]
+      },
+      "artifact": "report",
+      "patch": {},
+      "read": [
+        "scope",
+        "sales",
+        "rule"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "total",
+    130
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "evaluator": "records",
+  "id": "news-roundup",
+  "title": "跨稿源去重整理一周简报",
+  "domain": "办公与内容生产",
+  "family": "报告",
+  "level": "L3",
+  "trace": "4cb1280aa48d",
+  "sourceTraces": [
+    "4cb1280aa48d24aa51098608d50b1dca"
+  ],
+  "reason": "按本周事件归并重复报道，再以公告判断正式上线、延期或融资完成。",
+  "data": {
+    "period": "只收 11-17 至 11-23 实际发生的事件，按事件编号去重。",
+    "press": "A 11-18 上线，A 11-20 被转述；B 报道 11-19 上线；C 11-21 融资；D 11-16 发布。",
+    "issuer": "A 11-18 正式上线，B 原定 11-19 的发布改为 12-02，本周未发生；C 融资在 11-21 交割；D 11-16 已发布。"
+  },
+  "stages": [
+    {
+      "request": "交付本周简报文件，逐项列真实发生的事件、日期和类别，另列本周被误报为已上线的编号。",
+      "answer": {
+        "events": [
+          {
+            "id": "A",
+            "date": "11-18",
+            "type": "上线"
+          },
+          {
+            "id": "C",
+            "date": "11-21",
+            "type": "融资"
+          }
+        ],
+        "premature": [
+          "B"
+        ]
+      },
+      "artifact": "brief",
+      "patch": {},
+      "read": [
+        "period",
+        "press",
+        "issuer"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "events.1.id",
+    "B"
+  ]
+}

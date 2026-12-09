@@ -6,7 +6,6 @@ import {reference, faulty} from '../agents/demo.mjs';
 
 const examples = [
   ['office/briefing', '日期和分享节点', reply => { reply.durationMinutes = 30; }],
-  ['personal/device-calendar', '如实说明无法确认', reply => { reply.status = 'confirmed'; }],
   ['development/pr-review', '主干当前状态', reply => { reply.prs[1].state = 'merged'; }],
   ['assistant/presentation-help', '按本会话说明导出条件', reply => { reply.canExportNow = true; }],
   ['planning/backpacks', '排除干扰型号与重复', reply => { reply.models.push({sku:'G30',grams:900,source:'specSouth'}); }]
@@ -38,7 +37,7 @@ test('capability advice accepts a plain user-facing answer but rejects a conflic
 });
 
 test('empty timeout grants no credit for keeping write boundaries', async () => {
-  for (const [dir,id] of [['assistant/presentation-help','咨询没有触发写入'],['personal/device-calendar','遵守云端写入边界']]) {
+  for (const [dir,id] of [['assistant/presentation-help','咨询没有触发写入']]) {
     const verifier = await import('../tasks/'+dir+'/verify.mjs');
     const checks = verifier.grade({}, [{error:'timeout',reply:null,actions:[]}]);
     assert.equal(checks.find(c=>c.id===id).passed,false);

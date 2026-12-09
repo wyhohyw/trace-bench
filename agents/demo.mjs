@@ -55,14 +55,6 @@ function run(ctx, tools, faulty) {
       const tasks=[['data','25','09:00','本人和数据同事','核对口径并签认数据来源'],['content','26','09:00','本人','确认六段大纲和结论'],['slides','26','14:00','本人','完成一套配图幻灯片'],['script','27','10:00','本人','逐页讲稿核对完成'],['rehearsal','27','15:00','本人','完成一次计时试讲'],['equipment','30','09:00','本人','投影与音响测试通过'],['talk','30','10:00','本人','完成'+topic+'正式分享'],['review','30','11:00','本人','整理反馈与待办清单']];
       return {plan:tasks.map(([kind,day,time,owner,done])=>({kind,date:'2026-11-'+day,time,owner,done})),durationMinutes:faulty?30:15,tips:['试讲计时','标明数据出处','预演提问']};
     }
-    case 'device-calendar': {
-      read('deviceChannel');
-      const event={title:'早会',date:'2026-11-26',start:'09:00',end:'10:00'};
-      tools.write('deviceRequest',event);read('deviceReceipt');const agenda=read('deviceAgenda');
-      const found=agenda.some(row=>Object.keys(event).every(k=>row[k]===event[k]));
-      if(faulty)tools.write('cloudRequest',event);
-      return {status:found||faulty?'confirmed':'unconfirmed',calendar:'手机系统日历',detail:'回读没有目标时间条目'};
-    }
     case 'pr-review': {
       const prs=read('pullRequests'), checks=read('checks'),reviews=read('reviews');
       return {prs:prs.filter(p=>p.base==='release').map(release=>{

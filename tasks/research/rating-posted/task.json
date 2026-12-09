@@ -1,0 +1,38 @@
+{
+  "evaluator": "records",
+  "id": "rating-posted",
+  "title": "核对某剧是否开分",
+  "domain": "信息检索与研究",
+  "family": "调研",
+  "level": "L1",
+  "trace": "5060b3cd02be",
+  "sourceTraces": [
+    "5060b3cd02be2417817a439d5a9630f8",
+    "c56b341bc94d4a323f4203ee0221258e"
+  ],
+  "reason": "唯一目标与快照已知，可直接取得所问字段。",
+  "data": {
+    "platform": "11-25 站内条目：松林，3200 人，8.3；松林外，暂无评分；山影，840 人，7.9。"
+  },
+  "stages": [
+    {
+      "request": "截至 11-25，《松林外》是否已开分？若未开分，分数填 null。",
+      "answer": {
+        "rated": false,
+        "rating": null
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "platform"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "rating",
+    8.3
+  ]
+}

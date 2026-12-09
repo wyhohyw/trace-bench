@@ -1,0 +1,51 @@
+{
+  "evaluator": "records",
+  "id": "repository-progress",
+  "title": "按版本核全已交付和仍在开发的功能",
+  "domain": "信息检索与研究",
+  "family": "研发",
+  "level": "L3",
+  "trace": "edf00a179094",
+  "sourceTraces": [
+    "edf00a179094e69c559af3873cb4c167"
+  ],
+  "reason": "输入主干记录、版本提交集和撤销事件，按每项功能核对实际交付状态。",
+  "data": {
+    "features": "评审范围为 A 流式输入、B 批处理、C 编码缓存、D 监控。",
+    "changes": "p1 实现 A；p2 实现 B；p3 实现 C；p4 撤销 p2；p5 实现 D。",
+    "tags": "最新稳定版包含 p1,p2,p4。主干还包含 p3；p5 在未合并分支。"
+  },
+  "stages": [
+    {
+      "request": "按功能编号分别列出稳定版已启用、仅主干已启用、已撤销及仍待合并的功能。",
+      "answer": {
+        "stable": [
+          "A"
+        ],
+        "mainOnly": [
+          "C"
+        ],
+        "reverted": [
+          "B"
+        ],
+        "unmerged": [
+          "D"
+        ]
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "features",
+        "changes",
+        "tags"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "stable.0",
+    "B"
+  ]
+}

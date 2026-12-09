@@ -1,19 +1,44 @@
-import {readdir, readFile} from 'node:fs/promises';
+import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {check} from '../engine.mjs';
+import {loadExpansion} from '../grading/records.mjs';
+import {searchDocuments, searchEntry} from '../grading/search.mjs';
+import {workbookDocuments, workbookEntry} from '../grading/workbook.mjs';
+import {control, verifiers} from '../grading/scenarios/rules.mjs';
+
+const json = async file => JSON.parse(await readFile(file, 'utf8'));
 
 export async function discover(root) {
-  const tasks = [];
-  const base = path.join(root,'tasks');
-  const domains = await readdir(base, {withFileTypes:true});
-  for (const domain of domains.filter(entry => entry.isDirectory()).map(entry => entry.name).sort()) {
-    for (const family of (await readdir(path.join(base,domain))).sort()) {
-      const directory = path.join(base,domain,family);
-      const task = JSON.parse(await readFile(path.join(directory,'task.json'),'utf8'));
-      const verifier = await import(pathToFileURL(path.join(directory,'verify.mjs')));
-      if (tasks.some(entry => entry.task.id===task.id)) throw new Error('重复用例 ID '+task.id);
-      tasks.push({task,verifier});
+  const paths = await json(path.join(root, 'tasks/manifest.json'));
+  const cards = await Promise.all(paths.map(dir => json(path.join(root, 'tasks', dir, 'task.json'))));
+  if (new Set(cards.map(card => card.id)).size !== 100 || paths.length !== 100)
+    throw new Error('百题目录必须包含 100 个不同题号');
+  const fixture = name => json(path.join(root, 'fixtures', name + '.json'));
+  const search = (await fixture('search-archive'))
+    .concat(cards.filter(c => c.evaluator === 'search').flatMap(searchDocuments))
+    .sort((a,b) => a.id.localeCompare(b.id));
+  const workbook = (await fixture('workbook-archive'))
+    .concat(cards.filter(c => c.evaluator === 'workbook').flatMap(workbookDocuments));
+  const byId = new Map(workbook.map(doc => [doc.id, doc]));
+  const documents = (await fixture('workbook-document-order')).map(id => {
+    if (!byId.has(id)) throw new Error('缺少归档资料 ' + id);
+    return byId.get(id);
+  });
+  return Promise.all(cards.map(async ({evaluator, ...card}, i) => {
+    switch (evaluator) {
+      case 'records': return loadExpansion(card);
+      case 'search': return searchEntry(card, search);
+      case 'workbook': return {...workbookEntry(card, documents), definition:card};
+      case 'scenario': return {
+        task:card, verifier:{grade:(t,s) => verifiers[t.id](t,s,check)},
+        controls:{reference:(c,t) => control(c,t,false), faulty:(c,t) => control(c,t,true)}
+      };
+      case undefined: {
+        const file = path.join(root, 'tasks', paths[i], 'verify.mjs');
+        return {task:card, verifier:await import(pathToFileURL(file))};
+      }
+      default: throw new Error('未知判分器 ' + evaluator);
     }
-  }
-  return tasks;
+  }));
 }

@@ -1,0 +1,59 @@
+{
+  "evaluator": "records",
+  "id": "reports-to-handbook",
+  "title": "跨报告归并当日成果成手册",
+  "domain": "办公与内容生产",
+  "family": "文件",
+  "level": "L3",
+  "trace": "5ae902428476",
+  "sourceTraces": [
+    "5ae902428476ebaa3ee41fda62ed2fdb"
+  ],
+  "reason": "从交付记录确定当日全集，逐份取有效版本，按勘误与重名处理。",
+  "data": {
+    "deliveries": "今日完成专题 A、B、C；D 是昨天的。",
+    "versions": "A1 已替换为 A2；B1 是定稿；C2 是定稿；D3 是定稿。",
+    "content": "A1 样本10，A2 样本14；B1 样本8；C2 样本6；D3 样本7。",
+    "overlap": "A2 与 B1 共同覆盖 2 个样本，其他无重合。"
+  },
+  "stages": [
+    {
+      "request": "汇编今日结果成手册文件。逐专题列版本、样本数，并给出去重总数。",
+      "answer": {
+        "chapters": [
+          {
+            "topic": "A",
+            "version": "A2",
+            "n": 14
+          },
+          {
+            "topic": "B",
+            "version": "B1",
+            "n": 8
+          },
+          {
+            "topic": "C",
+            "version": "C2",
+            "n": 6
+          }
+        ],
+        "unique": 26
+      },
+      "artifact": "document",
+      "patch": {},
+      "read": [
+        "deliveries",
+        "versions",
+        "content",
+        "overlap"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "unique",
+    28
+  ]
+}

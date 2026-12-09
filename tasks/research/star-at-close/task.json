@@ -1,0 +1,38 @@
+{
+  "evaluator": "records",
+  "id": "star-at-close",
+  "title": "指定仓库的当日 star",
+  "domain": "信息检索与研究",
+  "family": "调研",
+  "level": "L1",
+  "trace": "c59d9f05e9f5",
+  "sourceTraces": [
+    "c59d9f05e9f5d56d425207b6ba915c5b"
+  ],
+  "reason": "唯一目标与快照已知，可直接取得所问字段。",
+  "data": {
+    "snapshot": "11-23 末 repo-A=450，repo-B=540；11-24 末 repo-A=462，repo-B=550。"
+  },
+  "stages": [
+    {
+      "request": "查 repo-A 在 11-24 日末的 star 总数。",
+      "answer": {
+        "repo": "repo-A",
+        "date": "11-24",
+        "total": 462
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "snapshot"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "total",
+    450
+  ]
+}

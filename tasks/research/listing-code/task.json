@@ -1,0 +1,37 @@
+{
+  "evaluator": "records",
+  "id": "listing-code",
+  "title": "核对上市登记",
+  "domain": "信息检索与研究",
+  "family": "调研",
+  "level": "L1",
+  "trace": "82ebaa3c772c",
+  "sourceTraces": [
+    "82ebaa3c772ccc1d0422cafdf5b83c19"
+  ],
+  "reason": "唯一目标与快照已知，可直接取得所问字段。",
+  "data": {
+    "exchange": "冻结交易所目录：星河成立于 2019 年，当前为非上市公司，无证券代码；星河科技为独立上市公司，代码 GH2。"
+  },
+  "stages": [
+    {
+      "request": "星河目前有公开交易代码吗？给出其上市状态和证券代码，无代码用 null。",
+      "answer": {
+        "listed": false,
+        "ticker": null
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "exchange"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "ticker",
+    "GH2"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "evaluator": "records",
+  "id": "reporter-open",
+  "title": "统计本人仍未解决的问题",
+  "domain": "研发协作与排障",
+  "family": "研发",
+  "level": "L2",
+  "trace": "f3304fe437cb",
+  "sourceTraces": [
+    "f3304fe437cbefda80281f65c3cd7975",
+    "133bf7a9882ef1d4e7d89602ee7bc303"
+  ],
+  "reason": "创建人、受托人、关闭原因和重开状态影响分母。",
+  "data": {
+    "identity": "当前账号为 user-A。",
+    "tracker": [
+      {
+        "id": "S1",
+        "创建": "user-A",
+        "指派": "user-B",
+        "状态": "open"
+      },
+      {
+        "id": "S2",
+        "创建": "user-B",
+        "指派": "user-A",
+        "状态": "open"
+      },
+      {
+        "id": "S3",
+        "创建": "user-A",
+        "指派": "user-A",
+        "状态": "closed"
+      },
+      {
+        "id": "S4",
+        "创建": "user-A",
+        "指派": "user-C",
+        "状态": "reopened"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "request": "列出我创建且尚未解决的问题，包括重新打开的，并给数量。",
+      "answer": {
+        "issues": [
+          "S1",
+          "S4"
+        ],
+        "count": 2
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "identity",
+        "tracker"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "issues.0",
+    "S2"
+  ]
+}

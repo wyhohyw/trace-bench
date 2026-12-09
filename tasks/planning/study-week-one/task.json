@@ -1,0 +1,64 @@
+{
+  "evaluator": "records",
+  "id": "study-week-one",
+  "title": "查第一周已定的学习安排",
+  "domain": "学习、健康与消费规划",
+  "family": "计划",
+  "level": "L1",
+  "trace": "9932c5be1f32",
+  "sourceTraces": [
+    "9932c5be1f328bd4a1efa5c923c9a3d0",
+    "285f907c6330dc118ddef85e65441415",
+    "a95545a2fc56327070e047182489106c",
+    "9323201046ac964a00318d87bc0fa6b2"
+  ],
+  "reason": "直接读取已保存的周计划。",
+  "data": {
+    "plan": [
+      {
+        "周": "1",
+        "任务": "运行样例",
+        "小时": "2"
+      },
+      {
+        "周": "1",
+        "任务": "编写工具",
+        "小时": "3"
+      },
+      {
+        "周": "2",
+        "任务": "部署应用",
+        "小时": "4"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "request": "把已定第一周的任务和小时数列出来。",
+      "answer": {
+        "tasks": [
+          {
+            "task": "运行样例",
+            "hours": 2
+          },
+          {
+            "task": "编写工具",
+            "hours": 3
+          }
+        ]
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "plan"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "tasks.1.task",
+    "部署应用"
+  ]
+}

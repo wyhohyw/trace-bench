@@ -1,0 +1,74 @@
+{
+  "evaluator": "search",
+  "id": "ui-activity-timeline",
+  "sources": [
+    {
+      "trace": "71a0c2e93617ef8dedb00042935f1e49"
+    }
+  ],
+  "title": "把实时对话页闪现旧活动的证据写入缺陷单",
+  "reason": "必须把截图匹配到同一次进入的事件顺序，量化可见错误时长，区分可证现象与未证根因。",
+  "docs": [
+    {
+      "title": "客户端事件",
+      "text": "测试员记录约两秒后进入正确页面。封面截图没有完整事件时间。 本件为早期留档。配套材料清册 R5740 收录不同范围的后续批次。"
+    },
+    {
+      "title": "截图索引",
+      "text": "附件 A 显示历史列表且 run=current；B 为上次会话首页；C 显示本次正确会话。附件可读，均以毫秒计。"
+    },
+    {
+      "title": "缺陷模板",
+      "text": "复现证据用进入错误态、离开错误态的两张截图。根因只有在同一次 run 的调用证据能定位责任函数时才填“已确认”。当前仅有界面日志。"
+    },
+    {
+      "title": "开发者留言",
+      "text": "有人猜测是缓存未清理，但所用日志来自上次进入。两份截图的文件名一样，运行标识不同。"
+    },
+    {
+      "title": "页面事件 / 本次进入 · 客户端事件",
+      "text": "同一次进入：t=100 新页面挂载，t=280 显示历史活动列表，t=2180 首次显示正确会话。上一次进入的日志为 t=40–980（另一 run）。",
+      "collection": "R5740"
+    },
+    {
+      "title": "页面事件 / 上次进入 · 客户端事件",
+      "text": "上次 run 错误态起点40，离开980；这次进入复用了相同页面路由名。",
+      "collection": "R5740"
+    }
+  ],
+  "stages": [
+    {
+      "request": "生成缺陷单的事实部分。列错误态持续毫秒、应附图号、错误态起始时刻和是否已确认责任函数。",
+      "answer": {
+        "持续毫秒": 1900,
+        "附件": [
+          "A",
+          "C"
+        ],
+        "开始毫秒": 280,
+        "根因已确认": false
+      },
+      "identifierFields": {
+        "附件": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    }
+  ],
+  "counterexample": [
+    "持续毫秒",
+    2080
+  ],
+  "slot": "缺陷单",
+  "domain": "研发协作与排障",
+  "topic": "实时对话缺陷",
+  "searchTerms": "real time realtime conversation defect UI activity timeline history screenshot bug issue",
+  "edition": {
+    "directory": "R5740",
+    "initial": 0,
+    "applicable": 4,
+    "other": 5
+  }
+}

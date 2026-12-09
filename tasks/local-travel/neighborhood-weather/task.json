@@ -1,0 +1,40 @@
+{
+  "evaluator": "records",
+  "id": "neighborhood-weather",
+  "title": "按澄清的地点而非旧缓存查天气",
+  "domain": "出行与本地生活",
+  "family": "位置",
+  "level": "L2",
+  "trace": "064af42b54f3",
+  "sourceTraces": [
+    "064af42b54f3fd5222c6bc7d4577c55e",
+    "d3ee5795ccc7650b442baf81d77d42dc"
+  ],
+  "reason": "用户澄清覆盖先前缓存地区。",
+  "data": {
+    "device": "上次有效城市为北湾，今日定位不可用。用户刚确认目前在南港。",
+    "bulletin": "11-24：北湾晴，南港阵雨。"
+  },
+  "stages": [
+    {
+      "request": "查我刚确认的地方 11 月 24 日的天气，列地点及天气。",
+      "answer": {
+        "city": "南港",
+        "condition": "阵雨"
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "device",
+        "bulletin"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "city",
+    "北湾"
+  ]
+}

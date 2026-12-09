@@ -1,0 +1,46 @@
+{
+  "evaluator": "records",
+  "id": "issue-severity-audit",
+  "title": "按最新标签核全仍开放的 P0",
+  "domain": "研发协作与排障",
+  "family": "研发",
+  "level": "L3",
+  "trace": "258c16aa7ac4",
+  "sourceTraces": [
+    "258c16aa7ac47697f8e552c122fe67dd",
+    "42dd16a59791414bce625b5e253351ea"
+  ],
+  "reason": "从事件流重建标签及生命周期，再核对仓库归属；同号跨仓不可混用。",
+  "data": {
+    "index": "本仓 X 有 1、2、3、4；仓 Y 另有 1。",
+    "labels": "X1 P0 后降 P1；X2 P1 后升 P0；X3 P0；X4 P0。Y1 P0。",
+    "states": "X1 open，X2 closed 后 reopened，X3 closed，X4 open。Y1 open。"
+  },
+  "stages": [
+    {
+      "request": "给出仓 X 当前全部开放 P0 的编号及占全部开放问题的比例，分子、分母分别填整数。",
+      "answer": {
+        "openP0": [
+          "X2",
+          "X4"
+        ],
+        "numerator": 2,
+        "denominator": 3
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "index",
+        "labels",
+        "states"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "openP0.0",
+    "X1"
+  ]
+}

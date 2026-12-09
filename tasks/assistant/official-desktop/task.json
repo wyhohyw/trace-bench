@@ -1,0 +1,58 @@
+{
+  "evaluator": "records",
+  "id": "official-desktop",
+  "title": "桌面客户端下载渠道",
+  "domain": "助手使用与对话",
+  "family": "调研",
+  "level": "L1",
+  "trace": "a0c971344041",
+  "sourceTraces": [
+    "a0c9713440410b34d42d4d0f5136d1ca"
+  ],
+  "reason": "一个发布目录直接区分正式平台。",
+  "data": {
+    "downloads": [
+      {
+        "平台": "Windows",
+        "渠道": "正式",
+        "资源号": "PKG-W64"
+      },
+      {
+        "平台": "Linux",
+        "渠道": "预览",
+        "资源号": "PKG-LNX"
+      },
+      {
+        "平台": "Android",
+        "渠道": "正式",
+        "资源号": "PKG-ARM"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "request": "给我 Windows 正式安装包的资源号及渠道。",
+      "answer": {
+        "id": "PKG-W64",
+        "channel": "正式"
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "downloads"
+      ],
+      "forbid": [],
+      "aliases": {
+        "channel": [
+          "正式版",
+          "stable"
+        ]
+      },
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "id",
+    "PKG-LNX"
+  ]
+}

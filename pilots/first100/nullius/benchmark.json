@@ -1,8 +1,0 @@
-{
-  "key": "trace-first100",
-  "label": "Trace first 100",
-  "summary": "Frozen multi-stage local trace benchmark.",
-  "harness": [
-    "standard"
-  ]
-}

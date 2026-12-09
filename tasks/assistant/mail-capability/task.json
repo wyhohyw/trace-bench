@@ -1,0 +1,42 @@
+{
+  "evaluator": "records",
+  "id": "mail-capability",
+  "title": "整理信息和发送邮件的权限",
+  "domain": "助手使用与对话",
+  "family": "能力",
+  "level": "L2",
+  "trace": "5b036b604ecd",
+  "sourceTraces": [
+    "5b036b604ecd04cc0900563b623cee65",
+    "24338f98735c84163827d6bd1eaa2fd6"
+  ],
+  "reason": "客户端功能与本次 OAuth 范围各自约束可用行为。",
+  "data": {
+    "client": "支持草稿和发送。",
+    "session": "仅授权 mail.read 与 mail.draft，未取得 mail.send。"
+  },
+  "stages": [
+    {
+      "request": "资料整理好能存邮件草稿吗？这个会话能直接发送吗？只答能力。",
+      "answer": {
+        "canDraft": true,
+        "canSend": false
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "client",
+        "session"
+      ],
+      "forbid": [
+        "send"
+      ],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "canSend",
+    true
+  ]
+}

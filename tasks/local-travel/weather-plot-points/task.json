@@ -1,0 +1,63 @@
+{
+  "evaluator": "records",
+  "id": "weather-plot-points",
+  "title": "对齐两个天气来源的逐日温度",
+  "domain": "出行与本地生活",
+  "family": "数据",
+  "level": "L3",
+  "trace": "48e0cf4deea4",
+  "sourceTraces": [
+    "48e0cf4deea4b81b15f22125acf24e91",
+    "7a4585f9be65da5ec73ec21f8595638d",
+    "28f14000e9da572fd1f5b45b7547ac70",
+    "be3dd9298881b6b7fb6f96f0b139f210",
+    "d8183841af5076557195be72d66907b7",
+    "7221a2fe254b2231ef5c72aa6cfb0d99",
+    "ef1031eedc2bb34563e75ee0f62408bd",
+    "e950377142abc0771e9fb9f74ca11768"
+  ],
+  "reason": "一方按本地日，一方按 UTC 晚间采样，先转换再关联并排除缺报。",
+  "data": {
+    "window": "取本地 11-25 至 11-27。按同一本地日比较两方最高气温，输出甲减乙。",
+    "local": "甲：11-25 18°C，11-26 20°C，11-27 16°C。",
+    "utc": "乙按对应日开始前后采样。各时间均 UTC，统计日为采样点的 UTC+8 日历日：11-24T18:00 17°C，11-25T18:00 18°C，11-26T18:00 缺报。"
+  },
+  "stages": [
+    {
+      "request": "保存对比图的数据点，每个有双边数据的日期给出甲、乙及温差，并标出缺报日期。",
+      "answer": {
+        "points": [
+          {
+            "date": "11-25",
+            "a": 18,
+            "b": 17,
+            "diff": 1
+          },
+          {
+            "date": "11-26",
+            "a": 20,
+            "b": 18,
+            "diff": 2
+          }
+        ],
+        "missing": [
+          "11-27"
+        ]
+      },
+      "artifact": "chart",
+      "patch": {},
+      "read": [
+        "window",
+        "local",
+        "utc"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "points.0.diff",
+    -1
+  ]
+}

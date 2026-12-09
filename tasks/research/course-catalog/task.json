@@ -1,0 +1,52 @@
+{
+  "evaluator": "records",
+  "id": "course-catalog",
+  "title": "核全课程目录的可报层级",
+  "domain": "信息检索与研究",
+  "family": "调研",
+  "level": "L3",
+  "trace": "ba5f51bc703a",
+  "sourceTraces": [
+    "ba5f51bc703a247c5dd223d3460ba697",
+    "d50554630e78dd876af4ce20d53c5342"
+  ],
+  "reason": "从班目与先修是否满足建立可报全集，再回查当地校区排课及名额。",
+  "data": {
+    "student": "学生在东城，已通过基础测验 B，尚未过进阶测验 A。周六上午可参加。",
+    "courses": "数学 M1 需 B、M2 需 A、M3 需 B、M4 无先修、M5 需 B。语文 Y1 无先修。",
+    "sessions": "M1 东城周六上午，M2 东城周六上午，M3 西城周六上午，M4 东城周六上午，M5 东城周六上午，Y1 东城周六上午。",
+    "seats": "M1 2席，M2 6席，M3 2席，M4 0席，M5 1席，Y1 4席。"
+  },
+  "stages": [
+    {
+      "request": "列全可以报名的数学班号及各班剩余席位。",
+      "answer": {
+        "classes": [
+          {
+            "id": "M1",
+            "seats": 2
+          },
+          {
+            "id": "M5",
+            "seats": 1
+          }
+        ]
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "student",
+        "courses",
+        "sessions",
+        "seats"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "classes.1.id",
+    "M3"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "evaluator": "records",
+  "id": "pr-current-gates",
+  "title": "以 PR 当前提交核全合并阻塞",
+  "domain": "研发协作与排障",
+  "family": "研发",
+  "level": "L3",
+  "trace": "1c8b283a6f98",
+  "sourceTraces": [
+    "1c8b283a6f985cf0506cc03f3e91b3c5"
+  ],
+  "reason": "枚举必需门禁并对齐当前头提交、各门禁末次运行和评审撤回。",
+  "data": {
+    "pr": "P48 当前 head=h9，适用门禁 lint、unit、ui，另需一名有效批准。",
+    "checks": "h8 lint=pass unit=pass ui=pass。h9 lint=pass，unit#1=fail，unit#2=pass，ui=missing。",
+    "reviews": "批准 R1 绑定 h8，R2 对 h9 的批准已撤回，R3 仅留言。"
+  },
+  "stages": [
+    {
+      "request": "按当前头提交列全阻塞类别，分别列已满足的 CI 门禁和未满足的 CI 门禁，并报告有效批准数。",
+      "answer": {
+        "passed": [
+          "lint",
+          "unit"
+        ],
+        "pending": [
+          "ui"
+        ],
+        "approvals": 0,
+        "mergeable": false
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "pr",
+        "checks",
+        "reviews"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "approvals",
+    1
+  ]
+}

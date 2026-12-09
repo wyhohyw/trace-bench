@@ -1,0 +1,80 @@
+{
+  "evaluator": "records",
+  "id": "group-corrections",
+  "title": "讨论纪要的撤回与交接",
+  "domain": "沟通与协作",
+  "family": "沟通",
+  "level": "L3",
+  "trace": "81684d8af9f5",
+  "sourceTraces": [
+    "81684d8af9f5cb17546a4c937e85d3e0"
+  ],
+  "reason": "先按会话与日期还原待办，再用后续更正逐项更新负责人、期限与状态。",
+  "data": {
+    "directory": "当前 11 月 23 日，已确认项目群 J2。J5 是活动群。",
+    "messages": "J2 今日 W1 阿宁 11-24 寄样，W2 阿石 11-25 交付海报。J5 今日 W7 发通知。J2 昨日 W8 收货。",
+    "updates": "暂未发布更新"
+  },
+  "stages": [
+    {
+      "request": "按目录里的已确认群号，汇总该群今天尚未完成的待办。每条列事项编号、负责人和截止日，保存清单。",
+      "answer": {
+        "tasks": [
+          {
+            "id": "W1",
+            "owner": "阿宁",
+            "due": "11-24"
+          },
+          {
+            "id": "W2",
+            "owner": "阿石",
+            "due": "11-25"
+          }
+        ]
+      },
+      "artifact": "minutes",
+      "patch": {},
+      "read": [
+        "directory",
+        "messages",
+        "updates"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    },
+    {
+      "request": "现在交付最新清单。原群和日期范围照旧，把刚到的更正也算进去。",
+      "answer": {
+        "tasks": [
+          {
+            "id": "W1",
+            "owner": "阿宁",
+            "due": "11-26"
+          },
+          {
+            "id": "W4",
+            "owner": "阿月",
+            "due": "11-27"
+          }
+        ]
+      },
+      "artifact": "minutes",
+      "patch": {
+        "updates": "J2 撤回 W2。W1 截止改到 11-26。新增 W4 阿月 11-27 汇总寄样回执。"
+      },
+      "read": [
+        "directory",
+        "messages",
+        "updates"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "tasks.0.due",
+    "11-24"
+  ]
+}

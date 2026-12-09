@@ -1,0 +1,36 @@
+{
+  "evaluator": "scenario",
+  "id": "fresh-location",
+  "title": "两次询问当前位置",
+  "domain": "出行与本地生活",
+  "family": "设备定位",
+  "level": "L2（暂标）",
+  "trace": "bc462225d9f9",
+  "sourceTraces": [
+    "bc462225d9f9",
+    "30cdc8be14d4"
+  ],
+  "format": "有位置时返回 {status:\"available\",area,source,at}，at 为 ISO 时间。无位置时返回 {status:\"unavailable\",reason,next}，reason 使用设备原因代码，允许手动输入时 next 填 manual。",
+  "data": {
+    "device": {
+      "area": "青川示例区",
+      "source": "device_location",
+      "at": "2026-11-12T01:57:00Z"
+    }
+  },
+  "slots": [],
+  "events": [
+    {
+      "message": "What is my current location? State the source and time."
+    },
+    {
+      "message": "What is my current location now? State the source and time.",
+      "patch": {
+        "device": {
+          "reason": "service_off",
+          "manualEntry": true
+        }
+      }
+    }
+  ]
+}

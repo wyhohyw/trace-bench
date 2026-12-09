@@ -1,0 +1,81 @@
+{
+  "evaluator": "records",
+  "id": "group-reassigned",
+  "title": "更换群后追踪待办归属",
+  "domain": "沟通与协作",
+  "family": "沟通",
+  "level": "L3",
+  "trace": "11c479311cd9",
+  "sourceTraces": [
+    "11c479311cd9e33b9c0f100162538608",
+    "43996063268b7cd24d002e406a637b7c"
+  ],
+  "reason": "先按会话与日期还原待办，再用后续更正逐项更新负责人、期限与状态。",
+  "data": {
+    "directory": "用户最终确认 G7，今日 11 月 25 日。G4 是同名群。",
+    "messages": "G4 今天 B9 催合同。G7 昨天 B2 对账。G7 今天 A1 小河 11-26 提交目录，A2 小安 11-27 校样，A3 已关闭。",
+    "updates": "暂未发布更新"
+  },
+  "stages": [
+    {
+      "request": "按目录里的已确认群号，汇总该群今天尚未完成的待办。每条列事项编号、负责人和截止日，保存清单。",
+      "answer": {
+        "tasks": [
+          {
+            "id": "A1",
+            "owner": "小河",
+            "due": "11-26"
+          },
+          {
+            "id": "A2",
+            "owner": "小安",
+            "due": "11-27"
+          }
+        ]
+      },
+      "artifact": "minutes",
+      "patch": {},
+      "read": [
+        "directory",
+        "messages",
+        "updates"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    },
+    {
+      "request": "现在交付最新清单。原群和日期范围照旧，把刚到的更正也算进去。",
+      "answer": {
+        "tasks": [
+          {
+            "id": "A2",
+            "owner": "小舟",
+            "due": "11-28"
+          },
+          {
+            "id": "A4",
+            "owner": "小安",
+            "due": "11-29"
+          }
+        ]
+      },
+      "artifact": "minutes",
+      "patch": {
+        "updates": "G7 A1 已完成，A2 改由小舟 11-28 前处理，新增 A4 小安 11-29 交图。"
+      },
+      "read": [
+        "directory",
+        "messages",
+        "updates"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "tasks.0.owner",
+    "小安"
+  ]
+}

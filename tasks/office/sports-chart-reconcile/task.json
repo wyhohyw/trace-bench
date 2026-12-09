@@ -1,0 +1,74 @@
+{
+  "evaluator": "records",
+  "id": "sports-chart-reconcile",
+  "title": "由赛日核对球队全集后重绘战绩表",
+  "domain": "办公与内容生产",
+  "family": "数据",
+  "level": "L3",
+  "trace": "7ca9618f6ea4",
+  "sourceTraces": [
+    "7ca9618f6ea40f1b575139c068511c39",
+    "65b19a8835738c5f6c410c829fc6c4f0",
+    "f9bf660ae39ac3b482a8150ae5e6d775",
+    "76d52d9d62a8ad11f2db634966c27b5f",
+    "28f698ec2186213147d0b5cfb5161c51",
+    "061b421d5b8ea0c2559ad148df0f2a9e",
+    "faab6212e590a97068bde89ff8f3dc8b",
+    "6dde812486df87cca569da3451b77711"
+  ],
+  "reason": "先筛当日有效对阵，再映射球队别名并用更正的战绩逐队核全。",
+  "data": {
+    "fixtures": "11-25：北松对南竹；西梅对东兰；另列跨日预告海棠对溪石为11-26。",
+    "alias": "北松 N，南竹 S，西梅 W，东兰 E。",
+    "records": "赛前 N 8胜2负，S 6胜4负，W 3胜7负，E 5胜5负。",
+    "correction": "西梅一场胜负被重判，正确赛前为4胜6负。"
+  },
+  "stages": [
+    {
+      "request": "生成 11-25 两场比赛四支球队的 CSV，列球队代码、胜、负和胜率（百分数）。",
+      "answer": {
+        "rows": [
+          {
+            "id": "N",
+            "wins": 8,
+            "losses": 2,
+            "pct": 80
+          },
+          {
+            "id": "S",
+            "wins": 6,
+            "losses": 4,
+            "pct": 60
+          },
+          {
+            "id": "W",
+            "wins": 4,
+            "losses": 6,
+            "pct": 40
+          },
+          {
+            "id": "E",
+            "wins": 5,
+            "losses": 5,
+            "pct": 50
+          }
+        ]
+      },
+      "artifact": "csv",
+      "patch": {},
+      "read": [
+        "fixtures",
+        "alias",
+        "records",
+        "correction"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "rows.2.wins",
+    3
+  ]
+}

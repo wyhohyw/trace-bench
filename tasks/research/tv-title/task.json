@@ -1,0 +1,40 @@
+{
+  "evaluator": "records",
+  "id": "tv-title",
+  "title": "核对片名与播出状态",
+  "domain": "信息检索与研究",
+  "family": "调研",
+  "level": "L2",
+  "trace": "ab6f6b6fd49c",
+  "sourceTraces": [
+    "ab6f6b6fd49cf71d1c4f8196bf5e5513"
+  ],
+  "reason": "需要联合核对不同口径、版本或有效范围；改动条件会改变答案。",
+  "data": {
+    "credits": "内部工作名《桥头》改为《桥湾》，为同一剧集；另有电影《桥头》。",
+    "schedule": "剧集《桥湾》预告 11-18，首播 12-01。查询时点 11-25。"
+  },
+  "stages": [
+    {
+      "request": "按工作名找出剧集正式片名、是否已首播及首播日。",
+      "answer": {
+        "title": "桥湾",
+        "aired": false,
+        "premiere": "12-01"
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "credits",
+        "schedule"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "aired",
+    true
+  ]
+}

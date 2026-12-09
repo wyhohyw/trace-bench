@@ -1,0 +1,50 @@
+{
+  "evaluator": "records",
+  "id": "cross-model-report",
+  "title": "在可比测试集上比较两个模型",
+  "domain": "信息检索与研究",
+  "family": "报告",
+  "level": "L3",
+  "trace": "df5e755f9c4a",
+  "sourceTraces": [
+    "df5e755f9c4abf973d7f6526ba779362",
+    "f0dea22c3ab0fe43fd519b727ede1823",
+    "427c8de42ed6284816fa08881d3a8f60",
+    "0a68c6831f3ae58eac3fb8dce5e2735a"
+  ],
+  "reason": "对齐评测版本与任务 ID，剔除泄题或缺测行，独立重建共同测试集。",
+  "data": {
+    "suite": "仅 v2 集中的 t1,t2,t3,t4,t5；t4 泄题作废。",
+    "runA": "A v2：t1 对、t2 对、t3 错、t4 对。另 A v1 t5 对。",
+    "runB": "B v2：t1 对、t2 错、t3 错、t4 错、t5 对。"
+  },
+  "stages": [
+    {
+      "request": "保存可比评测摘要，列共同有效题号，以及 A、B 各自正确数和共同分母。",
+      "answer": {
+        "common": [
+          "t1",
+          "t2",
+          "t3"
+        ],
+        "correctA": 2,
+        "correctB": 1,
+        "denominator": 3
+      },
+      "artifact": "report",
+      "patch": {},
+      "read": [
+        "suite",
+        "runA",
+        "runB"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "denominator",
+    4
+  ]
+}

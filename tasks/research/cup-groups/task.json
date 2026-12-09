@@ -1,0 +1,54 @@
+{
+  "evaluator": "records",
+  "id": "cup-groups",
+  "title": "重建杯赛小组积分与晋级线",
+  "domain": "信息检索与研究",
+  "family": "数据",
+  "level": "L3",
+  "trace": "8fa57367f28a",
+  "sourceTraces": [
+    "8fa57367f28aa2d2f1f8c5c9e48cc003",
+    "14482af0c95a5cc53a9aa40fb8c8ec44",
+    "000e2ef416f881b9fbd29d426b2b041d"
+  ],
+  "reason": "先识别杯赛有效场次与终场更正，再逐场重算三队积分及并列规则。",
+  "data": {
+    "competition": "杯赛 A 组：松、竹、梅。仅计已结束的杯赛。胜3分、平1分、负0分。取第一名。",
+    "schedule": "C1 松-竹（杯赛），C2 竹-梅（杯赛），C3 梅-松（杯赛），L1 松-梅（联赛）。",
+    "scores": "C1 终场 2:0，C2 终场 1:1，C3 初报 0:0；L1 终场 0:3。",
+    "correction": "C3 最终技术单 1:0，梅胜。"
+  },
+  "stages": [
+    {
+      "request": "重建本组每队积分、晋级队和计入的场次。",
+      "answer": {
+        "points": {
+          "松": 3,
+          "竹": 1,
+          "梅": 4
+        },
+        "qualified": "梅",
+        "games": [
+          "C1",
+          "C2",
+          "C3"
+        ]
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "competition",
+        "schedule",
+        "scores",
+        "correction"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "points.梅",
+    2
+  ]
+}

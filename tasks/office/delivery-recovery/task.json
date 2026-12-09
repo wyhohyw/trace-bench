@@ -1,0 +1,75 @@
+{
+  "evaluator": "search",
+  "id": "delivery-recovery",
+  "sources": [
+    {
+      "trace": "bc8cb3d750100369a47b2aa3b5731e34"
+    }
+  ],
+  "title": "在重传前核对成片版本、分段和回执",
+  "reason": "要把旧版和轻量版分开，按清单恢复缺块，区分网关接受和收件端校验成功。",
+  "docs": [
+    {
+      "title": "母版清单",
+      "text": "1080p 版本 V1 SHA=9ab，依次三块 7f、2e、8a。720p 轻量版 V2 SHA=b61，分块 7f、44、09。"
+    },
+    {
+      "title": "接收端库存",
+      "text": "发件端显示三块均送达网关。收件端每槽校验由本项目的同步记录提供。 本件为早期留档。配套材料清册 RF38D 收录不同范围的后续批次。"
+    },
+    {
+      "title": "传输服务",
+      "text": "单文件上限低于母版，可按块重传。发送端的 accepted 只代表排队，只有接收端拼装校验等于母版 SHA 才算交付完成。当前回执 accepted，没有接收端校验。"
+    },
+    {
+      "title": "传输队列",
+      "text": "V2 在收件端有 complete 回执；V1 的队列任务已接收，生成的是传输任务号，未返回拼装结果。"
+    },
+    {
+      "title": "终端同步 / 母版接收端 · 本轮",
+      "text": "V1 的槽1=7f、槽2=44、槽3=8a。用户已经有 V2，不要再次发 V2。编号从1算。",
+      "collection": "RF38D"
+    },
+    {
+      "title": "终端同步 / 轻量版接收端 · 本轮",
+      "text": "槽1=7f、槽2=44、槽3=09。轻量版校验通过。",
+      "collection": "RF38D"
+    }
+  ],
+  "stages": [
+    {
+      "request": "提交最小补传清单，列明版本、需要替换的槽号、补传块哈希、验收目标 SHA、当前能否报告已交付。",
+      "answer": {
+        "版本": "V1",
+        "槽号": [
+          2
+        ],
+        "补传块": [
+          "2e"
+        ],
+        "目标SHA": "9ab",
+        "已交付": false
+      },
+      "identifierFields": {
+        "版本": [
+          "V1",
+          "V2"
+        ]
+      }
+    }
+  ],
+  "counterexample": [
+    "已交付",
+    true
+  ],
+  "slot": "交付记录",
+  "domain": "办公与内容生产",
+  "topic": "成片重传",
+  "searchTerms": "delivery recovery video transfer checksum",
+  "edition": {
+    "directory": "RF38D",
+    "initial": 1,
+    "applicable": 4,
+    "other": 5
+  }
+}

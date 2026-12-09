@@ -10,13 +10,12 @@ import {htmlReport} from './report.mjs';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const {values} = parseArgs({options:{
   agent:{type:'string',default:'both'}, task:{type:'string',multiple:true}, out:{type:'string'},
-  suite:{type:'string',default:'main'}, list:{type:'boolean'}, help:{type:'boolean'}
+  suite:{type:'string',default:'challenge100'}, list:{type:'boolean'}, help:{type:'boolean'}
 }});
 async function main() {
-  if(values.help) {console.log('node run.mjs [--suite main|first100|hard60|long10|challenge100] [--list] [--task ID ...] [--agent both|reference|faulty|./agent.mjs] [--out NEW_DIRECTORY]');return;}
-  if(!['main','first100','hard60','long10','challenge100'].includes(values.suite))throw Error('未知题集 '+values.suite);
-  const mainTasks = await discover(root);
-  const tasks = values.suite==='challenge100' ? await (await import('./pilots/challenge100/suite.mjs')).challengeHundred(mainTasks) : values.suite==='long10' ? (await import('./pilots/long10/suite.mjs')).entries() : values.suite==='hard60' ? await (await import('./pilots/hard60/suite.mjs')).hardHundred(mainTasks) : values.suite==='first100' ? await (await import('./pilots/first100/suite.mjs')).firstHundred(mainTasks) : mainTasks;
+  if(values.help) {console.log('node run.mjs [--suite challenge100] [--list] [--task ID ...] [--agent both|reference|faulty|./agent.mjs] [--out NEW_DIRECTORY]');return;}
+  if(values.suite!=='challenge100')throw Error('未知题集 '+values.suite);
+  const tasks = await discover(root);
   if(values.list) {for(const {task} of tasks) console.log(task.id,task.level,task.title);return;}
   const unknown=(values.task??[]).filter(id=>!tasks.some(({task})=>task.id===id));
   if(unknown.length) throw new Error('未知的用例 '+unknown.join(', '));
@@ -47,8 +46,9 @@ async function main() {
   await mkdir(out); // Each run owns a new evidence directory.
   await writeFile(path.join(out,'results.json'),JSON.stringify(report,null,2),'utf8');
   await writeFile(path.join(out,'report.html'),htmlReport(report),'utf8');
-  if(['long10','challenge100'].includes(values.suite))(await import('./pilots/long10/exports.mjs')).exportRun(out,report);
-  if(['first100','hard60','challenge100'].includes(values.suite))await (await import('./pilots/first100/files.mjs')).exportFiles(out,report);
+  const workbooks = selected.filter(e=>e.task.protocol==='file-workbench-v2').map(e=>e.definition);
+  (await import('./artifacts/exports.mjs')).exportRun(out,report,workbooks);
+  await (await import('./artifacts/files.mjs')).exportFiles(out,report);
   console.log(out);
   if(report.runs.some(run=>run.results.some(r=>r.error))) process.exitCode=1;
 }

@@ -1,0 +1,40 @@
+{
+  "evaluator": "records",
+  "id": "active-user-denominator",
+  "title": "区分累计注册与实际活跃",
+  "domain": "信息检索与研究",
+  "family": "调研",
+  "level": "L2",
+  "trace": "368a18cb0c2f",
+  "sourceTraces": [
+    "368a18cb0c2f7109be4c559d55ed9844",
+    "6b14c2355abe3cb6e6760fa0280f8a76"
+  ],
+  "reason": "需要联合核对不同口径、版本或有效范围；改动条件会改变答案。",
+  "data": {
+    "report": "产品甲宣称累计注册 30 万。11 月去重活跃数据由统计表收录。",
+    "analytics": "11 月有效访问 2 万人，测试账户 2000 个，访客已按人去重。"
+  },
+  "stages": [
+    {
+      "request": "分别给出累计注册与排除测试账户的 11 月活跃人数，使用整数。",
+      "answer": {
+        "registered": 300000,
+        "active": 18000
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "report",
+        "analytics"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "active",
+    20000
+  ]
+}

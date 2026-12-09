@@ -1,0 +1,50 @@
+{
+  "evaluator": "records",
+  "id": "agent-visual-table",
+  "title": "将两类助手差异整理成对比卡片",
+  "domain": "办公与内容生产",
+  "family": "文件",
+  "level": "L2",
+  "trace": "4a9717aec837",
+  "sourceTraces": [
+    "4a9717aec83703669dd7b404b2e2ebce"
+  ],
+  "reason": "稿件有勘误，须区分共享团队资料与私有草稿。",
+  "data": {
+    "draft": "个人助手 P 保存个人偏好；团队助手 T 管理共享项目。初稿写成全部草稿互通。",
+    "errata": "定稿：P 默认私有，受众为本人；T 默认项目可见，受众为成员。个人草稿不自动同步。"
+  },
+  "stages": [
+    {
+      "request": "保存对比卡片，分别列 P、T 的默认可见范围和受众，并注明个人草稿是否自动同步。",
+      "answer": {
+        "rows": [
+          {
+            "id": "P",
+            "visibility": "私有",
+            "audience": "本人"
+          },
+          {
+            "id": "T",
+            "visibility": "项目可见",
+            "audience": "成员"
+          }
+        ],
+        "syncDrafts": false
+      },
+      "artifact": "card",
+      "patch": {},
+      "read": [
+        "draft",
+        "errata"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "syncDrafts",
+    true
+  ]
+}

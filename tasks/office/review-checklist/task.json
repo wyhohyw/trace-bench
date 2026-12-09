@@ -1,0 +1,51 @@
+{
+  "evaluator": "records",
+  "id": "review-checklist",
+  "title": "将定稿清单整理为可读文件",
+  "domain": "办公与内容生产",
+  "family": "报告",
+  "level": "L1",
+  "trace": "ebaf5affaf2d",
+  "sourceTraces": [
+    "ebaf5affaf2d76eab53d3d0251b551dd",
+    "4c3d4390f2c17a6e6267e2c68c166d7b",
+    "18b255ff9e5c4a4107f7563ec54796d8"
+  ],
+  "reason": "已有最终项目与顺序，只需按原顺序交付。",
+  "data": {
+    "approved": "清单固定采用三条：范围、来源、局限。编号 1、2、3，不作增删。"
+  },
+  "stages": [
+    {
+      "request": "把已确定的三条综述自查项目做成文件，保留各自编号。",
+      "answer": {
+        "items": [
+          {
+            "number": 1,
+            "item": "范围"
+          },
+          {
+            "number": 2,
+            "item": "来源"
+          },
+          {
+            "number": 3,
+            "item": "局限"
+          }
+        ]
+      },
+      "artifact": "document",
+      "patch": {},
+      "read": [
+        "approved"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "items.1.number",
+    3
+  ]
+}

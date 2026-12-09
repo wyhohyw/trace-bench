@@ -1,0 +1,42 @@
+{
+  "evaluator": "records",
+  "id": "model-cost",
+  "title": "按业务负载比较模型报价",
+  "domain": "信息检索与研究",
+  "family": "调研",
+  "level": "L2",
+  "trace": "1b0848402f55",
+  "sourceTraces": [
+    "1b0848402f55d67697604ad21fa2e7bf",
+    "55f009ad7c579e54dd476cf5ba3933e6",
+    "17a47b4b43068af1a2fec32dc086efca"
+  ],
+  "reason": "需要联合核对不同口径、版本或有效范围；改动条件会改变答案。",
+  "data": {
+    "traffic": "一次请求输入 2 百万 token、输出 0.5 百万；质量测试两款都达标。",
+    "rates": "每百万 token：A 输入 2、输出 8；B 输入 3、输出 3。"
+  },
+  "stages": [
+    {
+      "request": "算每款单次成本并选便宜的。金额按报价单位。",
+      "answer": {
+        "A": 8,
+        "B": 7.5,
+        "choice": "B"
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "traffic",
+        "rates"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "choice",
+    "A"
+  ]
+}

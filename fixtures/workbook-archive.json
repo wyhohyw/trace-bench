@@ -1,0 +1,135 @@
+[
+  {
+    "id": "3abde4f43a85",
+    "title": "三地实际房价与 GDP 的峰后曲线 / 房价",
+    "tags": "housing-paths 三地实际房价与 GDP 的峰后曲线 房价",
+    "text": "年份按2020、2021、2022排列。甲的名义价为100,132,121，乙为140,132,121。",
+    "url": "archive://housing-paths/房价"
+  },
+  {
+    "id": "2f7acb694615",
+    "title": "三地实际房价与 GDP 的峰后曲线 / 平减",
+    "tags": "housing-paths 三地实际房价与 GDP 的峰后曲线 平减",
+    "text": "两地物价平减指数均为100,110,110；实际房价=名义价/平减指数。",
+    "url": "archive://housing-paths/平减"
+  },
+  {
+    "id": "e773ce08781e",
+    "title": "三地实际房价与 GDP 的峰后曲线 / 产出",
+    "tags": "housing-paths 三地实际房价与 GDP 的峰后曲线 产出",
+    "text": "两地真实GDP序列分别为甲200,220,209；乙300,294,285。市场简报的名义GDP不可代入。",
+    "url": "archive://housing-paths/产出"
+  },
+  {
+    "id": "f1adf13e6681",
+    "title": "三地集群采购报价复核 / 报价档案",
+    "tags": "cloud-procurement 三地集群采购报价复核 报价档案",
+    "text": "Q1 阿联酋 4卡节点 USD3/节点时，必收月网络费120/站。Q2 沙特 8卡整机 USD4.5/小时，网络费含。Q3 泰国 USD0.70/卡时，网络费每站100。",
+    "url": "archive://cloud-procurement/报价档案"
+  },
+  {
+    "id": "c393a8997f03",
+    "title": "三地集群采购报价复核 / 合同",
+    "tags": "cloud-procurement 三地集群采购报价复核 合同",
+    "text": "Q1与Q3 SLA 99.95%；Q2试用单99.5%。三站均不允许拼接海外节点。金额不计税。",
+    "url": "archive://cloud-procurement/合同"
+  },
+  {
+    "id": "70cdcf738671",
+    "title": "多报告手册的来源、口径与追溯 / 公司年报",
+    "tags": "handbook-ledger 多报告手册的来源、口径与追溯 公司年报",
+    "text": "F1：甲 FY24合并收入12亿当地币，经营利润1.2亿；汇率当地币6兑1美元。F2：乙 FY24持续经营收入300百万美元、净利润28百万，未披露经营利润。F3：甲 FY25九个月收入11亿。",
+    "url": "archive://handbook-ledger/公司年报"
+  },
+  {
+    "id": "bc763f73cdc7",
+    "title": "多报告手册的来源、口径与追溯 / 国家报告",
+    "tags": "handbook-ledger 多报告手册的来源、口径与追溯 国家报告",
+    "text": "N1：北国2024名义增速6%，实际2.4%。N2：南国2024实际1.8%，2025预测2.2%。",
+    "url": "archive://handbook-ledger/国家报告"
+  },
+  {
+    "id": "00946b767917",
+    "title": "多报告手册的来源、口径与追溯 / 工作底稿",
+    "tags": "handbook-ledger 多报告手册的来源、口径与追溯 工作底稿",
+    "text": "W1统一写成经营利润28、北国6%，未经审核。",
+    "url": "archive://handbook-ledger/工作底稿"
+  },
+  {
+    "id": "0e2f7a073bb5",
+    "title": "锁画改版后的完整字幕时间轴 / 锁画表",
+    "tags": "locked-subtitles 锁画改版后的完整字幕时间轴 锁画表",
+    "text": "每镜三句，分别3、4、5秒，无空档；第1至10镜依顺序拼接。",
+    "url": "archive://locked-subtitles/锁画表"
+  },
+  {
+    "id": "c5f82cdd02a1",
+    "title": "锁画改版后的完整字幕时间轴 / 台词本",
+    "tags": "locked-subtitles 锁画改版后的完整字幕时间轴 台词本",
+    "text": "1. 钟摆从静止开始 / 观察图中标记 / 进入下一步\n2. 微小扰动改变轨迹 / 观察图中标记 / 进入下一步\n3. 先看一个周期 / 观察图中标记 / 进入下一步\n4. 比较两次测量 / 观察图中标记 / 进入下一步\n5. 标记相位差 / 观察图中标记 / 进入下一步\n6. 把坐标移到原点 / 观察图中标记 / 进入下一步\n7. 局部斜率变缓 / 观察图中标记 / 进入下一步\n8. 曲线在此相交 / 观察图中标记 / 进入下一步\n9. 保留稳定区间 / 观察图中标记 / 进入下一步\n10. 回到初始条件 / 观察图中标记 / 进入下一步",
+    "url": "archive://locked-subtitles/台词本"
+  },
+  {
+    "id": "ec9b6b8cf528",
+    "title": "锁画改版后的完整字幕时间轴 / 样片备注",
+    "tags": "locked-subtitles 锁画改版后的完整字幕时间轴 样片备注",
+    "text": "旧试剪版每句4秒均分，已弃用。",
+    "url": "archive://locked-subtitles/样片备注"
+  },
+  {
+    "id": "3da217bc5415",
+    "title": "多仓更名后的七日增长工作簿 / 边界",
+    "tags": "repo-cohort 多仓更名后的七日增长工作簿 边界",
+    "text": "窗口11月16日00:00 UTC到23日00:00 UTC，均用紧邻边界之前的最后快照。",
+    "url": "archive://repo-cohort/边界"
+  },
+  {
+    "id": "0137c8f76e59",
+    "title": "多仓更名后的七日增长工作簿 / 入库",
+    "tags": "repo-cohort 多仓更名后的七日增长工作簿 入库",
+    "text": "R4 oldcore 15日23:58=1000, 16日00:01=1010, 22日23:58 core=1060, 23日00:00=1070。R7 omni 15日23:59=301,22日23:59=381。",
+    "url": "archive://repo-cohort/入库"
+  },
+  {
+    "id": "6f4dd7d328f1",
+    "title": "多仓更名后的七日增长工作簿 / 登记",
+    "tags": "repo-cohort 多仓更名后的七日增长工作簿 登记",
+    "text": "oldcore/core 均为R4。R4-fork是另一仓。",
+    "url": "archive://repo-cohort/登记"
+  },
+  {
+    "id": "02cc1a1895e0",
+    "title": "趋势简报的实验归属与来源纠错 / 论文索引",
+    "tags": "paper-lineage 趋势简报的实验归属与来源纠错 论文索引",
+    "text": "P1作业J8离线集D，基线40%，方法46%。P2为P1会议定稿，同J8，重算后46.4%对40%。P3作业J9离线集D，基线50%方法52%。",
+    "url": "archive://paper-lineage/论文索引"
+  },
+  {
+    "id": "1905b9874a45",
+    "title": "趋势简报的实验归属与来源纠错 / 报道",
+    "tags": "paper-lineage 趋势简报的实验归属与来源纠错 报道",
+    "text": "B1称J8有16%相对提升并获媒体复现，来源脚注只指P2。P4在另一个数据集E有线上试验。",
+    "url": "archive://paper-lineage/报道"
+  },
+  {
+    "id": "ee4799bb9e92",
+    "title": "家庭海岛行程与停航后的重算 / 住宿",
+    "tags": "island-reroute 家庭海岛行程与停航后的重算 住宿",
+    "text": "两晚家庭房，A岛每晚360元，B岛每晚410元。每晚每间只付一次。",
+    "url": "archive://island-reroute/住宿"
+  },
+  {
+    "id": "d54b3baf18b7",
+    "title": "家庭海岛行程与停航后的重算 / 交通",
+    "tags": "island-reroute 家庭海岛行程与停航后的重算 交通",
+    "text": "全程公共段为成人往返180元/人，儿童半价。另付逐人船票：A往返成人80、儿童40；B往返成人60、儿童30。",
+    "url": "archive://island-reroute/交通"
+  },
+  {
+    "id": "5439a7ef980a",
+    "title": "家庭海岛行程与停航后的重算 / 时刻",
+    "tags": "island-reroute 家庭海岛行程与停航后的重算 时刻",
+    "text": "A原末段船接驳17:25到站；B原末段船接驳17:10到站，末段方式填船。",
+    "url": "archive://island-reroute/时刻"
+  }
+]

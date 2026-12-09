@@ -1,0 +1,51 @@
+{
+  "evaluator": "records",
+  "id": "nearby-cantonese",
+  "title": "核全附近仍营业的粤菜门店",
+  "domain": "出行与本地生活",
+  "family": "位置",
+  "level": "L3",
+  "trace": "bfba154a6d77",
+  "sourceTraces": [
+    "bfba154a6d77c2726b2e7e4330897e38"
+  ],
+  "reason": "需从地图确定半径内门店全集，按门店 ID 关联菜系和临时营业记录。",
+  "data": {
+    "device": "本轮城市海湾，距离以此定位为准。",
+    "map": "海湾门店 H1=500米，H2=800米，H3=700米，H4=1200米，H5=600米。",
+    "menu": "粤菜 H1、H2、H4、H5；H3 川菜。",
+    "hours": "H1 营业，H2 临时歇业，H3 营业，H4 营业，H5 营业。"
+  },
+  "stages": [
+    {
+      "request": "列全当前一公里内正在营业的粤菜门店及距离（米）。",
+      "answer": {
+        "shops": [
+          {
+            "id": "H1",
+            "meters": 500
+          },
+          {
+            "id": "H5",
+            "meters": 600
+          }
+        ]
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "device",
+        "map",
+        "menu",
+        "hours"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "shops.1.id",
+    "H2"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "evaluator": "records",
+  "id": "context-usage",
+  "title": "按部署窗口计上下文占用",
+  "domain": "信息检索与研究",
+  "family": "研发",
+  "level": "L2",
+  "trace": "a3c0702705a4",
+  "sourceTraces": [
+    "a3c0702705a402c7b1b2b5bd63bad96d"
+  ],
+  "reason": "需要联合核对不同口径、版本或有效范围；改动条件会改变答案。",
+  "data": {
+    "meter": "本轮上下文 32768 token，历史累计已处理 190000。",
+    "limits": "当前服务配置上限 131072，模型宣传上限 1048576。"
+  },
+  "stages": [
+    {
+      "request": "计算本轮占生效窗口的百分数，另给剩余 token 数。",
+      "answer": {
+        "percent": 25,
+        "remaining": 98304
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "meter",
+        "limits"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "percent",
+    3.125
+  ]
+}

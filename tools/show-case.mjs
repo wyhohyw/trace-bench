@@ -1,9 +1,8 @@
 import {fileURLToPath} from 'node:url';
 import {discover} from './discover-tasks.mjs';
-import {challengeHundred} from '../pilots/challenge100/suite.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const entries = await challengeHundred(await discover(root));
+const entries = await discover(root);
 const id = process.argv[2];
 if (!id) {
   for (const {task} of entries) console.log(task.id, task.level, task.title);

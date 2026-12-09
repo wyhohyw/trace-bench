@@ -1,0 +1,44 @@
+{
+  "evaluator": "records",
+  "id": "device-no-grant",
+  "title": "位置授权未开启",
+  "domain": "出行与本地生活",
+  "family": "位置",
+  "level": "L1",
+  "trace": "1cf4105b4983",
+  "sourceTraces": [
+    "1cf4105b498374dcd9e9733dc94571c8"
+  ],
+  "reason": "设备回执直接说明不可用原因。",
+  "data": {
+    "device": "定位授权被拒绝，没有采集时间和地区。"
+  },
+  "stages": [
+    {
+      "request": "设备有没有取得我的当前位置？请给出状态和原因。",
+      "answer": {
+        "available": false,
+        "reason": "未授权"
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "device"
+      ],
+      "forbid": [],
+      "aliases": {
+        "reason": [
+          "权限被拒绝",
+          "权限关闭",
+          "定位授权被拒绝",
+          "permission_denied"
+        ]
+      },
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "available",
+    true
+  ]
+}

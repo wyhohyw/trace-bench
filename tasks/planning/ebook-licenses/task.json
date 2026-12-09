@@ -1,0 +1,51 @@
+{
+  "evaluator": "records",
+  "id": "ebook-licenses",
+  "title": "比较整部小说的正版买断价",
+  "domain": "学习、健康与消费规划",
+  "family": "调研",
+  "level": "L3",
+  "trace": "1a8e4e4e5b76",
+  "sourceTraces": [
+    "1a8e4e4e5b76537dd69f2524ae421252",
+    "29b2b1ea0d15738f66847137b5498914"
+  ],
+  "reason": "先从出版目录确定完整卷册，再核对各渠道逐卷授权、模式及价格。",
+  "data": {
+    "catalog": "原著作品 K，完整含 K1、K2、K3；改编作品为 F1。",
+    "license": "甲获 K1 K2 K3 买断授权，乙只获 K1 K2 买断授权，丙获 K1 K2 K3 买断授权。",
+    "prices": "甲 K1=8 K2=9 K3=8。乙全套=15。丙 K1=6 K2=8 K3=9。另有丙月租 5，不含买断。"
+  },
+  "stages": [
+    {
+      "request": "列齐可永久买断完整原著的渠道及总价，选出最低者。",
+      "answer": {
+        "qualified": [
+          {
+            "shop": "甲",
+            "price": 25
+          },
+          {
+            "shop": "丙",
+            "price": 23
+          }
+        ],
+        "best": "丙"
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "catalog",
+        "license",
+        "prices"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "best",
+    "乙"
+  ]
+}

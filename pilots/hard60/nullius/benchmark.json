@@ -1,8 +1,0 @@
-{
-  "key": "trace-hard60",
-  "label": "Trace Hard60",
-  "summary": "Frozen multi-stage local trace benchmark.",
-  "harness": [
-    "standard"
-  ]
-}

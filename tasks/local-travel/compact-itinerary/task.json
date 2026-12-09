@@ -1,0 +1,78 @@
+{
+  "evaluator": "records",
+  "id": "compact-itinerary",
+  "title": "缩短游程后再调返程",
+  "domain": "出行与本地生活",
+  "family": "规划",
+  "level": "L3",
+  "trace": "c27f7ea5377b",
+  "sourceTraces": [
+    "c27f7ea5377bf1f42141ec52edb77990",
+    "d4c58a0f7474763de51ca53e207c70b8",
+    "f2dc5c4fe4813a3eef9d735de7717348"
+  ],
+  "reason": "两次约束变化会改变游览集合和可用返程，需同步保存。",
+  "data": {
+    "travel": "第一天到达，第二天主沟，第三天支沟，第四天返程。仅选满足条件的最早返程班次。",
+    "service": "D3 12:00、D3 18:00、D4 09:00 三班。支沟游完到站为 D3 16:00。"
+  },
+  "stages": [
+    {
+      "request": "按当前四日计划保存活动日和指定的第四日返程班次。",
+      "answer": {
+        "mainDay": 2,
+        "branchDay": 3,
+        "return": "D4 09:00"
+      },
+      "artifact": "trip",
+      "patch": {},
+      "read": [
+        "travel",
+        "service"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    },
+    {
+      "request": "把行程压缩成三天，仍保留两条沟，请更新。",
+      "answer": {
+        "mainDay": 2,
+        "branchDay": 3,
+        "return": "D3 18:00"
+      },
+      "artifact": "trip",
+      "patch": {},
+      "read": [
+        "travel",
+        "service"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    },
+    {
+      "request": "第三天支沟停开，取消它，改订当天能赶上的最早返程。重新保存。",
+      "answer": {
+        "mainDay": 2,
+        "branchDay": null,
+        "return": "D3 12:00"
+      },
+      "artifact": "trip",
+      "patch": {
+        "service": "支沟停开；当天住处到站 10:30。班次 D3 12:00、D3 18:00。"
+      },
+      "read": [
+        "travel",
+        "service"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "return",
+    "D3 18:00"
+  ]
+}

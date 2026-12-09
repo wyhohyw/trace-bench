@@ -1,0 +1,53 @@
+{
+  "evaluator": "records",
+  "id": "inference-cloud-quotes",
+  "title": "同口径比较云集群三地报价",
+  "domain": "信息检索与研究",
+  "family": "调研",
+  "level": "L3",
+  "trace": "38f86ce22cdc",
+  "sourceTraces": [
+    "38f86ce22cdcac628f62e463b8d221ea",
+    "6a97c252edc3ac12f8b639242aa9baf4"
+  ],
+  "reason": "从地区目录取有效报价，结合计费单元、服务费和覆盖规则重算全成本。",
+  "data": {
+    "request": "目标地区东港。训练需 4 张卡连续 10 小时，按完整卡时计费。报价均为测试点数。",
+    "regions": "A 东港与西港都有报价；B 东港；C 只有西港。",
+    "quotes": "A 东港 3点/卡时、西港 2点/卡时。B 东港 11点/4卡节点时。C 西港 1点/卡时。",
+    "charges": "A 每单另加 4 点。B 另收 10 点传输费。C 无固定费。"
+  },
+  "stages": [
+    {
+      "request": "列全目标地区的可用报价与整单成本，选择最低者。",
+      "answer": {
+        "offers": [
+          {
+            "vendor": "A",
+            "total": 124
+          },
+          {
+            "vendor": "B",
+            "total": 120
+          }
+        ],
+        "best": "B"
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "request",
+        "regions",
+        "quotes",
+        "charges"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "offers.1.total",
+    110
+  ]
+}

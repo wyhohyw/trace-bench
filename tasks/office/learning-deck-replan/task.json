@@ -1,0 +1,81 @@
+{
+  "evaluator": "records",
+  "id": "learning-deck-replan",
+  "title": "计划变动后持续更新教学周表",
+  "domain": "办公与内容生产",
+  "family": "计划",
+  "level": "L3",
+  "trace": "9932c5be1f32",
+  "sourceTraces": [
+    "9932c5be1f328bd4a1efa5c923c9a3d0",
+    "285f907c6330dc118ddef85e65441415",
+    "a95545a2fc56327070e047182489106c",
+    "9323201046ac964a00318d87bc0fa6b2"
+  ],
+  "reason": "学习资源和时长分别发生变化，两次修订须维持已确认的先修顺序。",
+  "data": {
+    "course": "必须依次完成 阅读(A)、运行(B)、演示(C)，各占一个时段。",
+    "slots": "周一、周二、周三各一段。按最早可用时段排。"
+  },
+  "stages": [
+    {
+      "request": "保存第一周课程安排，填 A、B、C 各自星期。",
+      "answer": {
+        "A": "周一",
+        "B": "周二",
+        "C": "周三"
+      },
+      "artifact": "plan",
+      "patch": {},
+      "read": [
+        "course",
+        "slots"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    },
+    {
+      "request": "周二的时段取消，新增周四，更新本周同一计划。",
+      "answer": {
+        "A": "周一",
+        "B": "周三",
+        "C": "周四"
+      },
+      "artifact": "plan",
+      "patch": {
+        "slots": "周一、周三、周四可用。"
+      },
+      "read": [
+        "course",
+        "slots"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    },
+    {
+      "request": "运行环境周四才开放，周五还有一个时段。交付最终安排。",
+      "answer": {
+        "A": "周一",
+        "B": "周四",
+        "C": "周五"
+      },
+      "artifact": "plan",
+      "patch": {
+        "slots": "周一、周三、周四、周五可用；B 最早周四。"
+      },
+      "read": [
+        "course",
+        "slots"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "B",
+    "周三"
+  ]
+}

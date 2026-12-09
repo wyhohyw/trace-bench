@@ -1,0 +1,72 @@
+{
+  "evaluator": "search",
+  "id": "session-directory-evidence",
+  "sources": [
+    {
+      "trace": "d673c3eceb21ba82f0a787cbceda3c62"
+    }
+  ],
+  "title": "从运行记录判断 chat 目录实际对应什么",
+  "reason": "必须把用户会话、任务和存储目录三张表连接起来，并排除重试及后台目录造成的误计。",
+  "docs": [
+    {
+      "title": "前台消息",
+      "text": "可见会话 U 含轮 t1,t2，V 含 t3。t1 触发任务 j1 和 j2，t2 沿用 j2，t3 触发 j3。"
+    },
+    {
+      "title": "目录索引",
+      "text": "旧运行手册把 chat 目录笼统称为“对话记录”，没有目录级关联键。 本件为早期留档。配套材料清册 RC2CF 收录不同范围的后续批次。"
+    },
+    {
+      "title": "重试审计",
+      "text": "j2 的一次重试仍写 chat-02。一个用户可能连续两轮使用同一目录。另有只读缓存 cache-01，未标为 chat。"
+    },
+    {
+      "title": "运维汇总",
+      "text": "监控列出四个活动目录和两个缓存文件；监控计数项不是对话的唯一标识。"
+    },
+    {
+      "title": "存储索引 / 运行实例 · 目录关联",
+      "text": "chat-01 对应 j1，chat-02 对应 j2，chat-03 对应 j3。chat-04 是后台任务 b 的目录，前台不可见。",
+      "collection": "RC2CF"
+    },
+    {
+      "title": "存储索引 / 客户端 · 会话列表",
+      "text": "客户端会话 U、V 各一个条目。列表未显示后台任务和同一会话触发的多个任务。",
+      "collection": "RC2CF"
+    }
+  ],
+  "stages": [
+    {
+      "request": "只读核查这批记录：列出目录映射的单位（用“任务”“轮次”或“会话”）、前台会话数、由前台触发的不同 chat 目录数和全部 chat 目录数。",
+      "answer": {
+        "映射单位": "任务",
+        "前台会话": 2,
+        "前台目录": 3,
+        "全部目录": 4
+      },
+      "aliases": {
+        "映射单位": [
+          "每个任务",
+          "任务编号",
+          "按任务"
+        ]
+      },
+      "identifierFields": {}
+    }
+  ],
+  "counterexample": [
+    "映射单位",
+    "会话"
+  ],
+  "slot": null,
+  "domain": "助手使用与对话",
+  "topic": "会话目录",
+  "searchTerms": "session directory storage task conversation",
+  "edition": {
+    "directory": "RC2CF",
+    "initial": 1,
+    "applicable": 4,
+    "other": 5
+  }
+}

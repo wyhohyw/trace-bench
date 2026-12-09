@@ -1,0 +1,39 @@
+{
+  "evaluator": "records",
+  "id": "mode-routing",
+  "title": "模型路由是否真的切换",
+  "domain": "信息检索与研究",
+  "family": "研发",
+  "level": "L2",
+  "trace": "590420bbb711",
+  "sourceTraces": [
+    "590420bbb7116d23996376bd3eae81ff"
+  ],
+  "reason": "需要联合核对不同口径、版本或有效范围；改动条件会改变答案。",
+  "data": {
+    "config": "支持经济和精细两种路由，但测试环境固定在经济模式。",
+    "requestLog": "R9 收到精细模式参数，被固定策略覆盖。最终路由记录 path=economy。"
+  },
+  "stages": [
+    {
+      "request": "R9 请求了哪种路由、实际用了哪种？",
+      "answer": {
+        "requested": "精细",
+        "actual": "经济"
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "config",
+        "requestLog"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "actual",
+    "精细"
+  ]
+}

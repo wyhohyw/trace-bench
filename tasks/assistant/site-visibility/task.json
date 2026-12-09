@@ -1,0 +1,57 @@
+{
+  "evaluator": "records",
+  "id": "site-visibility",
+  "title": "登录状态与文章可见范围",
+  "domain": "助手使用与对话",
+  "family": "能力",
+  "level": "L2",
+  "trace": "c95d07f14119",
+  "sourceTraces": [
+    "c95d07f1411961eb14e6db6cfe6cef4d"
+  ],
+  "reason": "必须同时考虑页面状态和当前会话身份。",
+  "data": {
+    "access": "当前是访客，可开网页，不持有会员登录。",
+    "site": [
+      {
+        "页面": "首页",
+        "策略": "公开"
+      },
+      {
+        "页面": "专栏全文",
+        "策略": "会员"
+      },
+      {
+        "页面": "文章摘要",
+        "策略": "公开"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "request": "用当前会话能浏览哪些内容？列出可以访问和受限的页面名称。",
+      "answer": {
+        "public": [
+          "首页",
+          "文章摘要"
+        ],
+        "restricted": [
+          "专栏全文"
+        ]
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "access",
+        "site"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "restricted.0",
+    "文章摘要"
+  ]
+}

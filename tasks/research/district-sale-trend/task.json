@@ -1,0 +1,49 @@
+{
+  "evaluator": "records",
+  "id": "district-sale-trend",
+  "title": "把两个城区的成交行情对齐",
+  "domain": "信息检索与研究",
+  "family": "调研",
+  "level": "L3",
+  "trace": "63ad86894528",
+  "sourceTraces": [
+    "63ad8689452826a9cbc2911be172b0fa",
+    "de6ed6505a4b84b6a23cfac46c736232"
+  ],
+  "reason": "先筛成交样本、归属、有效时间，再分别按面积加权，剔除挂牌和撤销。",
+  "data": {
+    "scope": "只统计 11 月成交，以总价除以总面积。总价单位为万元，均价用元/平方米。",
+    "registry": "A1 东区成交，A2 东区成交，B1 西区成交，B2 西区挂牌，A3 东区成交后撤销。",
+    "contracts": "A1 11月100㎡/150万；A2 11月50㎡/90万；B1 11月80㎡/104万；B2 11月100㎡/180万；A3 11月60㎡/60万。"
+  },
+  "stages": [
+    {
+      "request": "列出两个城区的成交样本编号和面积加权均价。",
+      "answer": {
+        "eastIds": [
+          "A1",
+          "A2"
+        ],
+        "westIds": [
+          "B1"
+        ],
+        "eastPrice": 16000,
+        "westPrice": 13000
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "scope",
+        "registry",
+        "contracts"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "eastPrice",
+    15500
+  ]
+}

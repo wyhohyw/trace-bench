@@ -1,0 +1,48 @@
+{
+  "evaluator": "records",
+  "id": "issue-current-label",
+  "title": "查看单条问题的优先级",
+  "domain": "研发协作与排障",
+  "family": "研发",
+  "level": "L1",
+  "trace": "c6d6252eecc8",
+  "sourceTraces": [
+    "c6d6252eecc8925913dfaefc0e6c3885"
+  ],
+  "reason": "按唯一记录提取当前标签。",
+  "data": {
+    "tracker": [
+      {
+        "编号": "B18",
+        "标签": "P2"
+      },
+      {
+        "编号": "B81",
+        "标签": "P1"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "request": "只读查询 B18 的优先级，给出编号和标签。",
+      "answer": {
+        "id": "B18",
+        "priority": "P2"
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "tracker"
+      ],
+      "forbid": [
+        "issue"
+      ],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "priority",
+    "P1"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "evaluator": "search",
+  "id": "academic-break-boundaries",
+  "sources": [
+    {
+      "trace": "44a7caa9ed001fdd98c99d13e04ed0f6"
+    }
+  ],
+  "title": "从校历中找出真正连续的可休假窗口",
+  "reason": "需将主校历、院系例外和考试更正对齐，才可计算无到校义务的连续日期。",
+  "docs": [
+    {
+      "title": "学校校历",
+      "text": "本题指定教学项目及 2027 年 4 月。全校中期停课 5日至11日（含边界）；12日恢复。前一年校历是 7日至13日。"
+    },
+    {
+      "title": "院系补充",
+      "text": "该项目 5 日有强制实验、9 日有监考；其余校历停课日无到校义务。"
+    },
+    {
+      "title": "院系勘误",
+      "text": "原计划9日监考，院系已发布后续调班表。 本件为早期留档。配套材料清册 RC342 收录不同范围的后续批次。"
+    },
+    {
+      "title": "另一教学点通知",
+      "text": "西教学点在9日照常进行实验，同日不能离校；本项目属主教学点，由院系勘误调整。"
+    },
+    {
+      "title": "院系排班 / 主教学点 · 最终安排",
+      "text": "9 日监考移到 10 日，原日无义务。5 日实验未变。",
+      "collection": "RC342"
+    },
+    {
+      "title": "院系排班 / 西教学点 · 最终安排",
+      "text": "西教学点9日监考照常，10日休息；5日无实验。",
+      "collection": "RC342"
+    }
+  ],
+  "stages": [
+    {
+      "request": "给出项目在停课周内可连续离校的最长区间（开始和结束均用日号）、天数和该周仍须到校的全部日号。",
+      "answer": {
+        "开始": 6,
+        "结束": 9,
+        "天数": 4,
+        "到校日": [
+          5,
+          10
+        ]
+      },
+      "identifierFields": {}
+    }
+  ],
+  "counterexample": [
+    "结束",
+    8
+  ],
+  "slot": null,
+  "domain": "个人事务管理",
+  "topic": "项目校历",
+  "searchTerms": "academic calendar semester holiday break exam",
+  "edition": {
+    "directory": "RC342",
+    "initial": 2,
+    "applicable": 4,
+    "other": 5
+  }
+}

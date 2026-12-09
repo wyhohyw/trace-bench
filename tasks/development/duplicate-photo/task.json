@@ -1,0 +1,40 @@
+{
+  "evaluator": "records",
+  "id": "duplicate-photo",
+  "title": "查照片兼容问题并确认负责人",
+  "domain": "研发协作与排障",
+  "family": "研发",
+  "level": "L2",
+  "trace": "9ae901efc421",
+  "sourceTraces": [
+    "9ae901efc42171de1b2e4bb9e8bec5c7",
+    "02caef2b9f94506e32b24922ee6ff2be"
+  ],
+  "reason": "按设备及文件格式消歧，再区分评论者与受理人。",
+  "data": {
+    "tickets": "B61 安卓 HEIC 导入失败；B62 安卓 PNG 预览错位；B71 网页 HEIC 显示异常。",
+    "assignment": "B61 assigned=林叶 commenter=松石；B62 assigned=松石；B71 无人领取。"
+  },
+  "stages": [
+    {
+      "request": "安卓 HEIC 照片导入失败是否已有同类问题，谁负责？",
+      "answer": {
+        "id": "B61",
+        "owner": "林叶"
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "tickets",
+        "assignment"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "owner",
+    "松石"
+  ]
+}

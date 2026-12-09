@@ -1,0 +1,45 @@
+{
+  "evaluator": "records",
+  "id": "delegate-enabled",
+  "title": "是否可委派任务",
+  "domain": "助手使用与对话",
+  "family": "能力",
+  "level": "L1",
+  "trace": "e40157fdc70e",
+  "sourceTraces": [
+    "e40157fdc70e4108020f08a3ed76e1d4"
+  ],
+  "reason": "当前版本直接声明委派上限。",
+  "data": {
+    "manifest": {
+      "版本": "1.6",
+      "委派": "已启用",
+      "并行上限": 2,
+      "受托工具": [
+        "整理资料",
+        "检索公开网页"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "request": "当前能否委派任务？最多并行几个？",
+      "answer": {
+        "available": true,
+        "max": 2
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "manifest"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "max",
+    3
+  ]
+}

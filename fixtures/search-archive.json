@@ -1,0 +1,44 @@
+[
+  {
+    "id": "D-0ae0f822",
+    "title": "平台拆镜 · 上版清单",
+    "tags": "办公与内容生产 平台拆镜 video platform clip shot split",
+    "url": "archive://D-0ae0f822",
+    "text": "按全片总长24秒一次取整得到甲5条、乙3条；这份表没有按镜号拆分。"
+  },
+  {
+    "id": "D-46bdc855",
+    "title": "平台拆镜 · 平台甲交接",
+    "tags": "办公与内容生产 平台拆镜 video platform clip shot split",
+    "url": "archive://D-46bdc855",
+    "text": "旧合同两平台都允许按5秒下单，当前接口版本另行归档。 本件为早期留档。配套材料清册 R1D9C 收录不同范围的后续批次。"
+  },
+  {
+    "id": "D-679e8f21",
+    "title": "R1D9C · 生成规格 / 普通生成 · 平台规格",
+    "tags": "R1D9C",
+    "url": "archive://D-679e8f21",
+    "text": "每次只能生成5秒。平台乙每次只能生成8秒。两者版本均不得用补帧或变速。"
+  },
+  {
+    "id": "D-68e15996",
+    "title": "R1D9C · 生成规格 / 批量预览 · 平台规格",
+    "tags": "R1D9C",
+    "url": "archive://D-68e15996",
+    "text": "批量预览两平台固定4秒，生成时会打预览水印，不能用于交付。"
+  },
+  {
+    "id": "D-b532899e",
+    "title": "平台拆镜 · 采购报价",
+    "tags": "办公与内容生产 平台拆镜 video platform clip shot split",
+    "url": "archive://D-b532899e",
+    "text": "两个平台都可按整条视频分钟计费；该报价的分钟数不代表生成接口允许的单次镜头长度。"
+  },
+  {
+    "id": "D-c44223bb",
+    "title": "平台拆镜 · 锁定故事板",
+    "tags": "办公与内容生产 平台拆镜 video platform clip shot split",
+    "url": "archive://D-c44223bb",
+    "text": "镜 A=7 秒，B=11 秒，C=6 秒。不能跨镜合并生成，剪辑时每镜仅最后一条可裁。时间轴不随平台改变。"
+  }
+]

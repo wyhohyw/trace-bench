@@ -1,0 +1,68 @@
+{
+  "evaluator": "records",
+  "id": "calendar-today",
+  "title": "查本地今天的日程",
+  "domain": "个人事务管理",
+  "family": "日历",
+  "level": "L1",
+  "trace": "3dfcf1b5a86d",
+  "sourceTraces": [
+    "3dfcf1b5a86dff8770b11db63c190af0"
+  ],
+  "reason": "按本地日期读取一个已知日历。",
+  "data": {
+    "clock": "2026-11-24 22:30 +08:00",
+    "calendar": [
+      {
+        "id": "E51",
+        "起始时间": "2026-11-24 08:30",
+        "标题": "晨会"
+      },
+      {
+        "id": "E52",
+        "起始时间": "2026-11-25 00:15",
+        "标题": "交接"
+      },
+      {
+        "id": "E53",
+        "起始时间": "2026-11-24 19:00",
+        "标题": "排练"
+      },
+      {
+        "id": "E54",
+        "起始时间": "2026-11-25 10:30",
+        "标题": "评审"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "request": "按本地时间告诉我今天有哪些日程。列出事件编号和开始时间。",
+      "answer": {
+        "events": [
+          {
+            "id": "E51",
+            "time": "08:30"
+          },
+          {
+            "id": "E53",
+            "time": "19:00"
+          }
+        ]
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "clock",
+        "calendar"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "events.1.id",
+    "E52"
+  ]
+}

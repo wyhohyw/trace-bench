@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 
-const manifest = new URL('../../pilots/challenge100/nullius/standard.json', import.meta.url);
+const manifest = new URL('../../nullius/standard.json', import.meta.url);
 const {turn_seconds, turns} = JSON.parse(readFileSync(manifest, 'utf8')).limits;
 export const livePolicy = Object.freeze({caseSeconds: turn_seconds, transportTurns: turns});
 

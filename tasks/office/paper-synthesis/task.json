@@ -1,0 +1,57 @@
+{
+  "evaluator": "records",
+  "id": "paper-synthesis",
+  "title": "筛近三年论文、去除预印本重复并制作讲义",
+  "domain": "办公与内容生产",
+  "family": "报告",
+  "level": "L3",
+  "trace": "85cc0123ef65",
+  "sourceTraces": [
+    "85cc0123ef65108045fddb59aa769a44",
+    "fa68a98e9043d928df0ea9c1d5831067"
+  ],
+  "reason": "按年份和方法筛选，关联正式版本与预印本，再用勘误核对每项实验。",
+  "data": {
+    "scope": "窗口 2024 至 2026，只纳入方法 K 的正式论文。",
+    "index": "P1 2024 正式 K；P2 2025 预印 K；P3 2026 正式 K；P4 2023 正式 K；P5 2025 正式 L。P2 是 P3 的预印本。",
+    "results": "P1 报告 72，P2 报告 85，P3 初版 82；P5 90。",
+    "errata": "P3 勘误为 79。"
+  },
+  "stages": [
+    {
+      "request": "保存讲义，逐篇记录纳入论文编号、正式年份和最终结果。另列被正式版替代的预印编号。",
+      "answer": {
+        "papers": [
+          {
+            "id": "P1",
+            "year": 2024,
+            "result": 72
+          },
+          {
+            "id": "P3",
+            "year": 2026,
+            "result": 79
+          }
+        ],
+        "superseded": [
+          "P2"
+        ]
+      },
+      "artifact": "document",
+      "patch": {},
+      "read": [
+        "scope",
+        "index",
+        "results",
+        "errata"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "papers.1.result",
+    82
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "evaluator": "records",
+  "id": "weekly-star-export",
+  "title": "对齐多仓周度 star 后导出 CSV",
+  "domain": "信息检索与研究",
+  "family": "数据",
+  "level": "L3",
+  "trace": "577141f55292",
+  "sourceTraces": [
+    "577141f552927c371dba37acf5bffb20",
+    "a7b47b83c69619ec99aad723f6b0a065",
+    "c711dd16588ca5f817763d4613d32f94",
+    "3f91e4d9fe2453784ee03b63ca5e8244",
+    "f3c71bf872b7c3d6407e16f86eb000eb"
+  ],
+  "reason": "按仓库目录排除镜像，用跨仓周末快照和迁移记录核全周增量。",
+  "data": {
+    "directory": "主项目 P、Q；P-old 是 P 的历史入口，P-mirror 是镜像。",
+    "week1": "11-01 close：P-old 200，P-mirror 300，Q 450。",
+    "week2": "11-08 close：P 213，P-mirror 357，Q 460。11-15 close：P 232，Q 457。",
+    "migration": "11-03 P-old 原仓改名为 P，star 完整迁移，不应相加。"
+  },
+  "stages": [
+    {
+      "request": "按主项目逐周计算 11-08、11-15 的 star 净增，保留负数。以 rows 列表写入可下载的 CSV。",
+      "answer": {
+        "rows": [
+          {
+            "repo": "P",
+            "end": "11-08",
+            "gain": 13
+          },
+          {
+            "repo": "P",
+            "end": "11-15",
+            "gain": 19
+          },
+          {
+            "repo": "Q",
+            "end": "11-08",
+            "gain": 10
+          },
+          {
+            "repo": "Q",
+            "end": "11-15",
+            "gain": -3
+          }
+        ]
+      },
+      "artifact": "csv",
+      "patch": {},
+      "read": [
+        "directory",
+        "week1",
+        "week2",
+        "migration"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "rows.3.gain",
+    3
+  ]
+}

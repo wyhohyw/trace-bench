@@ -1,0 +1,37 @@
+{
+  "evaluator": "records",
+  "id": "role-at-date",
+  "title": "从机构公告查现任职务",
+  "domain": "信息检索与研究",
+  "family": "调研",
+  "level": "L1",
+  "trace": "b654571be649",
+  "sourceTraces": [
+    "b654571be649f545eddab1acc310a93b"
+  ],
+  "reason": "唯一目标与快照已知，可直接取得所问字段。",
+  "data": {
+    "notice": "霁川俱乐部 11-12 公告：陆禾由主教练转为顾问，11-15 起生效。现为 11-25。"
+  },
+  "stages": [
+    {
+      "request": "按公告给出陆禾当前职务和生效日期。",
+      "answer": {
+        "role": "顾问",
+        "since": "11-15"
+      },
+      "artifact": null,
+      "patch": {},
+      "read": [
+        "notice"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "role",
+    "主教练"
+  ]
+}

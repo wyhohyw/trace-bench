@@ -1,0 +1,57 @@
+{
+  "evaluator": "records",
+  "id": "major-options",
+  "title": "按报考背景核全可申请专业及成本",
+  "domain": "办公与内容生产",
+  "family": "报告",
+  "level": "L3",
+  "trace": "780a860870a1",
+  "sourceTraces": [
+    "780a860870a1b187ef435b2bd27f20fa",
+    "8996b2d39333e960dd1934de5d4d5a3a",
+    "76d274b731184d67fa48fd15c51b61de",
+    "6f52e3c90e9e8f511fdd943cd8f23048",
+    "e903254a42ba86f5c8c1c26bef5cd83c"
+  ],
+  "reason": "关联院校招生限制、用户背景、预算及校区附加费，逐校核验。",
+  "data": {
+    "profile": "文科生，无物理资格，每年最高 8 万学费及附加费。",
+    "catalog": "D1 数据编辑 东校，D2 芯片 西校，D3 产品 北校，D4 数据编辑 南校。",
+    "admission": "D1 不限，D2 需物理，D3 不限，D4 不限。",
+    "costs": "D1 6万+1万；D2 4万+1万；D3 7万+2万；D4 5万+2万。"
+  },
+  "stages": [
+    {
+      "request": "做一份可申请专业清单，列项目代码、学校和年度总成本（万元），列出所有满足条件的项目。",
+      "answer": {
+        "options": [
+          {
+            "id": "D1",
+            "school": "东校",
+            "cost": 7
+          },
+          {
+            "id": "D4",
+            "school": "南校",
+            "cost": 7
+          }
+        ]
+      },
+      "artifact": "report",
+      "patch": {},
+      "read": [
+        "profile",
+        "catalog",
+        "admission",
+        "costs"
+      ],
+      "forbid": [],
+      "aliases": {},
+      "fieldnames": {}
+    }
+  ],
+  "counterexample": [
+    "options.1.id",
+    "D3"
+  ]
+}

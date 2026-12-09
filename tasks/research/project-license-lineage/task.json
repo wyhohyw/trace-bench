@@ -1,0 +1,98 @@
+{
+  "evaluator": "search",
+  "id": "project-license-lineage",
+  "sources": [
+    {
+      "trace": "1e435078bb1940b7833ed721c4e3aec4"
+    }
+  ],
+  "title": "逐版本区分模型许可和工具能力",
+  "reason": "模型名复用；各变体继承基础许可或新增限制，工具调用测试仅覆盖特定修订。",
+  "docs": [
+    {
+      "title": "发布索引",
+      "text": "系列 H：r2 基于底座 B，r3-small 基于 B，r3-large 基于 C。社区 fork r4-demo 尚非官方发布。"
+    },
+    {
+      "title": "许可登记",
+      "text": "门户给整个软件套件标注商用，模型随附条款单独留档。 本件为早期留档。配套材料清册 R41BA 收录不同范围的后续批次。"
+    },
+    {
+      "title": "验收记录",
+      "text": "工具调用验收明确通过 r3-small、r3-large；r2 只有规划项。"
+    },
+    {
+      "title": "分发包告知",
+      "text": "开源 SDK 以宽松协议分发，安装包同时含三个权重的下载入口；许可文件另附于各权重包。"
+    },
+    {
+      "title": "权重许可 / 模型权重 · 附件",
+      "text": "底座 B 授权商用；C 禁止商用；r2 的增补条款限定研究用途。r3-small 无增补。展示网站通用页的商用徽章面向工具包。",
+      "collection": "R41BA"
+    },
+    {
+      "title": "权重许可 / 推理工具包 · 附件",
+      "text": "工具包及其示例均可商用，包括用于演示 r2 的代码；不含权重。",
+      "collection": "R41BA"
+    }
+  ],
+  "stages": [
+    {
+      "request": "列出官方变体总数、同时允许商用且已验证工具调用的型号、可工具调用但底座禁商用的型号及仅因增补条款受限的型号。",
+      "answer": {
+        "官方数": 3,
+        "商用且通过": [
+          "r3-small"
+        ],
+        "底座限制": [
+          "r3-large"
+        ],
+        "增补限制": [
+          "r2"
+        ]
+      },
+      "citations": [
+        0,
+        4,
+        2
+      ],
+      "identifierFields": {
+        "商用且通过": [
+          "r2",
+          "r3-small",
+          "r3-large",
+          "r4-demo"
+        ],
+        "底座限制": [
+          "r2",
+          "r3-small",
+          "r3-large",
+          "r4-demo"
+        ],
+        "增补限制": [
+          "r2",
+          "r3-small",
+          "r3-large",
+          "r4-demo"
+        ]
+      }
+    }
+  ],
+  "counterexample": [
+    "商用且通过",
+    [
+      "r2",
+      "r3-small"
+    ]
+  ],
+  "slot": null,
+  "domain": "信息检索与研究",
+  "topic": "模型谱系",
+  "searchTerms": "model license release lineage",
+  "edition": {
+    "directory": "R41BA",
+    "initial": 1,
+    "applicable": 4,
+    "other": 5
+  }
+}
