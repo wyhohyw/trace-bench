@@ -40,7 +40,7 @@
 <details><summary>tickets</summary>
 
 ```text
-B61 安卓 HEIC 导入失败；B62 安卓 PNG 预览错位；B71 网页 HEIC 显示异常。
+B58 安卓 HEIC 导出失败；B61 安卓 HEIC 导入失败；B62 安卓 PNG 预览错位；B71 网页 HEIC 显示异常。B72 安卓 HEIC 导入成功、缩略图损坏。
 ```
 
 </details>
@@ -48,7 +48,7 @@ B61 安卓 HEIC 导入失败；B62 安卓 PNG 预览错位；B71 网页 HEIC 显
 <details><summary>assignment</summary>
 
 ```text
-B61 assigned=林叶 commenter=松石；B62 assigned=松石；B71 无人领取。
+B61 assigned=林叶 commenter=松石；B62 assigned=松石；B71 无人领取。B58 assigned=洛青；B72 assigned=田麦。
 ```
 
 </details>
@@ -64,7 +64,7 @@ B61 assigned=林叶 commenter=松石；B62 assigned=松石；B71 无人领取。
 | 第1轮 id（效果） | 该阶段的回复中，`id` 应与 `"B61"` 相符。 |
 | 第1轮 owner（效果） | 该阶段的回复中，`owner` 应与 `"林叶"` 相符。 |
 
-**改一处会扣多少？** 以本页满分记录为底稿。第 1 阶段，回复中的 `id` 未提交，重新核验后得到 **1/2（50%）**。扣分项为「第1轮 id」。
+**误选的例子** B58 与目标的平台和格式相同，失败方向却是导出。 本例在第 1 阶段把 `id` 改为 `"B58"`。重新核验后得到 **1/2（50%）**。扣分项为「第1轮 id」。
 
 ## 满分回答示例
 

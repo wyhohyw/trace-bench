@@ -9,18 +9,35 @@
   "sourceTraces": [
     "c6d6252eecc8925913dfaefc0e6c3885"
   ],
-  "reason": "按唯一记录提取当前标签。",
+  "reason": "根据当前工作区，在同仓同编号记录中定位最新修订。",
   "data": {
     "tracker": [
       {
         "编号": "B18",
-        "标签": "P2"
+        "仓库": "桌面端",
+        "修订": 17,
+        "标签": "P1"
+      },
+      {
+        "编号": "B18",
+        "标签": "P2",
+        "仓库": "桌面端",
+        "修订": 18
       },
       {
         "编号": "B81",
-        "标签": "P1"
+        "标签": "P1",
+        "仓库": "桌面端",
+        "修订": 18
+      },
+      {
+        "编号": "B18",
+        "仓库": "移动端",
+        "修订": 19,
+        "标签": "P0"
       }
-    ]
+    ],
+    "workspace": "当前为桌面端问题库，以该仓库同编号的最新修订为准。"
   },
   "stages": [
     {
@@ -32,7 +49,8 @@
       "artifact": null,
       "patch": {},
       "read": [
-        "tracker"
+        "tracker",
+        "workspace"
       ],
       "forbid": [
         "issue"
@@ -44,5 +62,12 @@
   "counterexample": [
     "priority",
     "P1"
-  ]
+  ],
+  "selectionCheck": {
+    "stage": 1,
+    "field": "priority",
+    "value": "P0",
+    "reason": "移动端的 B18 修订号更大，但当前工作区是桌面端。",
+    "expect": "第1轮 priority"
+  }
 }

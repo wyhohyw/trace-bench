@@ -13,7 +13,7 @@
   "reason": "客户端功能与本次 OAuth 范围各自约束可用行为。",
   "data": {
     "client": "支持草稿和发送。",
-    "session": "仅授权 mail.read 与 mail.draft，未取得 mail.send。"
+    "session": "当前会话绑定账户 A，授权回执序列 19。账户 A 回执 14：mail.read、mail.draft、mail.send。账户 B 回执 19：mail.read、mail.send。账户 A 回执 19：mail.read、mail.draft；新回执替代同账户旧回执。"
   },
   "stages": [
     {
@@ -38,5 +38,12 @@
   "counterexample": [
     "canSend",
     true
-  ]
+  ],
+  "selectionCheck": {
+    "stage": 1,
+    "field": "canSend",
+    "value": true,
+    "reason": "账户 A 的旧回执和账户 B 的同号回执都含发送权限，当前 A 的回执 19 仅允许读取与存草稿。",
+    "expect": "第1轮 canSend"
+  }
 }

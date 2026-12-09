@@ -7,6 +7,7 @@ import {searchDocuments} from '../grading/search.mjs';
 import {workbookDocuments} from '../grading/workbook.mjs';
 import {runCase} from '../engine.mjs';
 import {reference} from '../agents/demo.mjs';
+import {runSelectionCheck} from './selection-check.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => readFile(file, 'utf8');
@@ -89,7 +90,7 @@ const custom = {
     '第1轮 max':'清单写明并行上限是 2。回复要给出最多可同时委派 2 个任务。'
   },
   backpacks:{
-    '推荐符合条件的型号':'至少推荐一个符合条件的型号。当前这一项只检查是否命中一个，漏掉其他合格型号仍可得这一分。',
+    '推荐符合条件的型号':'至少推荐一个符合条件的型号。题面允许推荐一款或几款。',
     '排除干扰型号与重复':'清单非空，每个型号只出现一次，而且每一款都是双肩、30 L、净重严格低于 900 g。',
     '净重换算与顺序':'清单非空，逐款克数与厂商口径一致，并按净重从轻到重排列。',
     '逐型号引用厂商规格':'每个已推荐的型号都要有对应的厂商规格来源。'
@@ -208,7 +209,7 @@ function partialCredit(entry,gold) {
   return results.sort((a,b)=>a.missed.length-b.missed.length)[0];
 }
 
-function grading(entry,spec,gold) {
+async function grading(entry,spec,gold) {
   const n=gold.checks.length;
   const out=['## 怎么判分','本题有 '+n+' 个等权得分点。每通过一项得 1 分，单题百分制成绩为通过项数 ÷ '+n+' × 100。下表列出每项必须满足的条件。'];
   const lines=['| 得分点 | 怎样拿到这一分 |','| --- | --- |'];
@@ -217,11 +218,12 @@ function grading(entry,spec,gold) {
     lines.push('| '+c.id.replaceAll('|','\\|')+'（'+c.dimension+'） | '+explain.replaceAll('|','\\|').replaceAll('\n',' ')+' |');
   }
   out.push(n>12?fold('查看全部 '+n+' 项的给分条件',lines.join('\n')):lines.join('\n'));
-  const ex=partialCredit(entry,gold);
+  const ex=spec.selectionCheck ? await runSelectionCheck(entry) : partialCredit(entry,gold);
   if(!ex)throw Error('Missing contrast for '+entry.task.id);
   const passed=n-ex.missed.length;
   const pct=Number((100*passed/n).toFixed(2));
-  out.push('**改一处会扣多少？** 以本页满分记录为底稿。'+ex.label+'，重新核验后得到 **'+passed+'/'+n+'（'+pct+'%）**。扣分项为「'+ex.missed.join('」「')+'」。');
+  const cause=spec.selectionCheck ? '**误选的例子** '+ex.label+' 本例在第 '+spec.selectionCheck.stage+' 阶段把 '+code(spec.selectionCheck.field)+(Object.hasOwn(spec.selectionCheck,'append')?' 多列一项 '+inline(spec.selectionCheck.append):' 改为 '+inline(spec.selectionCheck.value))+'。' : '**改一处会扣多少？** 以本页满分记录为底稿。'+ex.label+'，';
+  out.push(cause+'重新核验后得到 **'+passed+'/'+n+'（'+pct+'%）**。扣分项为「'+ex.missed.join('」「')+'」。');
   return out.join('\n\n');
 }
 
@@ -238,7 +240,7 @@ for(const [i,entry] of entries.entries()){
   });
   if(!gold.success || gold.stages.length!==entry.task.events.length)throw Error('Incomplete reference '+entry.task.id);
   const start='<!-- BEGIN case-guide -->',end='<!-- END case-guide -->';
-  const guide=[start,materials(entry,spec,gold),grading(entry,spec,gold),answer(gold),end].join('\n\n');
+  const guide=[start,materials(entry,spec,gold),await grading(entry,spec,gold),answer(gold),end].join('\n\n');
   const a=before.indexOf(start),b=before.indexOf(end);
   if((a<0)!==(b<0))throw Error('Incomplete guide markers '+file);
   let next;

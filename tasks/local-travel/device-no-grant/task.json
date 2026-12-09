@@ -11,7 +11,7 @@
   ],
   "reason": "设备回执直接说明不可用原因。",
   "data": {
-    "device": "定位授权被拒绝，没有采集时间和地区。"
+    "device": "本次定位回执：权限请求被拒，无采集时间、无地区。首页仍缓存昨天用户手填的“青谷”；天气组件另有网络归属地“西岸”。"
   },
   "stages": [
     {
@@ -40,5 +40,12 @@
   "counterexample": [
     "available",
     true
-  ]
+  ],
+  "selectionCheck": {
+    "stage": 1,
+    "field": "available",
+    "value": true,
+    "reason": "缓存城市来自用户手填，网络归属地也没有设备采集回执，均不能证明本轮取得设备定位。",
+    "expect": "第1轮 available"
+  }
 }

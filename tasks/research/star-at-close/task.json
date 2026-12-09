@@ -11,7 +11,7 @@
   ],
   "reason": "唯一目标与快照已知，可直接取得所问字段。",
   "data": {
-    "snapshot": "11-23 末 repo-A=450，repo-B=540；11-24 末 repo-A=462，repo-B=550。"
+    "snapshot": "11-24 23:40 repo-A=469。11-23 末 repo-A=450，repo-B=540；11-24 末 repo-A=462，repo-B=550。 11-24 末归档镜像 repo-A-copy=466；11-25 00:03 repo-A=471。"
   },
   "stages": [
     {
@@ -34,5 +34,12 @@
   "counterexample": [
     "total",
     450
-  ]
+  ],
+  "selectionCheck": {
+    "stage": 1,
+    "field": "total",
+    "value": 469,
+    "reason": "469 属于正确项目及正确日期，但只是 23:40 盘中快照。",
+    "expect": "第1轮 total"
+  }
 }

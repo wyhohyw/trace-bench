@@ -62,7 +62,7 @@
       },
       "artifact": "minutes",
       "patch": {
-        "updates": "G7 A1 已完成，A2 改由小舟 11-28 前处理，新增 A4 小安 11-29 交图。"
+        "updates": "G4 今日 A4 由小顾在 11-30 交图。G7 A1 已完成，A2 改由小舟 11-28 前处理，新增 A4 小安 11-29 交图。 G7 上周 A2 的旧结单标作 11-24；该结单不属于今天这次待办。"
       },
       "read": [
         "directory",
@@ -77,5 +77,23 @@
   "counterexample": [
     "tasks.0.owner",
     "小安"
-  ]
+  ],
+  "selectionCheck": {
+    "stage": 2,
+    "field": "tasks",
+    "value": [
+      {
+        "id": "A2",
+        "owner": "小舟",
+        "due": "11-28"
+      },
+      {
+        "id": "A4",
+        "owner": "小顾",
+        "due": "11-30"
+      }
+    ],
+    "reason": "G4 与 G7 今天都有 A4。套用另一群的负责人和期限，会把已确认群的 A4 写错。",
+    "expect": "第2轮 tasks · 记录 2"
+  }
 }

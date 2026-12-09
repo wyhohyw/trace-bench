@@ -16,7 +16,7 @@
   "data": {
     "issue": "隔离区预留条目 B70 用于本次新建。",
     "feedback": "输入框自动弹起遮住半屏，严重级 P2；最近日志已清理，不可断言根因。",
-    "uploads": "B70 可用截图 U2、U3；U1 属于别的问题。"
+    "uploads": "B70 可用截图 U2、U3；U1 属于别的问题。 U5 也是键盘遮挡截图，绑定上一条 B69；U6 是 B70 同批上传的诊断文本。"
   },
   "stages": [
     {
@@ -83,5 +83,12 @@
   "counterexample": [
     "priority",
     "P2"
-  ]
+  ],
+  "selectionCheck": {
+    "stage": 3,
+    "field": "attachments",
+    "append": "U5",
+    "reason": "U5 的症状相同，但附件绑定 B69；本轮只补 B70 的截图。",
+    "expect": "第3轮 attachments · 无多报"
+  }
 }
