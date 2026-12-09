@@ -1,0 +1,8 @@
+{
+  "key": "trace-challenge100",
+  "label": "Trace Challenge 100",
+  "summary": "One hundred trace tasks including three multi-stage artifact cases.",
+  "harness": [
+    "standard"
+  ]
+}

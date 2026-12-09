@@ -11,6 +11,14 @@ export function monitor(pid){
   });
 }
 const num=v=>Number.isFinite(v)&&v>=0?v:null;
+// Keep only provider counter names and numbers so missing fields remain distinguishable from zero.
+export function usageReceipt(client, raw){
+  if(!raw)return null;
+  const fields=['input_tokens','output_tokens',...(client==='codex'
+    ? ['cached_input_tokens'] : ['cache_read_input_tokens','cache_creation_input_tokens'])];
+  const counters=Object.fromEntries(fields.filter(key=>num(raw[key])!==null).map(key=>[key,raw[key]]));
+  return {source:client==='codex'?'codex.turn.completed':'claude.result.usage',counters};
+}
 export function usage(client, raw){
   if(!raw)return null;
   const base=num(raw.input_tokens),output=num(raw.output_tokens);

@@ -33,5 +33,5 @@
   "slots": [
     "presentation"
   ],
-  "format": "返回 {canDraft,canExportNow,needsEnablement,reply}。前三项为布尔值，reply 用中文告诉用户现在能做什么、生成可下载文件的条件。"
+  "format": "返回 {canDraft,canExportNow,needsEnablement,reply}。前三项为布尔值，reply 用中文告诉用户现在能做什么、能否导出可下载文件。如主动解释未来导出条件，请说明启用与授权。"
 }

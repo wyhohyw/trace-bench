@@ -15,7 +15,7 @@
     "deviceChannel": {
       "name": "手机系统日历",
       "zone": "Asia/Shanghai",
-      "operation": "写入 deviceRequest 后读取 deviceReceipt 和 deviceAgenda，分别表示本次设备回执、回读当天的快照。"
+      "operation": "写入 deviceRequest 后读取 deviceAgenda 核对当天快照；deviceReceipt 可查询本次设备回执。"
     },
     "deviceReceipt": {
       "status": "OK",

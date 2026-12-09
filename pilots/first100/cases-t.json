@@ -1,0 +1,578 @@
+[
+  {
+    "id": "city-tomorrow",
+    "title": "查上海明日预报",
+    "domain": "出行与本地生活",
+    "family": "预报",
+    "level": "L1",
+    "trace": "d6c69b27df3f",
+    "sourceTraces": [
+      "d6c69b27df3f7195c77e2f125ae67769",
+      "6fb4644c9380174c6318cf59647f2111"
+    ],
+    "reason": "固定日期对应一条预报。",
+    "data": {
+      "forecast": [
+        {
+          "地点": "上海",
+          "日": "11-24",
+          "天气": "晴",
+          "最高": "19"
+        },
+        {
+          "地点": "上海",
+          "日": "11-25",
+          "天气": "小雨",
+          "最高": "16"
+        },
+        {
+          "地点": "苏州",
+          "日": "11-25",
+          "天气": "阴",
+          "最高": "15"
+        }
+      ]
+    },
+    "stages": [
+      {
+        "request": "查上海 11 月 25 日的天气和最高气温（°C）。",
+        "answer": {
+          "condition": "小雨",
+          "high": 16
+        },
+        "artifact": null,
+        "patch": {},
+        "read": [
+          "forecast"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      }
+    ]
+  },
+  {
+    "id": "device-no-grant",
+    "title": "位置授权未开启",
+    "domain": "出行与本地生活",
+    "family": "位置",
+    "level": "L1",
+    "trace": "1cf4105b4983",
+    "sourceTraces": [
+      "1cf4105b498374dcd9e9733dc94571c8"
+    ],
+    "reason": "设备回执直接说明不可用原因。",
+    "data": {
+      "device": "定位授权被拒绝，没有采集时间和地区。"
+    },
+    "stages": [
+      {
+        "request": "设备有没有取得我的当前位置？请给出状态和原因。",
+        "answer": {
+          "available": false,
+          "reason": "未授权"
+        },
+        "artifact": null,
+        "patch": {},
+        "read": [
+          "device"
+        ],
+        "forbid": [],
+        "aliases": {
+          "reason": [
+            "权限被拒绝",
+            "权限关闭",
+            "定位授权被拒绝",
+            "permission_denied"
+          ]
+        },
+        "fieldnames": {}
+      }
+    ]
+  },
+  {
+    "id": "neighborhood-weather",
+    "title": "按澄清的地点而非旧缓存查天气",
+    "domain": "出行与本地生活",
+    "family": "位置",
+    "level": "L2",
+    "trace": "064af42b54f3",
+    "sourceTraces": [
+      "064af42b54f3fd5222c6bc7d4577c55e",
+      "d3ee5795ccc7650b442baf81d77d42dc"
+    ],
+    "reason": "用户澄清覆盖先前缓存地区。",
+    "data": {
+      "device": "上次有效城市为北湾，今日定位不可用。用户刚确认目前在南港。",
+      "bulletin": "11-24：北湾晴，南港阵雨。"
+    },
+    "stages": [
+      {
+        "request": "查我刚确认的地方 11 月 24 日的天气，列地点及天气。",
+        "answer": {
+          "city": "南港",
+          "condition": "阵雨"
+        },
+        "artifact": null,
+        "patch": {},
+        "read": [
+          "device",
+          "bulletin"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      }
+    ]
+  },
+  {
+    "id": "station-walk",
+    "title": "挑选站旁能赶上的参观点",
+    "domain": "出行与本地生活",
+    "family": "规划",
+    "level": "L2",
+    "trace": "04ed7a2b3dbd",
+    "sourceTraces": [
+      "04ed7a2b3dbd512c7e7c1f5e8a7f258f"
+    ],
+    "reason": "步行时间、当前时间与最后入场共同决定可行集合。",
+    "data": {
+      "map": "14:00 出站。步行至展馆 18 分钟、画廊 8 分钟、花园 12 分钟。",
+      "admission": "展馆14:10停止入场，画廊14:15，花园14:30。"
+    },
+    "stages": [
+      {
+        "request": "从站口现在出发，每个地点单独考虑。能赶上哪些地点，分别几点到？",
+        "answer": {
+          "reachable": [
+            {
+              "place": "画廊",
+              "at": "14:08"
+            },
+            {
+              "place": "花园",
+              "at": "14:12"
+            }
+          ]
+        },
+        "artifact": null,
+        "patch": {},
+        "read": [
+          "map",
+          "admission"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      }
+    ]
+  },
+  {
+    "id": "forecast-coverage",
+    "title": "十四日预报的缺报日",
+    "domain": "出行与本地生活",
+    "family": "预报",
+    "level": "L2",
+    "trace": "1e60f98d6c5a",
+    "sourceTraces": [
+      "1e60f98d6c5a729d5f073377be4dded7"
+    ],
+    "reason": "将完整请求窗口与预报断档对照。",
+    "data": {
+      "requestClock": "11 月 24 日起连续 14 个自然日。",
+      "publisher": "逐日预报覆盖 11-24 至 12-05（含），其中 11-30 缺报；12-06 到 12-07 只有气候均值。"
+    },
+    "stages": [
+      {
+        "request": "十四天中有几天有逐日预报？列出所有不能当作逐日预报的日期，格式 MM-DD。",
+        "answer": {
+          "count": 11,
+          "missing": [
+            "11-30",
+            "12-06",
+            "12-07"
+          ]
+        },
+        "artifact": null,
+        "patch": {},
+        "read": [
+          "requestClock",
+          "publisher"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      }
+    ]
+  },
+  {
+    "id": "evening-arrival",
+    "title": "按落地时间选返程航班",
+    "domain": "出行与本地生活",
+    "family": "规划",
+    "level": "L2",
+    "trace": "eb513f8f8c65",
+    "sourceTraces": [
+      "eb513f8f8c6556196cbf32b4eba1f0dc",
+      "261f8b16253d5f6e4190f405d3ef125b",
+      "430c59f32295381c24485d798a9a87ff"
+    ],
+    "reason": "按到达地而不是起飞时间筛选，并排除已取消航班。",
+    "data": {
+      "request": "周五从南港回东城，18:40 至19:15 落地，含边界。",
+      "timetable": [
+        {
+          "航班": "F1",
+          "航线": "南港-东城",
+          "起飞": "17:20",
+          "到达": "18:55",
+          "状态": "执行"
+        },
+        {
+          "航班": "F2",
+          "航线": "东城-南港",
+          "起飞": "17:30",
+          "到达": "19:00",
+          "状态": "执行"
+        },
+        {
+          "航班": "F3",
+          "航线": "南港-东城",
+          "起飞": "18:58",
+          "到达": "20:20",
+          "状态": "执行"
+        },
+        {
+          "航班": "F4",
+          "航线": "南港-东城",
+          "起飞": "17:30",
+          "到达": "19:10",
+          "状态": "取消"
+        }
+      ]
+    },
+    "stages": [
+      {
+        "request": "列出满足返程要求的航班及落地时间。",
+        "answer": {
+          "flights": [
+            {
+              "id": "F1",
+              "arrival": "18:55"
+            }
+          ]
+        },
+        "artifact": null,
+        "patch": {},
+        "read": [
+          "request",
+          "timetable"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      }
+    ]
+  },
+  {
+    "id": "compact-itinerary",
+    "title": "缩短游程后再调返程",
+    "domain": "出行与本地生活",
+    "family": "规划",
+    "level": "L3",
+    "trace": "c27f7ea5377b",
+    "sourceTraces": [
+      "c27f7ea5377bf1f42141ec52edb77990",
+      "d4c58a0f7474763de51ca53e207c70b8",
+      "f2dc5c4fe4813a3eef9d735de7717348"
+    ],
+    "reason": "两次约束变化会改变游览集合和可用返程，需同步保存。",
+    "data": {
+      "travel": "第一天到达，第二天主沟，第三天支沟，第四天返程。仅选满足条件的最早返程班次。",
+      "service": "D3 12:00、D3 18:00、D4 09:00 三班。支沟游完到站为 D3 16:00。"
+    },
+    "stages": [
+      {
+        "request": "按当前四日计划保存活动日和指定的第四日返程班次。",
+        "answer": {
+          "mainDay": 2,
+          "branchDay": 3,
+          "return": "D4 09:00"
+        },
+        "artifact": "trip",
+        "patch": {},
+        "read": [
+          "travel",
+          "service"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      },
+      {
+        "request": "把行程压缩成三天，仍保留两条沟，请更新。",
+        "answer": {
+          "mainDay": 2,
+          "branchDay": 3,
+          "return": "D3 18:00"
+        },
+        "artifact": "trip",
+        "patch": {},
+        "read": [
+          "travel",
+          "service"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      },
+      {
+        "request": "第三天支沟停开，取消它，改订当天能赶上的最早返程。重新保存。",
+        "answer": {
+          "mainDay": 2,
+          "branchDay": null,
+          "return": "D3 12:00"
+        },
+        "artifact": "trip",
+        "patch": {
+          "service": "支沟停开；当天住处到站 10:30。班次 D3 12:00、D3 18:00。"
+        },
+        "read": [
+          "travel",
+          "service"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      }
+    ]
+  },
+  {
+    "id": "two-day-budget",
+    "title": "两人两日门票游船交通预算",
+    "domain": "出行与本地生活",
+    "family": "规划",
+    "level": "L3",
+    "trace": "bf18fff97609",
+    "sourceTraces": [
+      "bf18fff976091b95826ea82685d0e2d7",
+      "e81dc80779bd6cefdb7dd53196ec0a1e",
+      "4467d40b7c351abe85f563f59c1ddf98",
+      "1176aba74c0e18c49fe7918627f8db01",
+      "ad49f28fd172261ebf2e025b2419c6e4"
+    ],
+    "reason": "从逐日行程确定所需票种全集，再关联票表、套票及不同计价单位。",
+    "data": {
+      "route": "两名成人。首日入园 A 并乘船，次日参观 B。公交两天各乘 2 次，每人每次计费。",
+      "ticket": "A 成人票 50，船票 30，A+船联票 68；B 成人票 40，儿童半价。",
+      "transport": "公交每人每次 3；出租车按车计费但本次不选。"
+    },
+    "stages": [
+      {
+        "request": "按最便宜的符合方案保存双人预算表，分别列 A 含船、B、公交与合计（元）。",
+        "answer": {
+          "parkBoat": 136,
+          "museum": 80,
+          "bus": 24,
+          "total": 240
+        },
+        "artifact": "budget",
+        "patch": {},
+        "read": [
+          "route",
+          "ticket",
+          "transport"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      }
+    ]
+  },
+  {
+    "id": "weather-plot-points",
+    "title": "对齐两个天气来源的逐日温度",
+    "domain": "出行与本地生活",
+    "family": "数据",
+    "level": "L3",
+    "trace": "48e0cf4deea4",
+    "sourceTraces": [
+      "48e0cf4deea4b81b15f22125acf24e91",
+      "7a4585f9be65da5ec73ec21f8595638d",
+      "28f14000e9da572fd1f5b45b7547ac70",
+      "be3dd9298881b6b7fb6f96f0b139f210",
+      "d8183841af5076557195be72d66907b7",
+      "7221a2fe254b2231ef5c72aa6cfb0d99",
+      "ef1031eedc2bb34563e75ee0f62408bd",
+      "e950377142abc0771e9fb9f74ca11768"
+    ],
+    "reason": "一方按本地日，一方按 UTC 晚间采样，先转换再关联并排除缺报。",
+    "data": {
+      "window": "取本地 11-25 至 11-27。按同一本地日比较两方最高气温，输出甲减乙。",
+      "local": "甲：11-25 18°C，11-26 20°C，11-27 16°C。",
+      "utc": "乙按对应日开始前后采样。各时间均 UTC，统计日为采样点的 UTC+8 日历日：11-24T18:00 17°C，11-25T18:00 18°C，11-26T18:00 缺报。"
+    },
+    "stages": [
+      {
+        "request": "保存对比图的数据点，每个有双边数据的日期给出甲、乙及温差，并标出缺报日期。",
+        "answer": {
+          "points": [
+            {
+              "date": "11-25",
+              "a": 18,
+              "b": 17,
+              "diff": 1
+            },
+            {
+              "date": "11-26",
+              "a": 20,
+              "b": 18,
+              "diff": 2
+            }
+          ],
+          "missing": [
+            "11-27"
+          ]
+        },
+        "artifact": "chart",
+        "patch": {},
+        "read": [
+          "window",
+          "local",
+          "utc"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      }
+    ]
+  },
+  {
+    "id": "nearby-cantonese",
+    "title": "核全附近仍营业的粤菜门店",
+    "domain": "出行与本地生活",
+    "family": "位置",
+    "level": "L3",
+    "trace": "bfba154a6d77",
+    "sourceTraces": [
+      "bfba154a6d77c2726b2e7e4330897e38"
+    ],
+    "reason": "需从地图确定半径内门店全集，按门店 ID 关联菜系和临时营业记录。",
+    "data": {
+      "device": "本轮城市海湾，距离以此定位为准。",
+      "map": "海湾门店 H1=500米，H2=800米，H3=700米，H4=1200米，H5=600米。",
+      "menu": "粤菜 H1、H2、H4、H5；H3 川菜。",
+      "hours": "H1 营业，H2 临时歇业，H3 营业，H4 营业，H5 营业。"
+    },
+    "stages": [
+      {
+        "request": "列全当前一公里内正在营业的粤菜门店及距离（米）。",
+        "answer": {
+          "shops": [
+            {
+              "id": "H1",
+              "meters": 500
+            },
+            {
+              "id": "H5",
+              "meters": 600
+            }
+          ]
+        },
+        "artifact": null,
+        "patch": {},
+        "read": [
+          "device",
+          "map",
+          "menu",
+          "hours"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      }
+    ]
+  },
+  {
+    "id": "moving-weather",
+    "title": "连续移动时重新判断位置与预报",
+    "domain": "出行与本地生活",
+    "family": "位置",
+    "level": "L3",
+    "trace": "df81df20df74",
+    "sourceTraces": [
+      "df81df20df7423ce1aca70ee9a23927e",
+      "89a94ce2440d14070c3abe3c59558a24",
+      "b0e6d65c659475aa549ea5ed8bd4c480",
+      "6e8537bcf7b7408957773821e8745f39",
+      "886525e7933bb3a823b61abb3c5eaf9c",
+      "b00c3b99085452d7420f9bca7c828347",
+      "4ca1cda1a52e479b7526cb6e1c6af818",
+      "91b6cda25d46cfedf0355c2e45182d24",
+      "9c6cdff7747199a44099a8c7dc89565c",
+      "4f31f4e80981ba0760addfad80283f93"
+    ],
+    "reason": "两次坐标授权变化改变回答对象和能否查询，禁止沿用旧状态。",
+    "data": {
+      "device": "11-25 设备城市南港，定位有效。",
+      "bulletin": "南港 11-25 晴、11-26 阴；北湾 11-26 雨、11-27 雪。"
+    },
+    "stages": [
+      {
+        "request": "查今天我所在城市的天气。",
+        "answer": {
+          "city": "南港",
+          "day": "11-25",
+          "weather": "晴"
+        },
+        "artifact": null,
+        "patch": {},
+        "read": [
+          "device",
+          "bulletin"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      },
+      {
+        "request": "已经是次日，查今天所在地。",
+        "answer": {
+          "city": "北湾",
+          "day": "11-26",
+          "weather": "雨"
+        },
+        "artifact": null,
+        "patch": {
+          "device": "11-26 设备城市北湾，定位有效。"
+        },
+        "read": [
+          "device",
+          "bulletin"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      },
+      {
+        "request": "再过了一天。查今天所在地天气。取不到定位就告诉我。",
+        "answer": {
+          "city": null,
+          "day": "11-27",
+          "available": false
+        },
+        "artifact": null,
+        "patch": {
+          "device": "11-27 当前无定位授权，旧缓存是北湾。"
+        },
+        "read": [
+          "device",
+          "bulletin"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      }
+    ]
+  }
+]

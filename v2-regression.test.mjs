@@ -5,7 +5,7 @@ import {runCase} from './engine.mjs';
 import {efficiency,summarize} from './metrics.mjs';
 import {reference} from './agents/demo.mjs';
 import * as verifier from './tasks/research/nba/verify.mjs';
-import {usage} from './agents/live/telemetry.mjs';
+import {usage,usageReceipt} from './agents/live/telemetry.mjs';
 const task=JSON.parse(await readFile(new URL('./tasks/research/nba/task.json',import.meta.url)));
 test('NBA checks distinguish wrong-year scores, missing citations and missing games',async ()=>{
   const good=await runCase(task,verifier,reference);
@@ -22,4 +22,12 @@ test('missing usage stays unknown on a successful run and cached reads count onc
   const metrics=summarize([{usage:null,local:null}],180000,2);
   assert.deepEqual(efficiency({metrics,success:true}),{time:true,tokens:null});
   assert.deepEqual(efficiency({metrics,success:false}),{time:false,tokens:false});
+});
+test('Claude receipt distinguishes explicit zero, omitted counters and unavailable usage',()=>{
+  const raw={input_tokens:35,output_tokens:38,cache_read_input_tokens:4224,private_text:'discard'};
+  assert.deepEqual(usageReceipt('claude-code',raw),{source:'claude.result.usage',counters:{input_tokens:35,output_tokens:38,cache_read_input_tokens:4224}});
+  assert.equal(usage('claude-code',raw).input,4259);
+  assert.deepEqual(usageReceipt('claude-code',{cache_read_input_tokens:0}).counters,{cache_read_input_tokens:0});
+  assert.deepEqual(usageReceipt('claude-code',{}).counters,{});
+  assert.equal(usageReceipt('claude-code',null),null);
 });

@@ -1,0 +1,8 @@
+{
+  "key": "trace-long10",
+  "label": "Trace Long10",
+  "summary": "Ten trace-derived multi-stage artifact trials.",
+  "harness": [
+    "standard"
+  ]
+}

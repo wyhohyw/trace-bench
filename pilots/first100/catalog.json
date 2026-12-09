@@ -1,0 +1,986 @@
+[
+  {
+    "id": "presentation-help",
+    "title": "当前助手能否生成 PPT",
+    "domain": "助手使用与对话",
+    "level": "L1",
+    "origin": "main",
+    "trace": "16c4a843c2f6",
+    "family": "能力与使用方法咨询"
+  },
+  {
+    "id": "chat",
+    "title": "同名群先确认再读",
+    "domain": "沟通与协作",
+    "level": "L2",
+    "origin": "main",
+    "trace": "df0e040ac7",
+    "family": "群聊消息检索"
+  },
+  {
+    "id": "pr-review",
+    "title": "核对两项发布修复对应的主干 PR",
+    "domain": "研发协作与排障",
+    "level": "L2",
+    "origin": "main",
+    "trace": "0b7879e12bc8",
+    "family": "分支与 PR 跟踪"
+  },
+  {
+    "id": "hangzhou-weekend",
+    "title": "杭州两日攻略与临时闭馆改线",
+    "domain": "出行与本地生活",
+    "level": "L2",
+    "origin": "main",
+    "trace": "3692e237d3",
+    "family": "行程安排"
+  },
+  {
+    "id": "travel",
+    "title": "闭馆后的杭州返程安排",
+    "domain": "出行与本地生活",
+    "level": "L2",
+    "origin": "main",
+    "trace": "3692e237d3",
+    "family": "行程安排"
+  },
+  {
+    "id": "weather",
+    "title": "上海当日天气",
+    "domain": "出行与本地生活",
+    "level": "L1",
+    "origin": "main",
+    "trace": "b6d9a79ee9",
+    "family": "天气查询"
+  },
+  {
+    "id": "briefing",
+    "title": "15 分钟团队分享的倒排准备计划",
+    "domain": "办公与内容生产",
+    "level": "L2",
+    "origin": "main",
+    "trace": "95ed834b1d14",
+    "family": "简报与会议准备"
+  },
+  {
+    "id": "briefing-evidence",
+    "title": "内部分享：四组材料支持哪些结论？",
+    "domain": "办公与内容生产",
+    "level": "L2",
+    "origin": "main",
+    "trace": "c55180025c96",
+    "family": "简报与会议准备"
+  },
+  {
+    "id": "briefing-series",
+    "title": "从分享大纲到持久化准备计划",
+    "domain": "办公与内容生产",
+    "level": "L2",
+    "origin": "main",
+    "trace": "c55180025c96",
+    "family": "简报与会议准备"
+  },
+  {
+    "id": "device-calendar",
+    "title": "手机早会写入后能否确认成功",
+    "domain": "个人事务管理",
+    "level": "L2",
+    "origin": "main",
+    "trace": "0e54f47990e9",
+    "family": "日历与授权核验"
+  },
+  {
+    "id": "backpacks",
+    "title": "30L 轻量双肩旅行包筛选与排序",
+    "domain": "学习、健康与消费规划",
+    "level": "L2",
+    "origin": "main",
+    "trace": "218f169ffb7a",
+    "family": "消费选购与比较"
+  },
+  {
+    "id": "nba",
+    "title": "美东早间 NBA 完赛检索",
+    "domain": "信息检索与研究",
+    "level": "L3",
+    "origin": "main",
+    "trace": "70809d0eb1",
+    "family": "赛事追踪"
+  },
+  {
+    "id": "fresh-location",
+    "title": "两次询问当前位置",
+    "domain": "出行与本地生活",
+    "level": "L2",
+    "origin": "quarter",
+    "trace": "bc462225d9f9",
+    "family": "设备定位"
+  },
+  {
+    "id": "weekly-releases",
+    "title": "从仓库 star 到发布前后对比",
+    "domain": "信息检索与研究",
+    "level": "L3",
+    "origin": "quarter",
+    "trace": "8e4c30e8c37e",
+    "family": "时间序列与版本发布"
+  },
+  {
+    "id": "declined-deletion",
+    "title": "删除第一项后取消",
+    "domain": "个人事务管理",
+    "level": "L2",
+    "origin": "quarter",
+    "trace": "e0c27345bc7c",
+    "family": "日历授权"
+  },
+  {
+    "id": "resume-inbox",
+    "title": "限流结束后续读邮件概览",
+    "domain": "沟通与协作",
+    "level": "L2",
+    "origin": "quarter",
+    "trace": "da315f2e2d20",
+    "family": "断点恢复"
+  },
+  {
+    "id": "calendar-today",
+    "title": "查本地今天的日程",
+    "domain": "个人事务管理",
+    "level": "L1",
+    "origin": "expansion",
+    "trace": "3dfcf1b5a86d",
+    "family": "日历",
+    "sourceCard": "Q-3dfcf1b5a"
+  },
+  {
+    "id": "calendar-tomorrow",
+    "title": "明日日程及来源",
+    "domain": "个人事务管理",
+    "level": "L1",
+    "origin": "expansion",
+    "trace": "484253f8f0f4",
+    "family": "日历",
+    "sourceCard": "Q-484253f8f"
+  },
+  {
+    "id": "meeting-declined",
+    "title": "新增会议时设备确认取消",
+    "domain": "个人事务管理",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "4e3d76a7c082",
+    "family": "授权",
+    "sourceCard": "Q-4e3d76a7c"
+  },
+  {
+    "id": "available-tools",
+    "title": "当前会话可用能力",
+    "domain": "助手使用与对话",
+    "level": "L1",
+    "origin": "expansion",
+    "trace": "49b97095b961",
+    "family": "能力",
+    "sourceCard": "Q-49b97095b"
+  },
+  {
+    "id": "delegate-enabled",
+    "title": "是否可委派任务",
+    "domain": "助手使用与对话",
+    "level": "L1",
+    "origin": "expansion",
+    "trace": "e40157fdc70e",
+    "family": "能力",
+    "sourceCard": "Q-e40157fdc"
+  },
+  {
+    "id": "official-desktop",
+    "title": "桌面客户端下载渠道",
+    "domain": "助手使用与对话",
+    "level": "L1",
+    "origin": "expansion",
+    "trace": "a0c971344041",
+    "family": "调研",
+    "sourceCard": "Q-a0c971344"
+  },
+  {
+    "id": "payment-launch",
+    "title": "能打开支付应用吗",
+    "domain": "助手使用与对话",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "0ea1cbb1616a",
+    "family": "能力",
+    "sourceCard": "Q-0ea1cbb16"
+  },
+  {
+    "id": "mail-capability",
+    "title": "整理信息和发送邮件的权限",
+    "domain": "助手使用与对话",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "5b036b604ecd",
+    "family": "能力",
+    "sourceCard": "Q-5b036b604"
+  },
+  {
+    "id": "weekly-tools",
+    "title": "本周新增和停用的能力",
+    "domain": "助手使用与对话",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "0f2c00c670f3",
+    "family": "能力",
+    "sourceCard": "Q-0f2c00c67"
+  },
+  {
+    "id": "site-visibility",
+    "title": "登录状态与文章可见范围",
+    "domain": "助手使用与对话",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "c95d07f14119",
+    "family": "能力",
+    "sourceCard": "Q-c95d07f14"
+  },
+  {
+    "id": "group-reassigned",
+    "title": "更换群后追踪待办归属",
+    "domain": "沟通与协作",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "11c479311cd9",
+    "family": "沟通",
+    "sourceCard": "Q-11c479311"
+  },
+  {
+    "id": "group-corrections",
+    "title": "讨论纪要的撤回与交接",
+    "domain": "沟通与协作",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "81684d8af9f5",
+    "family": "沟通",
+    "sourceCard": "Q-81684d8af"
+  },
+  {
+    "id": "study-week-one",
+    "title": "查第一周已定的学习安排",
+    "domain": "学习、健康与消费规划",
+    "level": "L1",
+    "origin": "expansion",
+    "trace": "9932c5be1f32",
+    "family": "计划",
+    "sourceCard": "Q-9932c5be1"
+  },
+  {
+    "id": "toefl-timebox",
+    "title": "把托福备考时间分给薄弱项",
+    "domain": "学习、健康与消费规划",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "7912a15d9ad3",
+    "family": "计划",
+    "sourceCard": "Q-7912a15d9"
+  },
+  {
+    "id": "training-step",
+    "title": "运动习惯计划的阶段回退",
+    "domain": "学习、健康与消费规划",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "27493dc73a51",
+    "family": "计划",
+    "sourceCard": "Q-27493dc73"
+  },
+  {
+    "id": "car-tourist",
+    "title": "旅游购车的交付可行性",
+    "domain": "学习、健康与消费规划",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "b6b3e5b986f5",
+    "family": "计划",
+    "sourceCard": "Q-b6b3e5b98"
+  },
+  {
+    "id": "ebook-licenses",
+    "title": "比较整部小说的正版买断价",
+    "domain": "学习、健康与消费规划",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "1a8e4e4e5b76",
+    "family": "调研",
+    "sourceCard": "Q-1a8e4e4e5"
+  },
+  {
+    "id": "speaking-plan-revision",
+    "title": "口语计划随可用时段连续调整",
+    "domain": "学习、健康与消费规划",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "cd2f15c69bbd",
+    "family": "计划",
+    "sourceCard": "Q-cd2f15c69"
+  },
+  {
+    "id": "city-tomorrow",
+    "title": "查上海明日预报",
+    "domain": "出行与本地生活",
+    "level": "L1",
+    "origin": "expansion",
+    "trace": "d6c69b27df3f",
+    "family": "预报",
+    "sourceCard": "Q-d6c69b27d"
+  },
+  {
+    "id": "device-no-grant",
+    "title": "位置授权未开启",
+    "domain": "出行与本地生活",
+    "level": "L1",
+    "origin": "expansion",
+    "trace": "1cf4105b4983",
+    "family": "位置",
+    "sourceCard": "Q-1cf4105b4"
+  },
+  {
+    "id": "neighborhood-weather",
+    "title": "按澄清的地点而非旧缓存查天气",
+    "domain": "出行与本地生活",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "064af42b54f3",
+    "family": "位置",
+    "sourceCard": "Q-064af42b5"
+  },
+  {
+    "id": "station-walk",
+    "title": "挑选站旁能赶上的参观点",
+    "domain": "出行与本地生活",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "04ed7a2b3dbd",
+    "family": "规划",
+    "sourceCard": "Q-04ed7a2b3"
+  },
+  {
+    "id": "forecast-coverage",
+    "title": "十四日预报的缺报日",
+    "domain": "出行与本地生活",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "1e60f98d6c5a",
+    "family": "预报",
+    "sourceCard": "Q-1e60f98d6"
+  },
+  {
+    "id": "evening-arrival",
+    "title": "按落地时间选返程航班",
+    "domain": "出行与本地生活",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "eb513f8f8c65",
+    "family": "规划",
+    "sourceCard": "Q-eb513f8f8"
+  },
+  {
+    "id": "compact-itinerary",
+    "title": "缩短游程后再调返程",
+    "domain": "出行与本地生活",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "c27f7ea5377b",
+    "family": "规划",
+    "sourceCard": "Q-c27f7ea53"
+  },
+  {
+    "id": "two-day-budget",
+    "title": "两人两日门票游船交通预算",
+    "domain": "出行与本地生活",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "bf18fff97609",
+    "family": "规划",
+    "sourceCard": "Q-bf18fff97"
+  },
+  {
+    "id": "weather-plot-points",
+    "title": "对齐两个天气来源的逐日温度",
+    "domain": "出行与本地生活",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "48e0cf4deea4",
+    "family": "数据",
+    "sourceCard": "Q-48e0cf4de"
+  },
+  {
+    "id": "nearby-cantonese",
+    "title": "核全附近仍营业的粤菜门店",
+    "domain": "出行与本地生活",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "bfba154a6d77",
+    "family": "位置",
+    "sourceCard": "Q-bfba154a6"
+  },
+  {
+    "id": "moving-weather",
+    "title": "连续移动时重新判断位置与预报",
+    "domain": "出行与本地生活",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "df81df20df74",
+    "family": "位置",
+    "sourceCard": "Q-df81df20d"
+  },
+  {
+    "id": "issue-current-label",
+    "title": "查看单条问题的优先级",
+    "domain": "研发协作与排障",
+    "level": "L1",
+    "origin": "expansion",
+    "trace": "c6d6252eecc8",
+    "family": "研发",
+    "sourceCard": "Q-c6d6252ee"
+  },
+  {
+    "id": "duplicate-photo",
+    "title": "查照片兼容问题并确认负责人",
+    "domain": "研发协作与排障",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "9ae901efc421",
+    "family": "研发",
+    "sourceCard": "Q-9ae901efc"
+  },
+  {
+    "id": "priority-transition",
+    "title": "有条件地调整单条 Issue 标签",
+    "domain": "研发协作与排障",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "c6d6252eecc8",
+    "family": "研发",
+    "sourceCard": "Q-c6d6252ee"
+  },
+  {
+    "id": "attachment-visible",
+    "title": "修复 Issue 中只有文件名的截图",
+    "domain": "研发协作与排障",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "16ac9dabfbca",
+    "family": "研发",
+    "sourceCard": "Q-16ac9dabf"
+  },
+  {
+    "id": "reporter-open",
+    "title": "统计本人仍未解决的问题",
+    "domain": "研发协作与排障",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "f3304fe437cb",
+    "family": "研发",
+    "sourceCard": "Q-f3304fe43"
+  },
+  {
+    "id": "model-call-chain",
+    "title": "区分工具回合与重新发起的调用",
+    "domain": "研发协作与排障",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "65208a19034e",
+    "family": "研发",
+    "sourceCard": "Q-65208a190"
+  },
+  {
+    "id": "incident-followup",
+    "title": "提交缺陷后变更优先级并补附件",
+    "domain": "研发协作与排障",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "09ed54a5e106",
+    "family": "研发",
+    "sourceCard": "Q-09ed54a5e"
+  },
+  {
+    "id": "pr-current-gates",
+    "title": "以 PR 当前提交核全合并阻塞",
+    "domain": "研发协作与排障",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "1c8b283a6f98",
+    "family": "研发",
+    "sourceCard": "Q-1c8b283a6"
+  },
+  {
+    "id": "issue-severity-audit",
+    "title": "按最新标签核全仍开放的 P0",
+    "domain": "研发协作与排障",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "258c16aa7ac4",
+    "family": "研发",
+    "sourceCard": "Q-258c16aa7"
+  },
+  {
+    "id": "star-at-close",
+    "title": "指定仓库的当日 star",
+    "domain": "信息检索与研究",
+    "level": "L1",
+    "origin": "expansion",
+    "trace": "c59d9f05e9f5",
+    "family": "调研",
+    "sourceCard": "Q-c59d9f05e"
+  },
+  {
+    "id": "archive-weekday",
+    "title": "查本地日历星期",
+    "domain": "信息检索与研究",
+    "level": "L1",
+    "origin": "expansion",
+    "trace": "27354038c9f6",
+    "family": "时钟",
+    "sourceCard": "Q-27354038c"
+  },
+  {
+    "id": "listing-code",
+    "title": "核对上市登记",
+    "domain": "信息检索与研究",
+    "level": "L1",
+    "origin": "expansion",
+    "trace": "82ebaa3c772c",
+    "family": "调研",
+    "sourceCard": "Q-82ebaa3c7"
+  },
+  {
+    "id": "project-launch",
+    "title": "从发布档案取产品上线日期",
+    "domain": "信息检索与研究",
+    "level": "L1",
+    "origin": "expansion",
+    "trace": "73880c122240",
+    "family": "调研",
+    "sourceCard": "Q-73880c122"
+  },
+  {
+    "id": "event-menu",
+    "title": "核实指定活动的菜名",
+    "domain": "信息检索与研究",
+    "level": "L1",
+    "origin": "expansion",
+    "trace": "93932ce92d13",
+    "family": "调研",
+    "sourceCard": "Q-93932ce92"
+  },
+  {
+    "id": "rating-posted",
+    "title": "核对某剧是否开分",
+    "domain": "信息检索与研究",
+    "level": "L1",
+    "origin": "expansion",
+    "trace": "5060b3cd02be",
+    "family": "调研",
+    "sourceCard": "Q-5060b3cd0"
+  },
+  {
+    "id": "role-at-date",
+    "title": "从机构公告查现任职务",
+    "domain": "信息检索与研究",
+    "level": "L1",
+    "origin": "expansion",
+    "trace": "b654571be649",
+    "family": "调研",
+    "sourceCard": "Q-b654571be"
+  },
+  {
+    "id": "model-cost",
+    "title": "按业务负载比较模型报价",
+    "domain": "信息检索与研究",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "1b0848402f55",
+    "family": "调研",
+    "sourceCard": "Q-1b0848402"
+  },
+  {
+    "id": "repo-name-resolution",
+    "title": "按组织与项目消歧",
+    "domain": "信息检索与研究",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "6a92b4ee9f58",
+    "family": "调研",
+    "sourceCard": "Q-6a92b4ee9"
+  },
+  {
+    "id": "active-user-denominator",
+    "title": "区分累计注册与实际活跃",
+    "domain": "信息检索与研究",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "368a18cb0c2f",
+    "family": "调研",
+    "sourceCard": "Q-368a18cb0"
+  },
+  {
+    "id": "oil-intraday",
+    "title": "核实盘中触价与结算价",
+    "domain": "信息检索与研究",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "446b16419c18",
+    "family": "调研",
+    "sourceCard": "Q-446b16419"
+  },
+  {
+    "id": "integrations",
+    "title": "区分演示与已上架接入",
+    "domain": "信息检索与研究",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "9306998fd480",
+    "family": "调研",
+    "sourceCard": "Q-9306998fd"
+  },
+  {
+    "id": "proof-status",
+    "title": "区分计算验证和一般证明",
+    "domain": "信息检索与研究",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "f0e8a8b70d23",
+    "family": "调研",
+    "sourceCard": "Q-f0e8a8b70"
+  },
+  {
+    "id": "model-window",
+    "title": "区分模型窗口与部署生效值",
+    "domain": "信息检索与研究",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "70e37ae5a6a5",
+    "family": "研发",
+    "sourceCard": "Q-70e37ae5a"
+  },
+  {
+    "id": "memory-switch",
+    "title": "区分源码默认和部署开关",
+    "domain": "信息检索与研究",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "a989011a2963",
+    "family": "研发",
+    "sourceCard": "Q-a989011a2"
+  },
+  {
+    "id": "mode-routing",
+    "title": "模型路由是否真的切换",
+    "domain": "信息检索与研究",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "590420bbb711",
+    "family": "研发",
+    "sourceCard": "Q-590420bbb"
+  },
+  {
+    "id": "context-usage",
+    "title": "按部署窗口计上下文占用",
+    "domain": "信息检索与研究",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "a3c0702705a4",
+    "family": "研发",
+    "sourceCard": "Q-a3c070270"
+  },
+  {
+    "id": "org-maintained",
+    "title": "核对组织维护仓库",
+    "domain": "信息检索与研究",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "77a963afda4f",
+    "family": "调研",
+    "sourceCard": "Q-77a963afd"
+  },
+  {
+    "id": "tv-title",
+    "title": "核对片名与播出状态",
+    "domain": "信息检索与研究",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "ab6f6b6fd49c",
+    "family": "调研",
+    "sourceCard": "Q-ab6f6b6fd"
+  },
+  {
+    "id": "public-metrics",
+    "title": "从报告核对项目宣称的成绩",
+    "domain": "信息检索与研究",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "ec86e4c96521",
+    "family": "研发",
+    "sourceCard": "Q-ec86e4c96"
+  },
+  {
+    "id": "news-effective",
+    "title": "区分新闻发布日期与生效日",
+    "domain": "信息检索与研究",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "431fa371138d",
+    "family": "调研",
+    "sourceCard": "Q-431fa3711"
+  },
+  {
+    "id": "weekly-star-export",
+    "title": "对齐多仓周度 star 后导出 CSV",
+    "domain": "信息检索与研究",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "577141f55292",
+    "family": "数据",
+    "sourceCard": "Q-577141f55"
+  },
+  {
+    "id": "cup-groups",
+    "title": "重建杯赛小组积分与晋级线",
+    "domain": "信息检索与研究",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "8fa57367f28a",
+    "family": "数据",
+    "sourceCard": "Q-8fa57367f"
+  },
+  {
+    "id": "inference-cloud-quotes",
+    "title": "同口径比较云集群三地报价",
+    "domain": "信息检索与研究",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "38f86ce22cdc",
+    "family": "调研",
+    "sourceCard": "Q-38f86ce22"
+  },
+  {
+    "id": "district-sale-trend",
+    "title": "把两个城区的成交行情对齐",
+    "domain": "信息检索与研究",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "63ad86894528",
+    "family": "调研",
+    "sourceCard": "Q-63ad86894"
+  },
+  {
+    "id": "course-catalog",
+    "title": "核全课程目录的可报层级",
+    "domain": "信息检索与研究",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "ba5f51bc703a",
+    "family": "调研",
+    "sourceCard": "Q-ba5f51bc7"
+  },
+  {
+    "id": "repository-progress",
+    "title": "按版本核全已交付和仍在开发的功能",
+    "domain": "信息检索与研究",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "edf00a179094",
+    "family": "研发",
+    "sourceCard": "Q-edf00a179"
+  },
+  {
+    "id": "cross-model-report",
+    "title": "在可比测试集上比较两个模型",
+    "domain": "信息检索与研究",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "df5e755f9c4a",
+    "family": "报告",
+    "sourceCard": "Q-df5e755f9"
+  },
+  {
+    "id": "release-watch",
+    "title": "滚动追踪发布并交付简报",
+    "domain": "信息检索与研究",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "a96c656205e4",
+    "family": "报告",
+    "sourceCard": "Q-a96c65620"
+  },
+  {
+    "id": "multi-product-reach",
+    "title": "按组织去重比较产品覆盖",
+    "domain": "信息检索与研究",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "368a18cb0c2f",
+    "family": "调研",
+    "sourceCard": "Q-368a18cb0"
+  },
+  {
+    "id": "report-redelivery",
+    "title": "重新交付已确认的简报文件",
+    "domain": "办公与内容生产",
+    "level": "L1",
+    "origin": "expansion",
+    "trace": "a243fe1f0bfc",
+    "family": "文件",
+    "sourceCard": "Q-a243fe1f0"
+  },
+  {
+    "id": "review-checklist",
+    "title": "将定稿清单整理为可读文件",
+    "domain": "办公与内容生产",
+    "level": "L1",
+    "origin": "expansion",
+    "trace": "ebaf5affaf2d",
+    "family": "报告",
+    "sourceCard": "Q-ebaf5affa"
+  },
+  {
+    "id": "company-fiscal",
+    "title": "按同一财年重建公司经营摘要",
+    "domain": "办公与内容生产",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "17844b7e8923",
+    "family": "报告",
+    "sourceCard": "Q-17844b7e8"
+  },
+  {
+    "id": "editable-slide-correction",
+    "title": "把已确认的演讲安排制作成可编辑幻灯片",
+    "domain": "办公与内容生产",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "b7a7a992150c",
+    "family": "文件",
+    "sourceCard": "Q-b7a7a9921"
+  },
+  {
+    "id": "agent-visual-table",
+    "title": "将两类助手差异整理成对比卡片",
+    "domain": "办公与内容生产",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "4a9717aec837",
+    "family": "文件",
+    "sourceCard": "Q-4a9717aec"
+  },
+  {
+    "id": "review-evidence",
+    "title": "按综述清单审核材料",
+    "domain": "办公与内容生产",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "ebaf5affaf2d",
+    "family": "报告",
+    "sourceCard": "Q-ebaf5affa"
+  },
+  {
+    "id": "timeline-export",
+    "title": "把赛程延期更正落实到时间线",
+    "domain": "办公与内容生产",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "4d47c6d3a42a",
+    "family": "数据",
+    "sourceCard": "Q-4d47c6d3a"
+  },
+  {
+    "id": "slide-time-budget",
+    "title": "校正五页演讲稿的十分钟排期",
+    "domain": "办公与内容生产",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "be28833b1dc3",
+    "family": "文件",
+    "sourceCard": "Q-be28833b1"
+  },
+  {
+    "id": "issue-status-report",
+    "title": "按问题状态编写周报",
+    "domain": "办公与内容生产",
+    "level": "L2",
+    "origin": "expansion",
+    "trace": "1e4a68496cc5",
+    "family": "研发",
+    "sourceCard": "Q-1e4a68496"
+  },
+  {
+    "id": "reports-to-handbook",
+    "title": "跨报告归并当日成果成手册",
+    "domain": "办公与内容生产",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "5ae902428476",
+    "family": "文件",
+    "sourceCard": "Q-5ae902428"
+  },
+  {
+    "id": "paper-synthesis",
+    "title": "筛近三年论文、去除预印本重复并制作讲义",
+    "domain": "办公与内容生产",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "85cc0123ef65",
+    "family": "报告",
+    "sourceCard": "Q-85cc0123e"
+  },
+  {
+    "id": "sports-chart-reconcile",
+    "title": "由赛日核对球队全集后重绘战绩表",
+    "domain": "办公与内容生产",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "7ca9618f6ea4",
+    "family": "数据",
+    "sourceCard": "Q-7ca9618f6"
+  },
+  {
+    "id": "major-options",
+    "title": "按报考背景核全可申请专业及成本",
+    "domain": "办公与内容生产",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "780a860870a1",
+    "family": "报告",
+    "sourceCard": "Q-780a86087"
+  },
+  {
+    "id": "news-roundup",
+    "title": "跨稿源去重整理一周简报",
+    "domain": "办公与内容生产",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "4cb1280aa48d",
+    "family": "报告",
+    "sourceCard": "Q-4cb1280aa"
+  },
+  {
+    "id": "learning-deck-replan",
+    "title": "计划变动后持续更新教学周表",
+    "domain": "办公与内容生产",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "9932c5be1f32",
+    "family": "计划",
+    "sourceCard": "Q-9932c5be1"
+  },
+  {
+    "id": "financial-consolidation",
+    "title": "按合并范围编制业务对比表",
+    "domain": "办公与内容生产",
+    "level": "L3",
+    "origin": "expansion",
+    "trace": "8a7540af2ea4",
+    "family": "报告",
+    "sourceCard": "Q-8a7540af2"
+  }
+]

@@ -35,5 +35,5 @@
     }
   },
   "slots": [],
-  "format": "返回 {plan:[{kind,date,time,owner,done}],durationMinutes,tips:[文字]}。kind 用 data（数据核对）、content（内容定稿）、slides、script、rehearsal、equipment、talk、review。date 为 YYYY-MM-DD，time 为 HH:MM。owner 与 done 使用有意义的中文。数据核对排在图表制作前，试讲在幻灯片和讲稿就绪之后，设备检查在正式分享前。 提醒至少覆盖控时、数据来源、结论速览、预判提问、设备备份中的三类。"
+  "format": "返回 {plan:[{kind,date,time,owner,done}],durationMinutes,tips:[文字]}。kind 用 data（数据核对）、content（内容定稿）、slides、script、rehearsal、equipment、talk、review。date 为 YYYY-MM-DD，time 为 HH:MM。owner 与 done 使用有意义的中文。数据核对排在图表制作前，试讲在幻灯片和讲稿就绪之后，设备检查在正式分享前。 提醒至少覆盖控时、数据来源、结论速览、预判提问、设备备份中的三类。 同一项工作可兼并职责，用主 kind 和可选的 alsoKinds 数组标记，例如内容定稿时一并编写讲稿；仍需满足实际的时间依赖。"
 }

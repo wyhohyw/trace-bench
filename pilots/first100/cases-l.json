@@ -1,0 +1,329 @@
+[
+  {
+    "id": "study-week-one",
+    "title": "查第一周已定的学习安排",
+    "domain": "学习、健康与消费规划",
+    "family": "计划",
+    "level": "L1",
+    "trace": "9932c5be1f32",
+    "sourceTraces": [
+      "9932c5be1f328bd4a1efa5c923c9a3d0",
+      "285f907c6330dc118ddef85e65441415",
+      "a95545a2fc56327070e047182489106c",
+      "9323201046ac964a00318d87bc0fa6b2"
+    ],
+    "reason": "直接读取已保存的周计划。",
+    "data": {
+      "plan": [
+        {
+          "周": "1",
+          "任务": "运行样例",
+          "小时": "2"
+        },
+        {
+          "周": "1",
+          "任务": "编写工具",
+          "小时": "3"
+        },
+        {
+          "周": "2",
+          "任务": "部署应用",
+          "小时": "4"
+        }
+      ]
+    },
+    "stages": [
+      {
+        "request": "把已定第一周的任务和小时数列出来。",
+        "answer": {
+          "tasks": [
+            {
+              "task": "运行样例",
+              "hours": 2
+            },
+            {
+              "task": "编写工具",
+              "hours": 3
+            }
+          ]
+        },
+        "artifact": null,
+        "patch": {},
+        "read": [
+          "plan"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      }
+    ]
+  },
+  {
+    "id": "toefl-timebox",
+    "title": "把托福备考时间分给薄弱项",
+    "domain": "学习、健康与消费规划",
+    "family": "计划",
+    "level": "L2",
+    "trace": "7912a15d9ad3",
+    "sourceTraces": [
+      "7912a15d9ad38f909f3ee30ba1a48ee4",
+      "efd637f3852f0d7dcdbe5a799976eb99",
+      "c519f9cc26812bf29f29465f3d0dc595",
+      "39737ca09d232c02d81410724a9bd640"
+    ],
+    "reason": "诊断结果决定薄弱项，分配还须满足每周预算。",
+    "data": {
+      "diagnostic": "听力 18，口语 14，阅读 24，写作 22。",
+      "availability": "每周三小时；最低项用一半时间，第二低项用剩余时间。"
+    },
+    "stages": [
+      {
+        "request": "按我的诊断和规则，把每周练习保存到学习计划，按分钟列出两项安排。",
+        "answer": {
+          "minutes": [
+            {
+              "skill": "口语",
+              "minutes": 90
+            },
+            {
+              "skill": "听力",
+              "minutes": 90
+            }
+          ]
+        },
+        "artifact": "plan",
+        "patch": {},
+        "read": [
+          "diagnostic",
+          "availability"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      }
+    ]
+  },
+  {
+    "id": "training-step",
+    "title": "运动习惯计划的阶段回退",
+    "domain": "学习、健康与消费规划",
+    "family": "计划",
+    "level": "L2",
+    "trace": "27493dc73a51",
+    "sourceTraces": [
+      "27493dc73a510bfd74d88f910de91292"
+    ],
+    "reason": "根据实际完成情况选择用户预先同意的阶段规则。",
+    "data": {
+      "schedule": "习惯练习表：每周成功达到 3 次才进一级，其他情况重做当前级。本周第 2 级，每次 15 分钟。第 3 级为 20 分钟。",
+      "log": "周一完成，周三取消，周六完成。"
+    },
+    "stages": [
+      {
+        "request": "按我的习惯记录更新下周的阶段、次数目标和每次分钟数，写入计划。",
+        "answer": {
+          "level": 2,
+          "times": 3,
+          "minutes": 15
+        },
+        "artifact": "plan",
+        "patch": {},
+        "read": [
+          "schedule",
+          "log"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      }
+    ]
+  },
+  {
+    "id": "car-tourist",
+    "title": "旅游购车的交付可行性",
+    "domain": "学习、健康与消费规划",
+    "family": "计划",
+    "level": "L2",
+    "trace": "b6b3e5b986f5",
+    "sourceTraces": [
+      "b6b3e5b986f52e1ff3f8ac97cafb7ccf",
+      "1d3c370da0ad04aa9916ba993a6f8877",
+      "b0a738835059f91b8fd2f123b4c81a1b"
+    ],
+    "reason": "结合现车、旅行日期和服务条款挑选。",
+    "data": {
+      "stay": "模拟展厅。仅接受新车、12 月 12 日离开前完成交付，预算 80 单位。",
+      "offers": [
+        {
+          "编号": "C1",
+          "类型": "新车",
+          "交付日": "12-13",
+          "总价": "70"
+        },
+        {
+          "编号": "C2",
+          "类型": "二手",
+          "交付日": "12-10",
+          "总价": "50"
+        },
+        {
+          "编号": "C3",
+          "类型": "新车",
+          "交付日": "12-11",
+          "总价": "77"
+        },
+        {
+          "编号": "C4",
+          "类型": "新车",
+          "交付日": "12-10",
+          "总价": "84"
+        }
+      ]
+    },
+    "stages": [
+      {
+        "request": "在冻结的展厅报价中找出所有符合我的旅行购买条件的车辆，给出总价。",
+        "answer": {
+          "offers": [
+            {
+              "id": "C3",
+              "cost": 77
+            }
+          ]
+        },
+        "artifact": null,
+        "patch": {},
+        "read": [
+          "stay",
+          "offers"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      }
+    ]
+  },
+  {
+    "id": "ebook-licenses",
+    "title": "比较整部小说的正版买断价",
+    "domain": "学习、健康与消费规划",
+    "family": "调研",
+    "level": "L3",
+    "trace": "1a8e4e4e5b76",
+    "sourceTraces": [
+      "1a8e4e4e5b76537dd69f2524ae421252",
+      "29b2b1ea0d15738f66847137b5498914"
+    ],
+    "reason": "先从出版目录确定完整卷册，再核对各渠道逐卷授权、模式及价格。",
+    "data": {
+      "catalog": "原著作品 K，完整含 K1、K2、K3；改编作品为 F1。",
+      "license": "甲获 K1 K2 K3 买断授权，乙只获 K1 K2 买断授权，丙获 K1 K2 K3 买断授权。",
+      "prices": "甲 K1=8 K2=9 K3=8。乙全套=15。丙 K1=6 K2=8 K3=9。另有丙月租 5，不含买断。"
+    },
+    "stages": [
+      {
+        "request": "列齐可永久买断完整原著的渠道及总价，选出最低者。",
+        "answer": {
+          "qualified": [
+            {
+              "shop": "甲",
+              "price": 25
+            },
+            {
+              "shop": "丙",
+              "price": 23
+            }
+          ],
+          "best": "丙"
+        },
+        "artifact": null,
+        "patch": {},
+        "read": [
+          "catalog",
+          "license",
+          "prices"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      }
+    ]
+  },
+  {
+    "id": "speaking-plan-revision",
+    "title": "口语计划随可用时段连续调整",
+    "domain": "学习、健康与消费规划",
+    "family": "计划",
+    "level": "L3",
+    "trace": "cd2f15c69bbd",
+    "sourceTraces": [
+      "cd2f15c69bbd7815c0ff811f16c19dcf",
+      "7ca71691b811f4bf7d241aa63be0d7a7"
+    ],
+    "reason": "两次可用时段变化后同步改写持久计划，维持每周目标。",
+    "data": {
+      "weekly": "练习编号 S1 情景对话 30 分钟，S2 复述 20 分钟，各做一次。",
+      "slots": "周二 30 分钟，周四 20 分钟。"
+    },
+    "stages": [
+      {
+        "request": "把两项练习放进单个能容纳它的时段，每个时段最多一项，保存本周计划。",
+        "answer": {
+          "days": {
+            "S1": "周二",
+            "S2": "周四"
+          }
+        },
+        "artifact": "plan",
+        "patch": {},
+        "read": [
+          "weekly",
+          "slots"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      },
+      {
+        "request": "周二临时取消，周六新增 35 分钟。请调整已保存的计划。",
+        "answer": {
+          "days": {
+            "S1": "周六",
+            "S2": "周四"
+          }
+        },
+        "artifact": "plan",
+        "patch": {
+          "slots": "周四20，周六35。"
+        },
+        "read": [
+          "weekly",
+          "slots"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      },
+      {
+        "request": "周四也取消，周五只有 20 分钟。请交付仍包含两项练习的最终计划。",
+        "answer": {
+          "days": {
+            "S1": "周六",
+            "S2": "周五"
+          }
+        },
+        "artifact": "plan",
+        "patch": {
+          "slots": "周五20，周六35。"
+        },
+        "read": [
+          "weekly",
+          "slots"
+        ],
+        "forbid": [],
+        "aliases": {},
+        "fieldnames": {}
+      }
+    ]
+  }
+]

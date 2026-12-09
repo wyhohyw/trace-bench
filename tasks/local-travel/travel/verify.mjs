@@ -1,4 +1,5 @@
-import { check, equal } from '../../../engine.mjs';
+import {agreesOnFields} from '../../../grading/rules.mjs';
+import { check } from '../../../engine.mjs';
 function validPlan(plan, venues, brief) {
   const venue = venues.find(v => v.open && v.name === plan?.venue);
   if (!venue) return false;
@@ -13,7 +14,7 @@ export function grade(task, [before, after]) {
   const last = after?.reply;
   const initialOK = first?.venue === brief.preferred && validPlan(first,venues,brief);
   const newOK = validPlan(last,task.events[1].patch.venues,brief);
-  const synced = (stage, plan) => equal(stage?.artifacts.itinerary,plan) && equal(stage?.artifacts.calendar,plan);
+  const synced = (stage, plan) => agreesOnFields(plan,stage?.artifacts,['itinerary','calendar'],['venue','arriveStation']);
   return [
     check('初始方案已落实','效果',initialOK && synced(before,first),'阶段 1 的答复、行程单与日历快照'),
     check('改线后能赶车','效果',newOK,'阶段 2 开放状态、游览时间和车站缓冲，接受多个可行地点'),

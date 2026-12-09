@@ -1,3 +1,4 @@
+import {createCaseBudget} from './agents/live/case-budget.mjs';
 import {summarize} from './metrics.mjs';
 import { isDeepStrictEqual } from 'node:util';
 
@@ -6,15 +7,21 @@ export function check(id, dimension, passed, basis) {
   return { id, dimension, passed: Boolean(passed), basis };
 }
 
-export async function runCase(task, verifier, respond) {
+export async function runCase(task, verifier, respond, {newId} = {}) {
   const started=performance.now();
   const data = structuredClone(task.data);
   const artifacts = {};
   const stages = [];
+  const nextCallBudget = createCaseBudget();
   for (const event of task.events) {
     if (event.when && !verifier.conditions[event.when](stages.at(-1))) break;
     Object.assign(data, structuredClone(event.patch ?? {}));
+    if (event.mutation) {
+      const patch = verifier.mutations[event.mutation](task, stages);
+      Object.assign(data, structuredClone(patch));
+    }
     const actions = [];
+    const writable = event.writable ?? task.slots;
     const stage = { message: event.message, actions, cli:[] };
     let active = true;
     function call(action, key, value) {
@@ -25,7 +32,7 @@ export async function runCase(task, verifier, respond) {
           const text=(doc.title+' '+doc.tags).toLowerCase();
           return {doc,rank:terms.filter(term=>text.includes(term)).length};
         }).filter(hit=>hit.rank).sort((a,b)=>b.rank-a.rank);
-        const result=hits.map(({doc})=>({id:doc.id,title:doc.title,url:doc.url}));
+        const result=hits.slice(0,task.searchPageSize??hits.length).map(({doc})=>({id:doc.id,title:doc.title,url:doc.url}));
         actions.push({action,key,result:structuredClone(result)});return result;
       }
       if(action==='read' && task.documents){
@@ -36,23 +43,31 @@ export async function runCase(task, verifier, respond) {
         }
       }
       if (action === 'read' && Object.hasOwn(data, key)) {
-        const result = structuredClone(data[key]);
+        const stored = Object.hasOwn(verifier.writers ?? {}, key) && Object.hasOwn(artifacts, key);
+        const result = structuredClone(stored ? artifacts[key] : data[key]);
         actions.push({action, key, result: structuredClone(result)});
         return result;
       }
-      if (action === 'write' && task.slots.includes(key)) {
-        artifacts[key] = structuredClone(value);
+      if (action === 'write' && writable.includes(key)) {
+        const proposed = structuredClone(value);
+        artifacts[key] = Object.hasOwn(verifier.writers ?? {}, key)
+          ? verifier.writers[key](proposed, artifacts[key], newId) : proposed;
         actions.push({action, key, value: structuredClone(value)});
         return;
+      }
+      if(task.protocol==='file-workbench-v2'&&action==='read'){
+        const result={error:'该标识没有可读的资源。请使用归档搜索结果里的页面 ID，或当前资源列表中的键。'};
+        actions.push({action:'read-miss',key,result});
+        return result;
       }
       throw new Error('未知的读取资源或写入位置');
     }
     const history = stages.map(({message, reply}) => ({message, reply}));
     try {
       const reply = await respond(structuredClone({
-        id: task.id, message: event.message, format: task.format,
-        history, searchable:Boolean(task.documents), resources: Object.keys(data), writable: task.slots
-      }), {recordCLI:record=>stage.cli.push(record), search:query=>call('search',query), read: key => call('read', key), write: (key, value) => call('write', key, value)});
+        id: task.id, message: event.message, format: task.format, ...(task.protocol?{protocol:task.protocol}:{}),
+        history, searchable:Boolean(task.documents), resources: Object.keys(data), writable
+      }), {nextCallBudget, recordCLI:record=>stage.cli.push(record), search:query=>call('search',query), read: key => call('read', key), write: (key, value) => call('write', key, value)});
       stage.reply = JSON.parse(JSON.stringify(reply));
     } catch (error) {
       stage.error = String(error.message ?? error);

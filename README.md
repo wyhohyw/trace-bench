@@ -1,6 +1,23 @@
 # 真实轨迹用例试跑
 
-使用 Node.js 20 或以上版本。在本目录运行，无需安装依赖。默认脚本对照无需网络或账户。当前九道用例覆盖八个一级使用场景，源自归档请求。NBA 使用历史请求与事实摘要重建的冻结搜索环境，其他题使用本地模拟状态。真实 CLI 需可用的模型服务。
+## Challenge100 百题
+
+需要 Node.js 22 或以上。列题、查看分阶段题面以及运行参考解均可离线完成。题集共 100 题，L1、L2、L3 各 15、25、60 题。
+
+~~~sh
+node run.mjs --suite challenge100 --list
+node tools/show-case.mjs road-ledger
+node run.mjs --suite challenge100 --task road-ledger --agent reference
+node run.mjs --suite challenge100 --agent reference
+node --test pilots/challenge100/acceptance.test.mjs
+~~~
+
+将题号换成列表中的任意一项即可查看完整题面。运行结果写入本机的 runs 目录。自定义 agent 通过 --agent 传入适配器模块；使用 Codex DeepSeek 或 Claude Code 适配器时，通过环境变量 TRACE_OPENCSI_API_KEY 提供模型凭据，并分别设置 TRACE_OPENCSI_BASE_URL（Responses API 基址）或 TRACE_ANTHROPIC_BASE_URL（Anthropic API 基址）。DigitalMate 的 Nullius 接口位于 [pilots/challenge100/nullius](pilots/challenge100/nullius)。
+
+## 早期九题版本
+
+
+使用 Node.js 20 或以上版本。在本目录运行，无需安装依赖。默认脚本对照无需网络或账户。早期九道用例覆盖八个一级使用场景，源自归档请求。NBA 使用历史请求与事实摘要重建的冻结搜索环境，其他题使用本地模拟状态。真实 CLI 需可用的模型服务。
 
 ```powershell
 node run.mjs --list

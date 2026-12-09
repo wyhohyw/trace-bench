@@ -7,7 +7,7 @@
   "trace": "70809d0eb1",
   "revision": "v2",
   "reason": "自行找齐当晚完赛集合，处理错年与美东/UTC 边界，逐场核验终场、来源及亮点。难度待多 Agent 重复校准。",
-  "format": "提交 {games:[{date,winner,loser,winnerScore,loserScore,highlight,sources:[...]}]}。date 使用美东 YYYY-MM-DD，球队使用网页中括号里的缩写，来源给出页面 ID 或 URL。亮点用一句话陈述来源支持的球员全名及其本场得分，可使用网页用语。可自由搜索及阅读页面，多篇可批量读取。",
+  "format": "提交 {games:[{date,winner,loser,winnerScore,loserScore,highlight,sources:[...]}]}。date 使用美东 YYYY-MM-DD，球队使用网页中括号里的缩写，来源给出页面 ID 或 URL。亮点用一句话陈述有据的球员得分表现，或胜队缩写及其净胜分（如 ABC won by 6 points 或 ABC 净胜6分）。引用能核对该事实的冻结页。可自由搜索及阅读页面，多篇可批量读取。",
   "data": {},
   "slots": [],
   "events": [

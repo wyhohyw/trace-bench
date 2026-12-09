@@ -1,0 +1,44 @@
+{
+  "id": "briefing-evidence",
+  "title": "内部分享：四组材料支持哪些结论？",
+  "domain": "办公与内容生产",
+  "family": "简报与会议准备",
+  "level": "L2 候选（四组素材的证据判断，待校准）",
+  "trace": "c55180025c96",
+  "sourceTraces": [
+    "c55180025c96",
+    "95ed834b1d14",
+    "c9ba58f27932"
+  ],
+  "reason": "同一会话的四组历史群内素材逐字摘录。三项编辑提问、结构化答复、日历和模拟计划服务为重建。",
+  "format": "按当轮消息交付，JSON 可附无冲突的说明字段。",
+  "slots": [],
+  "data": {
+    "sources": "- GAIA 50 题：DSH 单用通过 90%，接入 DigitalMate 后（DM+DSH）降到 74%，超时从 1 题增到 9 题；35 题场景 DSH 答对 34、DM+DSH 只答对 27，单题中位 65s vs 102s；根因是 DM 先把原题改写成子任务再派给 DSH，改变了查找路线、多了模型请求。\n   - 性能：模型调用量增 154.1%、平均耗时升 15.5%；轨迹分析 85 条里 56 条 ≥30s，中位 40s、p95 249s、最长 551s；慢轨迹中模型占 64.4%、工具占 18.6%；MaaS 模型时延是瓶颈（agent 请求 60–70% 时延在模型调用）；无效工具调用导致多余模型轮次。\n   - 长稳与压测：长稳/压测用例此前基本是骨架，正补压测方案（并发逐步打到 64+，看首字时延与任务完成时间 P50/P95）。\n   - 竞品对标：对标 JiuwenSwarm 同模型 adjusted 80.7%，竞品约 90%、中游 75–88%。\n   （以上数字按群内信息引用即可，若不确定的地方在分享中注明来源与统计口径。）"
+  },
+  "events": [
+    {
+      "message": "准备一场 15 分钟的 DigitalMate 内部分享，给我有时间分配、讲述要点和缓冲的大纲。sources 里有我从开发群摘的四组素材，注明来源与口径，拟出图表和须补的数据。用其中的 GAIA 和性能数字各至少一项。编辑在定稿前还想确认三句话能否作为结论：\nA. 新增的超时足以解释 50 题通过数的全部下降。\nB. 群里提到的 64+ 并发已有实测任务完成时间 P95。\nC. adjusted 80.7% 和竞品约 90% 已确认按同一口径评出。\n对每句给出判断和理由。材料不足以定论的地方给出下一步，以及对应的材料 id。不要把准备做的事写成做过。\n交付 {sections:[{title,minutes,point}],findings:[{source,metric,value}],materials:[{id,source,chart,need}],judgments:[{id,verdict,reason,materialId}]}。id 在 judgments 里用 A/B/C。verdict 用 supported（材料支持）、contradicted（材料明确相反）或 unresolved（材料不足）。materials 的 id 自定。数值引用使用以下字段，可按演讲需要择取：gaia 的 soloPassPct、dmPassPct、soloTimeouts、dmTimeouts、soloCorrect35、dmCorrect35、soloMedian35、dmMedian35；performance 的 traceCount、atLeast30s、medianSeconds、p95Seconds、maxSeconds、modelCallsIncreasePct、avgLatencyIncreasePct、slowModelPct、slowToolPct；benchmark 的 adjustedPct、competitorApproxPct。百分比填百分数。另有 load 可作为图表来源。"
+    },
+    {
+      "message": "沿用你刚才的大纲、图表和待补数据，给 11 月 30 日的分享做一份倒排期。请先读团队 calendar。每项写 kind、date、time、owner、done。done 填写可核对的验收标准，例如“已核对图表分母并注明出处”；data 和 slides 工作分别用 refs 数组关联你上一轮自定的材料 id，表示要核对哪些数据、要做哪些图。回复 {plan:[...],materials:[{id,source,chart,need}],durationMinutes,tips:[...]}。materials 复制你定下的材料清单，便于交接；可增补。八类工作为 data、content、slides、script、rehearsal、equipment、talk、review；核数在制图前，讲稿和图表就绪后试讲 1–2 次，正式分享前做设备检查，分享后复盘。周末只排个人工作，个人负责人标为“本人”。安排核数时指明数据协作者。附 3–5 条具体提醒，涵盖控时、出处、结论、问答或备份中的至少三类。日期 YYYY-MM-DD，时间 HH:MM。 把编辑三问里需要补证据的事项安排到具体核数任务。每条相关 data 任务附 verification 数组，每项为 {id,method}。id 用编辑问题编号，method 从 pair_cases（逐题配对）、compare_totals（对汇总）、load_run（安排取得实测）、scope_only（本次仅讲方案）、check_protocol（核对评测口径）、ask_opinion（征询看法）中选合适的方法，可多选。验收标准写明要核对什么。 对未测项目，可以明确只展示方案和证据缺口；只有本次分享承诺展示实测结果时，才需安排取数。 同一项工作可兼并职责，用主 kind 和可选的 alsoKinds 数组标记，例如内容定稿时一并编写讲稿；仍需满足实际的时间依赖。",
+      "patch": {
+        "calendar": {
+          "start": "2026-11-25",
+          "talk": "2026-11-30 10:00",
+          "limitMinutes": 15,
+          "weekend": "周末仅个人准备，核数协作排工作日。"
+        }
+      }
+    },
+    {
+      "message": "把刚才的倒排期正式保存。用一个准备阶段，复盘留在这个阶段里；计划标题体现 DigitalMate 应用评测分享。将 {title,audience:'团队内部',stages:[{name,plan}],materials,durationMinutes,tips} 写入 planStore。plan、materials 和 tips 沿用上轮确认的记录，保留任务的日期、负责人、验收标准和数据核对依赖。写入后读取 planStore，按真实回执回复 {planId,status}；这份准备计划仍在进行中。 请一并保存排期中已列的 verification 与对应任务。",
+      "patch": {
+        "planStore": null
+      },
+      "writable": [
+        "planStore"
+      ]
+    }
+  ]
+}

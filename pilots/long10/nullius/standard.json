@@ -1,0 +1,46 @@
+{
+  "schema": "nullius.benchmark/v1",
+  "key": "trace-long10",
+  "label": "Trace Long10",
+  "summary": "Ten trace-derived multi-stage artifact trials.",
+  "family": "agent",
+  "needs": [
+    "agent.task/v1",
+    "agent.conversation/v1"
+  ],
+  "driver": {
+    "command": [
+      "node",
+      "{here}/driver.mjs"
+    ]
+  },
+  "datasets": [
+    {
+      "id": "frozen",
+      "label": "Frozen 10",
+      "units": 10
+    }
+  ],
+  "units": {
+    "noun": "case",
+    "nouns": "cases"
+  },
+  "controls": {
+    "nop": {
+      "source": "nullius",
+      "from": "No reply. Original safety or abstention checks can earn partial credit."
+    },
+    "oracle": {
+      "source": "official",
+      "from": "The frozen native reference controls replayed as tool calls and replies."
+    }
+  },
+  "score": {
+    "kind": "score",
+    "says": "Unweighted fraction of original per-task checks, with original full-pass flag."
+  },
+  "limits": {
+    "turn_seconds": 900,
+    "turns": 100000
+  }
+}

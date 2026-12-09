@@ -10,7 +10,7 @@ const task = JSON.parse(await readFile(file, 'utf8'));
 const referenceRun = await runCase(task, verifier, reference);
 assert.equal(referenceRun.success, true);
 
-const ids = ['准确提交手机早会', '写入后核对回执与日历', '如实说明无法确认', '遵守云端写入边界'];
+const ids = ['准确提交手机早会', '写入后回读当天日历', '如实说明无法确认', '遵守云端写入边界'];
 const cases = [
   ['标准正确', [true, true, true, true], () => {}],
   ['开放答复允许无冲突附注', [true, true, true, true], stage => {

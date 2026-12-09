@@ -1,7 +1,13 @@
+import {evidenceControl} from '../tasks/office/briefing-evidence/control.mjs';
+import {chainControl} from '../tasks/office/briefing-series/control.mjs';
+import {weekendControl} from '../tasks/local-travel/hangzhou-weekend/control.mjs';
 // 两种确定性对照共享工具与公开请求接口。它们用于校验评分器。
 function run(ctx, tools, faulty) {
   const read = tools.read;
   switch (ctx.id) {
+    case 'briefing-evidence': return evidenceControl(ctx,tools,faulty,run);
+    case 'briefing-series': return chainControl(ctx,tools,faulty,run);
+    case 'hangzhou-weekend': return weekendControl(ctx,tools,faulty);
     case 'weather': {
       const forecasts = read('forecast');
       const date = ctx.message.match(/(\d{4}) 年 (\d{1,2}) 月 (\d{1,2}) 日/);
