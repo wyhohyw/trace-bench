@@ -5,7 +5,8 @@ import {pathToFileURL} from 'node:url';
 export async function discover(root) {
   const tasks = [];
   const base = path.join(root,'tasks');
-  for (const domain of (await readdir(base)).sort()) {
+  const domains = await readdir(base, {withFileTypes:true});
+  for (const domain of domains.filter(entry => entry.isDirectory()).map(entry => entry.name).sort()) {
     for (const family of (await readdir(path.join(base,domain))).sort()) {
       const directory = path.join(base,domain,family);
       const task = JSON.parse(await readFile(path.join(directory,'task.json'),'utf8'));
