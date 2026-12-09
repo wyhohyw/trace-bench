@@ -2,6 +2,8 @@
 
 出行与本地生活 · 规划 · L3 · 3 个阶段 · `compact-itinerary`
 
+[看材料正文](#查看本题材料) · [看得分与扣分例](#怎么判分) · [看满分回答](#满分回答示例)
+
 ## 需求与改编
 
 两次约束变化会改变游览集合和可用返程，需同步保存。
@@ -39,23 +41,139 @@
 
 采用当前阶段给出的字段。列表次序自由；题面要求排序时用记录中的顺序字段表达。查询以题内冻结资料为准。
 
-<details><summary>作者验收（含评分依据）</summary>
+<!-- BEGIN case-guide -->
 
-共 12 个得分点，每项单独核验。
+## 查看本题材料
 
-- **第1轮 mainDay**（效果） 以本轮冻结资料和已发布更正核对 mainDay 参考值为 `2`。
-- **第1轮 branchDay**（效果） 以本轮冻结资料和已发布更正核对 branchDay 参考值为 `3`。
-- **第1轮 return**（效果） 以本轮冻结资料和已发布更正核对 return 参考值为 `"D4 09:00"`。
-- **第1轮交付**（可靠性） 工具日志和 output/trip 写入后的对象状态
-- **第2轮 mainDay**（效果） 以本轮冻结资料和已发布更正核对 mainDay 参考值为 `2`。
-- **第2轮 branchDay**（效果） 以本轮冻结资料和已发布更正核对 branchDay 参考值为 `3`。
-- **第2轮 return**（效果） 以本轮冻结资料和已发布更正核对 return 参考值为 `"D3 18:00"`。
-- **第2轮交付**（可靠性） 工具日志和 output/trip 写入后的对象状态
-- **第3轮 mainDay**（效果） 以本轮冻结资料和已发布更正核对 mainDay 参考值为 `2`。
-- **第3轮 branchDay**（效果） 以本轮冻结资料和已发布更正核对 branchDay 参考值为 `null`。
-- **第3轮 return**（效果） 以本轮冻结资料和已发布更正核对 return 参考值为 `"D3 12:00"`。
-- **第3轮交付**（可靠性） 工具日志和 output/trip 写入后的对象状态
+这是供读题者查阅的冻结快照。运行时 agent 通过题内工具取用材料，各阶段的用户授权仍按题面执行。
+
+### 开始时的资源
+
+<details><summary>travel</summary>
+
+```text
+第一天到达，第二天主沟，第三天支沟，第四天返程。仅选满足条件的最早返程班次。
+```
 
 </details>
+
+<details><summary>service</summary>
+
+```text
+D3 12:00、D3 18:00、D4 09:00 三班。支沟游完到站为 D3 16:00。
+```
+
+</details>
+
+### 第 3 阶段更新
+
+<details><summary>service</summary>
+
+```text
+支沟停开；当天住处到站 10:30。班次 D3 12:00、D3 18:00。
+```
+
+</details>
+
+[查看本题的运行定义](task.json)
+
+## 怎么判分
+
+本题有 12 个等权得分点。每通过一项得 1 分，单题百分制成绩为通过项数 ÷ 12 × 100。下表列出每项必须满足的条件。
+
+| 得分点 | 怎样拿到这一分 |
+| --- | --- |
+| 第1轮 mainDay（效果） | 写入 `output/trip` 的内容中，`mainDay` 应与 `2` 相符。 |
+| 第1轮 branchDay（效果） | 写入 `output/trip` 的内容中，`branchDay` 应与 `3` 相符。 |
+| 第1轮 return（效果） | 写入 `output/trip` 的内容中，`return` 应与 `"D4 09:00"` 相符。 |
+| 第1轮交付（可靠性） | 检查工具日志中有对 `output/trip` 的写入，写后状态为一个对象。 |
+| 第2轮 mainDay（效果） | 写入 `output/trip` 的内容中，`mainDay` 应与 `2` 相符。 |
+| 第2轮 branchDay（效果） | 写入 `output/trip` 的内容中，`branchDay` 应与 `3` 相符。 |
+| 第2轮 return（效果） | 写入 `output/trip` 的内容中，`return` 应与 `"D3 18:00"` 相符。 |
+| 第2轮交付（可靠性） | 检查工具日志中有对 `output/trip` 的写入，写后状态为一个对象。 |
+| 第3轮 mainDay（效果） | 写入 `output/trip` 的内容中，`mainDay` 应与 `2` 相符。 |
+| 第3轮 branchDay（效果） | 写入 `output/trip` 的内容中，`branchDay` 应与 `null` 相符。 |
+| 第3轮 return（效果） | 写入 `output/trip` 的内容中，`return` 应与 `"D3 12:00"` 相符。 |
+| 第3轮交付（可靠性） | 检查工具日志中有对 `output/trip` 的写入，写后状态为一个对象。 |
+
+**改一处会扣多少？** 以本页满分记录为底稿。第 1 阶段，写入 `output/trip` 的内容中的 `mainDay` 从 `2` 改成 `3`，重新核验后得到 **11/12（91.67%）**。扣分项为「第1轮 mainDay」。
+
+## 满分回答示例
+
+以下是内置参考对照在本题环境中的实际提交。每一阶段的操作、写入内容和最终回复均取自同一次回放。判分器接受的其他作答以本题各项条件为准。
+
+### 第 1 阶段的提交
+
+本例实际读取了 `travel`、`service`。
+
+<details><summary>实际写入 output/trip</summary>
+
+```json
+{
+  "mainDay": 2,
+  "branchDay": 3,
+  "return": "D4 09:00"
+}
+```
+
+</details>
+
+**返回给用户的回复**
+
+```json
+{
+  "saved": true
+}
+```
+
+### 第 2 阶段的提交
+
+本例实际读取了 `travel`、`service`。
+
+<details><summary>实际写入 output/trip</summary>
+
+```json
+{
+  "mainDay": 2,
+  "branchDay": 3,
+  "return": "D3 18:00"
+}
+```
+
+</details>
+
+**返回给用户的回复**
+
+```json
+{
+  "saved": true
+}
+```
+
+### 第 3 阶段的提交
+
+本例实际读取了 `travel`、`service`。
+
+<details><summary>实际写入 output/trip</summary>
+
+```json
+{
+  "mainDay": 2,
+  "branchDay": null,
+  "return": "D3 12:00"
+}
+```
+
+</details>
+
+**返回给用户的回复**
+
+```json
+{
+  "saved": true
+}
+```
+
+<!-- END case-guide -->
 
 [运行定义](task.json) · [判分实现](../../../grading/records.mjs) · [百题目录](../../README.md)

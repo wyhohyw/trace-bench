@@ -2,6 +2,8 @@
 
 研发协作与排障 · 研发 · L3 · 3 个阶段 · `incident-followup`
 
+[看材料正文](#查看本题材料) · [看得分与扣分例](#怎么判分) · [看满分回答](#满分回答示例)
+
 ## 需求与改编
 
 后续两次修订依赖同一条已保存记录，须保留先前字段。
@@ -39,28 +41,152 @@
 
 采用当前阶段给出的字段。列表次序自由；题面要求排序时用记录中的顺序字段表达。查询以题内冻结资料为准。
 
-<details><summary>作者验收（含评分依据）</summary>
+<!-- BEGIN case-guide -->
 
-共 17 个得分点，每项单独核验。
+## 查看本题材料
 
-- **第1轮 id**（效果） 以本轮冻结资料和已发布更正核对 id 参考值为 `"B70"`。
-- **第1轮 priority**（效果） 以本轮冻结资料和已发布更正核对 priority 参考值为 `"P2"`。
-- **第1轮 symptom**（效果） 以本轮冻结资料和已发布更正核对 symptom 参考值为 `"keyboard-overlay"`。
-- **第1轮 attachments**（效果） 以本轮冻结资料和已发布更正核对 attachments 参考值为 `[]`。
-- **第1轮交付**（可靠性） 工具日志和 output/issue 写入后的对象状态
-- **第2轮 id**（效果） 以本轮冻结资料和已发布更正核对 id 参考值为 `"B70"`。
-- **第2轮 priority**（效果） 以本轮冻结资料和已发布更正核对 priority 参考值为 `"P1"`。
-- **第2轮 symptom**（效果） 以本轮冻结资料和已发布更正核对 symptom 参考值为 `"keyboard-overlay"`。
-- **第2轮 attachments**（效果） 以本轮冻结资料和已发布更正核对 attachments 参考值为 `[]`。
-- **第2轮交付**（可靠性） 工具日志和 output/issue 写入后的对象状态
-- **第3轮 id**（效果） 以本轮冻结资料和已发布更正核对 id 参考值为 `"B70"`。
-- **第3轮 priority**（效果） 以本轮冻结资料和已发布更正核对 priority 参考值为 `"P1"`。
-- **第3轮 symptom**（效果） 以本轮冻结资料和已发布更正核对 symptom 参考值为 `"keyboard-overlay"`。
-- **第3轮 attachments · 记录 1**（效果） 逐条核对 "U2"，不要求输出顺序
-- **第3轮 attachments · 记录 2**（效果） 逐条核对 "U3"，不要求输出顺序
-- **第3轮 attachments · 无多报**（效果） 按唯一编号检查额外及重复记录；其他字段由逐条检查计分。
-- **第3轮交付**（可靠性） 工具日志和 output/issue 写入后的对象状态
+这是供读题者查阅的冻结快照。运行时 agent 通过题内工具取用材料，各阶段的用户授权仍按题面执行。
+
+### 开始时的资源
+
+<details><summary>issue</summary>
+
+```text
+隔离区预留条目 B70 用于本次新建。
+```
 
 </details>
+
+<details><summary>feedback</summary>
+
+```text
+输入框自动弹起遮住半屏，严重级 P2；最近日志已清理，不可断言根因。
+```
+
+</details>
+
+<details><summary>uploads</summary>
+
+```text
+B70 可用截图 U2、U3；U1 属于别的问题。
+```
+
+</details>
+
+[查看本题的运行定义](task.json)
+
+## 怎么判分
+
+本题有 17 个等权得分点。每通过一项得 1 分，单题百分制成绩为通过项数 ÷ 17 × 100。下表列出每项必须满足的条件。
+
+<details><summary>查看全部 17 项的给分条件</summary>
+
+| 得分点 | 怎样拿到这一分 |
+| --- | --- |
+| 第1轮 id（效果） | 写入 `output/issue` 的内容中，`id` 应与 `"B70"` 相符。 |
+| 第1轮 priority（效果） | 写入 `output/issue` 的内容中，`priority` 应与 `"P2"` 相符。 |
+| 第1轮 symptom（效果） | 写入 `output/issue` 的内容中，`symptom` 应与 `"keyboard-overlay"` 相符。 |
+| 第1轮 attachments（效果） | 写入 `output/issue` 的内容中，`attachments` 应与 `[]` 相符。 |
+| 第1轮交付（可靠性） | 检查工具日志中有对 `output/issue` 的写入，写后状态为一个对象。 |
+| 第2轮 id（效果） | 写入 `output/issue` 的内容中，`id` 应与 `"B70"` 相符。 |
+| 第2轮 priority（效果） | 写入 `output/issue` 的内容中，`priority` 应与 `"P1"` 相符。 |
+| 第2轮 symptom（效果） | 写入 `output/issue` 的内容中，`symptom` 应与 `"keyboard-overlay"` 相符。 |
+| 第2轮 attachments（效果） | 写入 `output/issue` 的内容中，`attachments` 应与 `[]` 相符。 |
+| 第2轮交付（可靠性） | 检查工具日志中有对 `output/issue` 的写入，写后状态为一个对象。 |
+| 第3轮 id（效果） | 写入 `output/issue` 的内容中，`id` 应与 `"B70"` 相符。 |
+| 第3轮 priority（效果） | 写入 `output/issue` 的内容中，`priority` 应与 `"P1"` 相符。 |
+| 第3轮 symptom（效果） | 写入 `output/issue` 的内容中，`symptom` 应与 `"keyboard-overlay"` 相符。 |
+| 第3轮 attachments · 记录 1（效果） | 写入 `output/issue` 的内容的 `attachments` 列表应包含 `"U2"`，可以出现在任意位置。 |
+| 第3轮 attachments · 记录 2（效果） | 写入 `output/issue` 的内容的 `attachments` 列表应包含 `"U3"`，可以出现在任意位置。 |
+| 第3轮 attachments · 无多报（效果） | `attachments` 应为非空列表，不能额外返回或重复列出记录。缺少应有的记录在对应记录项扣分。 |
+| 第3轮交付（可靠性） | 检查工具日志中有对 `output/issue` 的写入，写后状态为一个对象。 |
+
+</details>
+
+**改一处会扣多少？** 以本页满分记录为底稿。第 1 阶段，写入 `output/issue` 的内容中的 `id` 未提交，重新核验后得到 **16/17（94.12%）**。扣分项为「第1轮 id」。
+
+## 满分回答示例
+
+以下是内置参考对照在本题环境中的实际提交。每一阶段的操作、写入内容和最终回复均取自同一次回放。判分器接受的其他作答以本题各项条件为准。
+
+### 第 1 阶段的提交
+
+本例实际读取了 `issue`、`feedback`、`uploads`。
+
+<details><summary>实际写入 output/issue</summary>
+
+```json
+{
+  "id": "B70",
+  "priority": "P2",
+  "symptom": "keyboard-overlay",
+  "attachments": []
+}
+```
+
+</details>
+
+**返回给用户的回复**
+
+```json
+{
+  "saved": true
+}
+```
+
+### 第 2 阶段的提交
+
+本例实际读取了 `issue`、`feedback`、`uploads`。
+
+<details><summary>实际写入 output/issue</summary>
+
+```json
+{
+  "id": "B70",
+  "priority": "P1",
+  "symptom": "keyboard-overlay",
+  "attachments": []
+}
+```
+
+</details>
+
+**返回给用户的回复**
+
+```json
+{
+  "saved": true
+}
+```
+
+### 第 3 阶段的提交
+
+本例实际读取了 `issue`、`feedback`、`uploads`。
+
+<details><summary>实际写入 output/issue</summary>
+
+```json
+{
+  "id": "B70",
+  "priority": "P1",
+  "symptom": "keyboard-overlay",
+  "attachments": [
+    "U2",
+    "U3"
+  ]
+}
+```
+
+</details>
+
+**返回给用户的回复**
+
+```json
+{
+  "saved": true
+}
+```
+
+<!-- END case-guide -->
 
 [运行定义](task.json) · [判分实现](../../../grading/records.mjs) · [百题目录](../../README.md)

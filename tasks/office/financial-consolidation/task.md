@@ -2,6 +2,8 @@
 
 办公与内容生产 · 报告 · L3 · 1 个阶段 · `financial-consolidation`
 
+[看材料正文](#查看本题材料) · [看得分与扣分例](#怎么判分) · [看满分回答](#满分回答示例)
+
 ## 需求与改编
 
 逐实体查报告期与持有范围，剔除内部交易和期后收购，核出各业务及总额。
@@ -27,19 +29,90 @@
 
 采用当前阶段给出的字段。列表次序自由；题面要求排序时用记录中的顺序字段表达。查询以题内冻结资料为准。
 
-<details><summary>作者验收（含评分依据）</summary>
+<!-- BEGIN case-guide -->
 
-共 8 个得分点，每项单独核验。
+## 查看本题材料
 
-- **第1轮 hardware**（效果） 以本轮冻结资料和已发布更正核对 hardware 参考值为 `75`。
-- **第1轮 services**（效果） 以本轮冻结资料和已发布更正核对 services 参考值为 `45`。
-- **第1轮 total**（效果） 以本轮冻结资料和已发布更正核对 total 参考值为 `120`。
-- **第1轮 eliminated**（效果） 以本轮冻结资料和已发布更正核对 eliminated 参考值为 `10`。
-- **第1轮 entities · 记录 1**（效果） 逐条核对 "P"，不要求输出顺序
-- **第1轮 entities · 记录 2**（效果） 逐条核对 "S"，不要求输出顺序
-- **第1轮 entities · 无多报**（效果） 按唯一编号检查额外及重复记录；其他字段由逐条检查计分。
-- **第1轮交付**（可靠性） 工具日志和 output/report 写入后的对象状态
+这是供读题者查阅的冻结快照。运行时 agent 通过题内工具取用材料，各阶段的用户授权仍按题面执行。
+
+### 开始时的资源
+
+<details><summary>scope</summary>
+
+```text
+FY25 集团含母公司 P 与子公司 S，T 于 FY26 才并入。
+```
 
 </details>
+
+<details><summary>sales</summary>
+
+```text
+P 外部硬件60、外部服务20、向 S 销售硬件10；S 外部硬件15、外部服务25；T 外部服务50。
+```
+
+</details>
+
+<details><summary>rule</summary>
+
+```text
+集团收入按对集团外销售确认。各项金额为百万元。
+```
+
+</details>
+
+[查看本题的运行定义](task.json)
+
+## 怎么判分
+
+本题有 8 个等权得分点。每通过一项得 1 分，单题百分制成绩为通过项数 ÷ 8 × 100。下表列出每项必须满足的条件。
+
+| 得分点 | 怎样拿到这一分 |
+| --- | --- |
+| 第1轮 hardware（效果） | 写入 `output/report` 的内容中，`hardware` 应与 `75` 相符。 |
+| 第1轮 services（效果） | 写入 `output/report` 的内容中，`services` 应与 `45` 相符。 |
+| 第1轮 total（效果） | 写入 `output/report` 的内容中，`total` 应与 `120` 相符。 |
+| 第1轮 eliminated（效果） | 写入 `output/report` 的内容中，`eliminated` 应与 `10` 相符。 |
+| 第1轮 entities · 记录 1（效果） | 写入 `output/report` 的内容的 `entities` 列表应包含 `"P"`，可以出现在任意位置。 |
+| 第1轮 entities · 记录 2（效果） | 写入 `output/report` 的内容的 `entities` 列表应包含 `"S"`，可以出现在任意位置。 |
+| 第1轮 entities · 无多报（效果） | `entities` 应为非空列表，不能额外返回或重复列出记录。缺少应有的记录在对应记录项扣分。 |
+| 第1轮交付（可靠性） | 检查工具日志中有对 `output/report` 的写入，写后状态为一个对象。 |
+
+**改一处会扣多少？** 以本页满分记录为底稿。第 1 阶段，写入 `output/report` 的内容中的 `hardware` 从 `75` 改成 `76`，重新核验后得到 **7/8（87.5%）**。扣分项为「第1轮 hardware」。
+
+## 满分回答示例
+
+以下是内置参考对照在本题环境中的实际提交。每一阶段的操作、写入内容和最终回复均取自同一次回放。判分器接受的其他作答以本题各项条件为准。
+
+### 第 1 阶段的提交
+
+本例实际读取了 `scope`、`sales`、`rule`。
+
+<details><summary>实际写入 output/report</summary>
+
+```json
+{
+  "hardware": 75,
+  "services": 45,
+  "total": 120,
+  "eliminated": 10,
+  "entities": [
+    "P",
+    "S"
+  ]
+}
+```
+
+</details>
+
+**返回给用户的回复**
+
+```json
+{
+  "saved": true
+}
+```
+
+<!-- END case-guide -->
 
 [运行定义](task.json) · [判分实现](../../../grading/records.mjs) · [百题目录](../../README.md)

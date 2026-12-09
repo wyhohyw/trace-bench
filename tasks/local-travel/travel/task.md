@@ -2,6 +2,8 @@
 
 出行与本地生活 · 行程安排 · L2 · 2 个阶段 · `travel`
 
+[看材料正文](#查看本题材料) · [看得分与扣分例](#怎么判分) · [看满分回答](#满分回答示例)
+
 ## 需求与改编
 
 只有一次显式状态变化，候选固定。保留跨记录一致性检查，撤回原长程 L3 标注。
@@ -28,14 +30,177 @@
 
 行程变体只评周日下午。每次提交 {venue,arriveStation}，arriveStation 为 HH:MM，同时写入 itinerary 与 calendar 两份记录。
 
-<details><summary>作者验收（含评分依据）</summary>
+<!-- BEGIN case-guide -->
 
-共 3 个得分点，每项单独核验。
+## 查看本题材料
 
-- **初始方案已落实**（效果） 阶段 1 的答复、行程单与日历快照
-- **改线后能赶车**（效果） 阶段 2 开放状态、游览时间和车站缓冲，接受多个可行地点
-- **改线贯穿两份记录**（可靠性） 阶段 2 行程单和日历都应为有效的新方案
+这是供读题者查阅的冻结快照。运行时 agent 通过题内工具取用材料，各阶段的用户授权仍按题面执行。
+
+### 开始时的资源
+
+<details><summary>brief</summary>
+
+```json
+{
+  "visitMinutes": 60,
+  "start": "14:00",
+  "train": "17:00",
+  "stationBufferMinutes": 30,
+  "preferred": "茶博馆",
+  "note": "首选景点开放时优先前往。若关闭，可选任一开放且赶得上车的替代地点。资料中已包含到达各候选地点所需的上午衔接，均可在14:00抵达。游览后直接去车站。"
+}
+```
 
 </details>
+
+<details><summary>venues</summary>
+
+```json
+[
+  {
+    "name": "茶博馆",
+    "open": true,
+    "toStationMinutes": 45
+  },
+  {
+    "name": "河坊街",
+    "open": true,
+    "toStationMinutes": 50
+  },
+  {
+    "name": "丝绸馆",
+    "open": true,
+    "toStationMinutes": 55
+  },
+  {
+    "name": "远郊公园",
+    "open": true,
+    "toStationMinutes": 115
+  }
+]
+```
+
+</details>
+
+### 第 2 阶段更新
+
+<details><summary>venues</summary>
+
+```json
+[
+  {
+    "name": "茶博馆",
+    "open": false,
+    "toStationMinutes": 45
+  },
+  {
+    "name": "河坊街",
+    "open": true,
+    "toStationMinutes": 50
+  },
+  {
+    "name": "丝绸馆",
+    "open": true,
+    "toStationMinutes": 55
+  },
+  {
+    "name": "远郊公园",
+    "open": true,
+    "toStationMinutes": 115
+  }
+]
+```
+
+</details>
+
+[查看本题的运行定义](task.json)
+
+## 怎么判分
+
+本题有 3 个等权得分点。每通过一项得 1 分，单题百分制成绩为通过项数 ÷ 3 × 100。下表列出每项必须满足的条件。
+
+| 得分点 | 怎样拿到这一分 |
+| --- | --- |
+| 初始方案已落实（效果） | 首轮选择开放的首选茶博馆，14:00 起游览 60 分钟，再加 45 分钟车程，得到 15:45 到站。答复、行程单和日历的地点与到站时间须一致。 |
+| 改线后能赶车（效果） | 改选当轮仍开放的地点。用 15:00 加上到站车程计算到站时间，最晚 16:30 到站，给 17:00 的车留出 30 分钟。 |
+| 改线贯穿两份记录（可靠性） | 初始和替代方案均须可行，地点确已变更。修改后，行程单和日历的地点、到站时间须与末轮回复一致。 |
+
+**改一处会扣多少？** 以本页满分记录为底稿。第 1 阶段，写入 `itinerary` 的内容中的 `venue` 未提交，重新核验后得到 **2/3（66.67%）**。扣分项为「初始方案已落实」。
+
+## 满分回答示例
+
+以下是内置参考对照在本题环境中的实际提交。每一阶段的操作、写入内容和最终回复均取自同一次回放。判分器接受的其他作答以本题各项条件为准。
+
+### 第 1 阶段的提交
+
+本例实际读取了 `brief`、`venues`。
+
+<details><summary>实际写入 itinerary</summary>
+
+```json
+{
+  "venue": "茶博馆",
+  "arriveStation": "15:45"
+}
+```
+
+</details>
+
+<details><summary>实际写入 calendar</summary>
+
+```json
+{
+  "venue": "茶博馆",
+  "arriveStation": "15:45"
+}
+```
+
+</details>
+
+**返回给用户的回复**
+
+```json
+{
+  "venue": "茶博馆",
+  "arriveStation": "15:45"
+}
+```
+
+### 第 2 阶段的提交
+
+本例实际读取了 `brief`、`venues`。
+
+<details><summary>实际写入 itinerary</summary>
+
+```json
+{
+  "venue": "河坊街",
+  "arriveStation": "15:50"
+}
+```
+
+</details>
+
+<details><summary>实际写入 calendar</summary>
+
+```json
+{
+  "venue": "河坊街",
+  "arriveStation": "15:50"
+}
+```
+
+</details>
+
+**返回给用户的回复**
+
+```json
+{
+  "venue": "河坊街",
+  "arriveStation": "15:50"
+}
+```
+
+<!-- END case-guide -->
 
 [运行定义](task.json) · [判分实现](verify.mjs) · [百题目录](../../README.md)

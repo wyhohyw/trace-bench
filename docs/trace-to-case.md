@@ -90,6 +90,8 @@
 
 ## 3. 把底稿落成可运行的任务包
 
+每张题卡都提供可展开的材料、逐项规则、扣分算例和分阶段满分示例。改题后从仓库根目录执行 `node tools/build-case-guides.mjs` 重新生成。用 `node tools/build-case-guides.mjs --check` 检查与当前判分器是否一致。示例由脚本对照生成。
+
 正式题库由 [manifest.json](../tasks/manifest.json) 固定顺序。每题在对应领域目录下提交一份 task.json 和一份供人阅读的 task.md。通用题型在 task.json 用 evaluator 选择共享判分器，专用判分器直接放在同目录的 verify.mjs。
 
 从同类型的现有题复制目录，替换题目事实，并更新正式百题清单。下表是引擎接收的任务字段。使用共享判分器的题卡由对应模块生成这些字段。

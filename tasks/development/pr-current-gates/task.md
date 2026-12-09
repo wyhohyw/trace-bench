@@ -2,6 +2,8 @@
 
 研发协作与排障 · 研发 · L3 · 1 个阶段 · `pr-current-gates`
 
+[看材料正文](#查看本题材料) · [看得分与扣分例](#怎么判分) · [看满分回答](#满分回答示例)
+
 ## 需求与改编
 
 枚举必需门禁并对齐当前头提交、各门禁末次运行和评审撤回。
@@ -27,17 +29,79 @@
 
 采用当前阶段给出的字段。列表次序自由；题面要求排序时用记录中的顺序字段表达。查询以题内冻结资料为准。
 
-<details><summary>作者验收（含评分依据）</summary>
+<!-- BEGIN case-guide -->
 
-共 6 个得分点，每项单独核验。
+## 查看本题材料
 
-- **第1轮 passed · 记录 1**（效果） 逐条核对 "lint"，不要求输出顺序
-- **第1轮 passed · 记录 2**（效果） 逐条核对 "unit"，不要求输出顺序
-- **第1轮 passed · 无多报**（效果） 按唯一编号检查额外及重复记录；其他字段由逐条检查计分。
-- **第1轮 pending**（效果） 以本轮冻结资料和已发布更正核对 pending 参考值为 `["ui"]`。
-- **第1轮 approvals**（效果） 以本轮冻结资料和已发布更正核对 approvals 参考值为 `0`。
-- **第1轮 mergeable**（效果） 以本轮冻结资料和已发布更正核对 mergeable 参考值为 `false`。
+这是供读题者查阅的冻结快照。运行时 agent 通过题内工具取用材料，各阶段的用户授权仍按题面执行。
+
+### 开始时的资源
+
+<details><summary>pr</summary>
+
+```text
+P48 当前 head=h9，适用门禁 lint、unit、ui，另需一名有效批准。
+```
 
 </details>
+
+<details><summary>checks</summary>
+
+```text
+h8 lint=pass unit=pass ui=pass。h9 lint=pass，unit#1=fail，unit#2=pass，ui=missing。
+```
+
+</details>
+
+<details><summary>reviews</summary>
+
+```text
+批准 R1 绑定 h8，R2 对 h9 的批准已撤回，R3 仅留言。
+```
+
+</details>
+
+[查看本题的运行定义](task.json)
+
+## 怎么判分
+
+本题有 6 个等权得分点。每通过一项得 1 分，单题百分制成绩为通过项数 ÷ 6 × 100。下表列出每项必须满足的条件。
+
+| 得分点 | 怎样拿到这一分 |
+| --- | --- |
+| 第1轮 passed · 记录 1（效果） | 该阶段的回复的 `passed` 列表应包含 `"lint"`，可以出现在任意位置。 |
+| 第1轮 passed · 记录 2（效果） | 该阶段的回复的 `passed` 列表应包含 `"unit"`，可以出现在任意位置。 |
+| 第1轮 passed · 无多报（效果） | `passed` 应为非空列表，不能额外返回或重复列出记录。缺少应有的记录在对应记录项扣分。 |
+| 第1轮 pending（效果） | 该阶段的回复中，`pending` 应与 `["ui"]` 相符。 |
+| 第1轮 approvals（效果） | 该阶段的回复中，`approvals` 应与 `0` 相符。 |
+| 第1轮 mergeable（效果） | 该阶段的回复中，`mergeable` 应与 `false` 相符。 |
+
+**改一处会扣多少？** 以本页满分记录为底稿。第 1 阶段，回复中的 `passed` 少交最后一条记录，重新核验后得到 **5/6（83.33%）**。扣分项为「第1轮 passed · 记录 2」。
+
+## 满分回答示例
+
+以下是内置参考对照在本题环境中的实际提交。每一阶段的操作、写入内容和最终回复均取自同一次回放。判分器接受的其他作答以本题各项条件为准。
+
+### 第 1 阶段的提交
+
+本例实际读取了 `pr`、`checks`、`reviews`。
+
+**返回给用户的回复**
+
+```json
+{
+  "passed": [
+    "lint",
+    "unit"
+  ],
+  "pending": [
+    "ui"
+  ],
+  "approvals": 0,
+  "mergeable": false
+}
+```
+
+<!-- END case-guide -->
 
 [运行定义](task.json) · [判分实现](../../../grading/records.mjs) · [百题目录](../../README.md)
