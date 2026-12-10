@@ -2,7 +2,7 @@ import {isDeepStrictEqual} from 'node:util';
 import {hasKind} from '../briefing/verify.mjs';
 import {check} from '../../../engine.mjs';
 import {grade as gradeBaseline} from '../briefing-series/verify.mjs';
-export {writers} from '../briefing-series/verify.mjs';
+export {writers} from '../../../services/plan-store.mjs';
 
 // Only the historical excerpts and field names are visible to the participant.
 const values={

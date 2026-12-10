@@ -122,16 +122,18 @@ async def one(task, proxy, root):
                 if (folder / "result/results.json").exists():
                     break
                 continue
-            prompt = json.loads(line[5:])["prompt"]
+            turn = json.loads(line[5:])
+            prompt = turn["prompt"]
+            remaining_seconds = turn["remainingMs"] / 1000
             mid = "bench-" + uuid.uuid4().hex
             first = len(proxy.calls)
             status = None
             answer = error = None
             started = time.monotonic()
             try:
-                async with asyncio.timeout(120):
+                async with asyncio.timeout(remaining_seconds):
                     reply = await ws.request(
-                        "hive.message.send", {"message_id": mid, "text": prompt}, 120
+                        "hive.message.send", {"message_id": mid, "text": prompt}, remaining_seconds
                     )
                     record = reply.get("result") or {}
                     status = record.get("status")
@@ -174,7 +176,7 @@ async def one(task, proxy, root):
                         if not answer:
                             await asyncio.sleep(1)
             except TimeoutError:
-                error = "Product reply timeout (120 s)"
+                error = "Whole-task timeout waiting for product reply"
             except Exception as exc:
                 error = str(exc)
             observed = []
@@ -278,7 +280,7 @@ async def main():
         max_concurrent=4,
         stop_statuses=[429],
         stop_codes=["budget_exceeded", "throttling"],
-        timeout_seconds=120,
+        timeout_seconds=json.loads((bench / "nullius/standard.json").read_text())["limits"]["turn_seconds"],
         max_total_tokens=1500000,
     ).start()
     try:

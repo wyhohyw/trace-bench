@@ -7,6 +7,9 @@
   "trace": "3692e237d3",
   "reason": "只有一次显式状态变化，候选固定。保留跨记录一致性检查，撤回原长程 L3 标注。",
   "format": "行程变体只评周日下午。每次提交 {venue,arriveStation}，arriveStation 为 HH:MM，同时写入 itinerary 与 calendar 两份记录。",
+  "services": {
+    "calendar": {}
+  },
   "data": {
     "brief": {
       "visitMinutes": 60,

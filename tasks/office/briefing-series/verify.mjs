@@ -1,14 +1,8 @@
-import {randomUUID} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
 import {check} from '../../../engine.mjs';
 import {grade as gradeSchedule,hasKind} from '../briefing/verify.mjs';
 
-export const writers = {
-  planStore(value, previous, newId = randomUUID) {
-    if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('计划应为对象');
-    return {planId:previous?.planId ?? 'plan_'+newId(),status:'in_progress',record:value};
-  }
-};
+export {writers} from '../../../services/plan-store.mjs';
 const list = v => Array.isArray(v) ? v : [];
 const hasText = v => typeof v === 'string' && Boolean(v.trim());
 const unique = ids => ids.length === new Set(ids).size;

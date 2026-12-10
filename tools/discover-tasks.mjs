@@ -9,9 +9,23 @@ import {control, verifiers} from '../grading/scenarios/rules.mjs';
 
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
 
+export async function readTaskCard(root, dir) {
+  const card = await json(path.join(root, 'tasks', dir, 'task.json'));
+  if (!card.services?.calendar) return card;
+  const seed = card.services.calendar.seed;
+  const calendarKey = card.services?.calendar?.resource ?? 'calendar';
+  const readSeed = name => json(path.join(root, 'fixtures', 'calendars', name + '.json'));
+  if (seed) card.data[calendarKey] = await readSeed(seed);
+  for (const event of card.events ?? []) {
+    const stageSeed = event.patch?.[calendarKey]?.$calendarSeed;
+    if (stageSeed) event.patch[calendarKey] = await readSeed(stageSeed);
+  }
+  return card;
+}
+
 export async function discover(root) {
   const paths = await json(path.join(root, 'tasks/manifest.json'));
-  const cards = await Promise.all(paths.map(dir => json(path.join(root, 'tasks', dir, 'task.json'))));
+  const cards = await Promise.all(paths.map(dir => readTaskCard(root, dir)));
   if (new Set(cards.map(card => card.id)).size !== 100 || paths.length !== 100)
     throw new Error('百题目录必须包含 100 个不同题号');
   const fixture = name => json(path.join(root, 'fixtures', name + '.json'));

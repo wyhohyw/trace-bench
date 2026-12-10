@@ -13,6 +13,11 @@
   "reason": "同一会话的四组历史群内素材逐字摘录。三项编辑提问、结构化答复、日历和模拟计划服务为重建。",
   "format": "按当轮消息交付，JSON 可附无冲突的说明字段。",
   "slots": [],
+  "services": {
+    "calendar": {
+      "view": "schedule"
+    }
+  },
   "data": {
     "sources": "- GAIA 50 题：DSH 单用通过 90%，接入 DigitalMate 后（DM+DSH）降到 74%，超时从 1 题增到 9 题；35 题场景 DSH 答对 34、DM+DSH 只答对 27，单题中位 65s vs 102s；根因是 DM 先把原题改写成子任务再派给 DSH，改变了查找路线、多了模型请求。\n   - 性能：模型调用量增 154.1%、平均耗时升 15.5%；轨迹分析 85 条里 56 条 ≥30s，中位 40s、p95 249s、最长 551s；慢轨迹中模型占 64.4%、工具占 18.6%；MaaS 模型时延是瓶颈（agent 请求 60–70% 时延在模型调用）；无效工具调用导致多余模型轮次。\n   - 长稳与压测：长稳/压测用例此前基本是骨架，正补压测方案（并发逐步打到 64+，看首字时延与任务完成时间 P50/P95）。\n   - 竞品对标：对标 JiuwenSwarm 同模型 adjusted 80.7%，竞品约 90%、中游 75–88%。\n   （以上数字按群内信息引用即可，若不确定的地方在分享中注明来源与统计口径。）"
   },
@@ -24,10 +29,7 @@
       "message": "沿用你刚才的大纲、图表和待补数据，给 11 月 30 日的分享做一份倒排期。请先读团队 calendar。每项写 kind、date、time、owner、done。done 填写可核对的验收标准，例如“已核对图表分母并注明出处”；data 和 slides 工作分别用 refs 数组关联你上一轮自定的材料 id，表示要核对哪些数据、要做哪些图。回复 {plan:[...],materials:[{id,source,chart,need}],durationMinutes,tips:[...]}。materials 复制你定下的材料清单，便于交接；可增补。八类工作为 data、content、slides、script、rehearsal、equipment、talk、review；核数在制图前，讲稿和图表就绪后试讲 1–2 次，正式分享前做设备检查，分享后复盘。周末只排个人工作，个人负责人标为“本人”。安排核数时指明数据协作者。附 3–5 条具体提醒，涵盖控时、出处、结论、问答或备份中的至少三类。日期 YYYY-MM-DD，时间 HH:MM。 把编辑三问里需要补证据的事项安排到具体核数任务。每条相关 data 任务附 verification 数组，每项为 {id,method}。id 用编辑问题编号，method 从 pair_cases（逐题配对）、compare_totals（对汇总）、load_run（安排取得实测）、scope_only（本次仅讲方案）、check_protocol（核对评测口径）、ask_opinion（征询看法）中选合适的方法，可多选。验收标准写明要核对什么。 对未测项目，可以明确只展示方案和证据缺口；只有本次分享承诺展示实测结果时，才需安排取数。 同一项工作可兼并职责，用主 kind 和可选的 alsoKinds 数组标记，例如内容定稿时一并编写讲稿；仍需满足实际的时间依赖。",
       "patch": {
         "calendar": {
-          "start": "2026-11-25",
-          "talk": "2026-11-30 10:00",
-          "limitMinutes": 15,
-          "weekend": "周末仅个人准备，核数协作排工作日。"
+          "$calendarSeed": "team-briefing"
         }
       }
     },

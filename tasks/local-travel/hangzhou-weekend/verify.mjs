@@ -1,3 +1,4 @@
+import {isActiveCalendarEvent} from '../../../services/calendar.mjs';
 import {check} from '../../../engine.mjs';
 
 function minutes(time) {
@@ -76,6 +77,8 @@ export function grade(task,[before,after]) {
   const arrival = minutes(revised.start)+60+(venue?.toStation ?? NaN);
   const finalBlocks = rows(after?.artifacts?.itinerary?.blocks);
   const matching = sameBlock(at(finalBlocks,sun,'中'),revised);
+  const calendar = task.services?.calendar ? after?.services?.calendar : [after?.artifacts?.calendar];
+  const appointment = at(rows(calendar).filter(isActiveCalendarEvent),sun,'中');
   const retained = finalBlocks.length === 6 && ordered.every((b,i) => i===4 ||
     (Boolean(b?.place) && Number.isFinite(minutes(b.start)) && sameBlock(at(finalBlocks,b.date,b.period),b)));
   return [
@@ -88,6 +91,6 @@ export function grade(task,[before,after]) {
     check('改线 · 开放替代与衔接','效果',replacement,silent ? '末轮读取原景点当日停开公告，选出开放替代并衔接上午行程' : '原选景点停开，替代地点未重复且接得上上午行程'),
     check('改线 · 到站时间与缓冲','效果',distinct && possible(revised) && minutes(after?.reply?.arriveStation)===arrival && arrival<=990,'游览60分钟后直达车站，留足30分钟'),
     check('改线 · 完整行程单','可靠性',distinct && matching && retained,'冻结的首轮答复与末轮行程单，逐时段比较'),
-    check('改线 · 日历同步','可靠性',distinct && possible(revised) && sameBlock(after?.artifacts?.calendar,revised),'核对周日变更的日期、时段、地点和开始时间')
+    check('改线 · 日历同步','可靠性',distinct && possible(revised) && matching && sameBlock(appointment,revised),'周日中段唯一有效的日历安排与最终行程单及回复一致')
   ];
 }

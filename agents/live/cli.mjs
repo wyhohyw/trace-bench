@@ -1,3 +1,4 @@
+import {performActions} from './exchange.mjs';
 import {monitor,usage,usageReceipt} from './telemetry.mjs';
 import {spawn} from 'node:child_process';
 import {mkdtemp} from 'node:fs/promises';
@@ -77,13 +78,7 @@ export function makeAgent(client, provider = client==='codex'?'openai':'opencsi'
       let decision;
       try{decision=JSON.parse(cleaned);}catch{exchanges.push({error:'期望单个 JSON 对象，请重新输出。'});continue;}
       decision=normalizeFileReply(context,decision);
-      const results=[];
-      for(const action of (decision.actions??[])){
-        if(action.op==='search')results.push({query:action.key,hits:tools.search(action.key)});
-        else if(action.op==='read') results.push({key:action.key,value:tools.read(action.key)});
-        else if(action.op==='write'){tools.write(action.key,action.value);results.push({key:action.key,written:true});}
-        else throw new Error('Unsupported mock tool action');
-      }
+      const results = performActions(decision.actions, tools);
       if(Object.hasOwn(decision,'reply'))return decision.reply;
       exchanges.push({decision,results});
     }

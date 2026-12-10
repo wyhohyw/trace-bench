@@ -11,6 +11,9 @@
     "itinerary",
     "calendar"
   ],
+  "services": {
+    "calendar": {}
+  },
   "data": {
     "weekend": {
       "dates": [

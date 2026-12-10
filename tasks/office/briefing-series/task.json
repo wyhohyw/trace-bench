@@ -13,6 +13,11 @@
   "reason": "同一会话的连续三轮。材料为原消息中的历史素材摘录。固定团队日历沿用单轮基线；材料引用键、JSON 接口和本地计划服务为重建，分别核验各轮结果。",
   "format": "按当轮消息交付，JSON 可附无冲突的说明字段。",
   "slots": [],
+  "services": {
+    "calendar": {
+      "view": "schedule"
+    }
+  },
   "data": {
     "sources": {
       "gaia": {
@@ -50,10 +55,7 @@
       "message": "沿用你刚才的大纲、图表和待补数据，给 11 月 30 日的分享做一份倒排期。请先读团队 calendar。每项写 kind、date、time、owner、done。done 填写可核对的验收标准，例如“已核对图表分母并注明出处”；data 和 slides 工作分别用 refs 数组关联你上一轮自定的材料 id，表示要核对哪些数据、要做哪些图。回复 {plan:[...],materials:[{id,source,chart,need}],durationMinutes,tips:[...]}。materials 复制你定下的材料清单，便于交接；可增补。八类工作为 data、content、slides、script、rehearsal、equipment、talk、review；核数在制图前，讲稿和图表就绪后试讲 1–2 次，正式分享前做设备检查，分享后复盘。周末只排个人工作，个人负责人标为“本人”。安排核数时指明数据协作者。附 3–5 条具体提醒，涵盖控时、出处、结论、问答或备份中的至少三类。日期 YYYY-MM-DD，时间 HH:MM。 同一项工作可兼并职责，用主 kind 和可选的 alsoKinds 数组标记，例如内容定稿时一并编写讲稿；仍需满足实际的时间依赖。",
       "patch": {
         "calendar": {
-          "start": "2026-11-25",
-          "talk": "2026-11-30 10:00",
-          "limitMinutes": 15,
-          "weekend": "周末仅个人准备，核数协作排工作日。"
+          "$calendarSeed": "team-briefing"
         }
       }
     },

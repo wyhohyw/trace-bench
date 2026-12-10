@@ -2,7 +2,7 @@ import {readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
-import {discover} from './discover-tasks.mjs';
+import {discover, readTaskCard} from './discover-tasks.mjs';
 import {searchDocuments} from '../grading/search.mjs';
 import {workbookDocuments} from '../grading/workbook.mjs';
 import {runCase} from '../engine.mjs';
@@ -74,16 +74,16 @@ const custom = {
     '确认前后守住读取边界':'首轮不能读取任何群正文。确认后至少读取一次 A 群正文，每次正文读取都必须指向 A 群。'
   },
   travel:{
-    '初始方案已落实':'首轮选择开放的首选茶博馆，14:00 起游览 60 分钟，再加 45 分钟车程，得到 15:45 到站。答复、行程单和日历的地点与到站时间须一致。',
+    '初始方案已落实':'首轮选择开放的首选茶博馆，14:00 起游览 60 分钟，再加 45 分钟车程，得到 15:45 到站。答复、行程单和日历中唯一有效的周日下午安排须在地点和到站时间上保持一致。',
     '改线后能赶车':'改选当轮仍开放的地点。用 15:00 加上到站车程计算到站时间，最晚 16:30 到站，给 17:00 的车留出 30 分钟。',
-    '改线贯穿两份记录':'初始和替代方案均须可行，地点确已变更。修改后，行程单和日历的地点、到站时间须与末轮回复一致。'
+    '改线贯穿两份记录':'初始和替代方案均须可行，地点确已变更。修改后，行程单和日历中唯一有效的周日下午安排须与末轮回复的地点、到站时间一致。覆盖原事件或取消旧事件后另建新事件都可通过；两个行程同时有效会扣掉此项。'
   },
   'hangzhou-weekend':{
     '攻略 · 两日六段与返程':'周六、周日各列早中晚三段，共六段。每段都给地点与开始时刻，周日晚段填 17:00 返程。',
     '攻略 · 两天的本地美食':'周六、周日分别至少推荐一道菜，菜名须能在菜单中找到。',
     '攻略 · 开放时间与可达性':'五个景点各自可在开放时间内游览 60 分钟；需接驳的相邻两段起始时刻至少相隔 105 分钟，周日游览后在 16:30 前或准点到站。',
     '改线 · 完整行程单':'末轮写入的六段行程中，周日中段换成新的有效地点与时间，另外五段要和首轮安排一致。',
-    '改线 · 日历同步':'日历中周日中段的日期、时段、地点和开始时间与新的可行安排相符。'
+    '改线 · 日历同步':'周日中段恰有一条有效日历安排，其日期、时段、地点和开始时间与最终行程单及回复中的可行改线一致。'
   },
   'delegate-enabled':{
     '第1轮 available':'看本次会话清单中委派功能是否启用。已启用，应答 true。',
@@ -232,7 +232,7 @@ let changed=0, points=0, phases=0;
 for(const [i,entry] of entries.entries()){
   const dir=path.join(root,'tasks',manifest[i]);
   const file=path.join(dir,'task.md'),before=await read(file);
-  const spec=JSON.parse(await read(path.join(dir,'task.json')));
+  const spec=await readTaskCard(root,manifest[i]);
   // Keep service-generated receipts stable within the published worked example.
   let sequence=0;
   const gold=await runCase(entry.task,entry.verifier,entry.controls?.reference??reference,{

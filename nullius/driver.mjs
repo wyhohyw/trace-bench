@@ -1,4 +1,4 @@
-import {randomUUID} from 'node:crypto';
+import {createHash} from 'node:crypto';
 import {createInterface} from 'node:readline';
 import {fileURLToPath} from 'node:url';
 import {discover} from '../tools/discover-tasks.mjs';
@@ -10,16 +10,16 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const entries = await discover(root);
 const byId = new Map(entries.map(e => [e.task.id, e]));
 // Rebuild private fixture state from ACP replies. The agent only receives the next public prompt.
-const idsByTrial = new Map();
-// A generated service receipt must remain identical when the same ACP transcript is replayed.
+// Use the same UUID-shaped receipt when setup, turn and score use different processes.
 function runtime(req) {
-  const key = JSON.stringify([req.dir, req.unit]);
-  if (!idsByTrial.has(key)) idsByTrial.set(key, []);
-  const ids = idsByTrial.get(key);
   let index = 0;
   return {newId() {
-    if (index === ids.length) ids.push(randomUUID());
-    return ids[index++];
+    const key = JSON.stringify(['trace-bench.receipt.v1', req.dir, req.unit, index++]);
+    const bytes = createHash('sha256').update(key).digest().subarray(0, 16);
+    bytes[6] = (bytes[6] & 0x0f) | 0x80;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = bytes.toString('hex');
+    return [hex.slice(0,8), hex.slice(8,12), hex.slice(12,16), hex.slice(16,20), hex.slice(20)].join('-');
   }};
 }
 async function replay(entry, answers, final, services) {
@@ -59,7 +59,10 @@ async function handle(req) {
   if (req.op === 'turn') return result.done ? {done:true} : {message:result.message};
   if (req.op !== 'score') throw Error('Unknown driver op '+req.op);
   const r=result.result;
-  return {reward:r.score, passed:r.success, detail:{checks:r.checks,stages:r.stages.map(({message,actions,reply,error})=>({message,actions,reply,error})),taskError:r.error??null}};
+  const stages = r.stages.map(({message, actions, reply, error, services}) => ({
+    message, actions, reply, error, ...(services && {services})
+  }));
+  return {reward:r.score, passed:r.success, detail:{checks:r.checks, stages, taskError:r.error??null}};
 }
 for await (const line of createInterface({input:process.stdin})) {
   try { console.log(JSON.stringify(await handle(JSON.parse(line)))); }

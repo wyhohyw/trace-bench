@@ -82,6 +82,7 @@ export function loadExpansion(card){
   }
   const task={id:card.id,title:card.title,domain:card.domain,level:card.level,family:card.family,
     trace:card.trace,reason:card.reason,sourceTraces:card.sourceTraces,data,slots:[...slots],
+    ...(card.services ? {services:card.services} : {}),
     ...(searchable?{documents:docs}:{}),
     format:'采用当前阶段给出的字段。列表次序自由；题面要求排序时用记录中的顺序字段表达。查询以题内冻结资料为准。'+
       (searchable?'可搜索“资料”浏览馆藏，也可按标题检索；打开文档获取正文。':''),
