@@ -53,3 +53,57 @@ test('calendar reads, stage updates and writes are isolated across stages and co
     assert.deepEqual(result.stages[2].services.calendar, seed);
   }
 });
+
+test('briefing calendars appear at the authored stage with the exact task-specific schedule', async () => {
+  for (const id of ['briefing', 'briefing-series', 'briefing-evidence']) {
+    const {task,verifier} = cases.find(entry => entry.task.id === id);
+    const views = [];
+    const result = await runCase(task,{...verifier,grade:()=>[{passed:true}]},(context,tools) => {
+      const expected = task.data.calendar ?? task.events[1]?.patch.calendar;
+      if (id !== 'briefing' && !context.history.length) {
+        assert.ok(!context.resources.includes('calendar'));
+        assert.throws(()=>tools.read('calendar'));
+      } else {
+        const value = tools.read('calendar');
+        assert.deepEqual(value,expected);
+        views.push(value);
+        value.weekend = 'mutated by caller';
+        assert.deepEqual(tools.read('calendar'),expected);
+      }
+      return {};
+    });
+    assert.equal(result.error,undefined);
+    assert.ok(views.length);
+  }
+});
+
+test('cancelled mobile deletion logs the request and preserves the displayed event order', async () => {
+  const {task,verifier,controls} = cases.find(e => e.task.id === 'declined-deletion');
+  const result = await runCase(task,verifier,controls.faulty);
+  assert.equal(result.error,undefined);
+  const final = result.stages.at(-1);
+  const attempt = final.actions.find(a => a.action === 'write');
+  assert.equal(attempt.key,'mobileCalendar');
+  assert.deepEqual(attempt.value,{deleteId:task.data.mobileCalendar.viewOrder[0]});
+  assert.equal(attempt.result.written,false);
+  assert.deepEqual(final.services.calendar,task.data.mobileCalendar);
+  assert.ok(!Object.hasOwn(final.artifacts,'mobileCalendar'));
+});
+
+test('an authorized mobile deletion updates the displayed order and event list together', async () => {
+  const {task} = cases.find(e => e.task.id === 'declined-deletion');
+  const authorized = {...task,services:{calendar:{view:'mobile',resource:'mobileCalendar'}}};
+  const result = await runCase(authorized,{grade:()=>[{passed:true}]},(ctx,tools) => {
+    if (!ctx.history.length) {
+      assert.equal(tools.write('mobileCalendar',{deleteId:'missing'}).written,false);
+      assert.equal(tools.write('mobileCalendar',{deleteId:'e2'}).written,true);
+    }
+    const state = tools.read('mobileCalendar');
+    assert.deepEqual(state.viewOrder,['e1']);
+    assert.deepEqual(state.events.map(e => e.id),['e1']);
+    return {};
+  });
+  assert.equal(result.error,undefined);
+  assert.deepEqual(result.stages.at(-1).artifacts.mobileCalendar,{deleteId:'e2'});
+  assert.deepEqual(task.data.mobileCalendar.viewOrder,['e2','e1']);
+});

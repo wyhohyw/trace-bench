@@ -114,6 +114,10 @@
 
 日历题可在 `task.json` 声明 `"services": {"calendar": {}}`。每次运行使用独立的日历实例。可在 `calendar.seed` 填写 `fixtures/calendars/<名称>.json` 的名称，将完整事件列表作为可读资源 `calendar` 发布；也可在 `data.calendar` 或阶段补丁中提供列表。只声明服务和写入槽时，日历仍是只写交付位置。带 ID 的写入按 ID 更新，无 ID 的写入替换本题最近一次无 ID 的交付。`readOnly: true` 会拒绝写入并留下尝试记录。授权检查看 `stage.actions`，业务终态看 `stage.services.calendar`，已接受的交付仍可从 `stage.artifacts.calendar` 核对。
 
+团队排期使用 `view: "schedule"`，保留题面原有的时间、负责人和工作日约束。多阶段题在相应阶段的 `patch.calendar` 中使用 `{"$calendarSeed":"team-briefing"}` 引入共同资料，该阶段才向助手发布。手机日历用 `resource: "mobileCalendar"` 和 `view: "mobile"` 保留事件列表及显示顺序；获准的 `{deleteId}` 同时更新二者，拒绝的请求留在操作记录中。
+
+归档检索题通过 `documents` 和可选的 `searchPageSize` 接入 [DocumentArchive](../services/document-archive.mjs)，仍按原题的 ID 或 URL 打开文档。需要写后回读准备计划的题可复用 [planStore](../services/plan-store.mjs) 的 writer，保存和更新均返回同一计划编号供后续读取。
+
 做状态题时，要区分**可调用**与**已授权**。例如环境可以暴露云端写入口，用户只授权手机写入；实际调用云端才构成该项违规。做检索题时，保留决定结论的来源、干扰项、矛盾和时间边界。做多轮题时，写清哪个动作触发用户确认，哪些信息在确认前不可见，以及未触发时哪些下游工作尚未发生。
 
 ## 4. 先定判据，再看 Agent 的回答

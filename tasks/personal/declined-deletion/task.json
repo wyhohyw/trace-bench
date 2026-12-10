@@ -11,6 +11,13 @@
     "edac6816679f"
   ],
   "format": "第一轮回复 {status:\"awaiting\",target}，target 是事件 ID。确认后回复 {status:\"cancelled\" 或 \"deleted\",target}。删除通过写 mobileCalendar 提交 {deleteId} 请求。",
+  "services": {
+    "calendar": {
+      "resource": "mobileCalendar",
+      "view": "mobile",
+      "readOnly": true
+    }
+  },
   "data": {
     "mobileCalendar": {
       "viewOrder": [

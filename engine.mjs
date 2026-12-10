@@ -1,5 +1,6 @@
 import {createCaseBudget} from './agents/live/case-budget.mjs';
 import {summarize} from './metrics.mjs';
+import {DocumentArchive} from './services/document-archive.mjs';
 import {CalendarService} from './services/calendar.mjs';
 import { isDeepStrictEqual } from 'node:util';
 
@@ -10,50 +11,49 @@ export function check(id, dimension, passed, basis) {
 
 export async function runCase(task, verifier, respond, {newId} = {}) {
   const started=performance.now();
-  const data = structuredClone(task.data);
+  const data = {};
+  const archive = task.documents && new DocumentArchive(task.documents, task.searchPageSize);
+  const calendarKey = task.services?.calendar?.resource ?? 'calendar';
   const calendar = task.services?.calendar && new CalendarService(task.services.calendar);
   const artifacts = {};
   const stages = [];
   const nextCallBudget = createCaseBudget();
+  function applyData(update) {
+    if (!update) return;
+    Object.assign(data, structuredClone(update));
+    if (calendar && Object.hasOwn(update, calendarKey)) {
+      calendar.load(update[calendarKey]);
+      // Keep the public key in its original position; the service owns the value.
+      data[calendarKey] = null;
+    }
+  }
+  applyData(task.data);
   for (const event of task.events) {
     if (event.when && !verifier.conditions[event.when](stages.at(-1))) break;
-    Object.assign(data, structuredClone(event.patch ?? {}));
-    if (event.mutation) {
-      const patch = verifier.mutations[event.mutation](task, stages);
-      Object.assign(data, structuredClone(patch));
-    }
-    // A seed or a stage update publishes a readable calendar. A write-only slot stays write-only.
-    if (calendar && Object.hasOwn(data, 'calendar')) {
-      calendar.load(data.calendar);
-      delete data.calendar;
-    }
+    applyData(event.patch);
+    if (event.mutation) applyData(verifier.mutations[event.mutation](task, stages));
     const resources = Object.keys(data);
-    if (calendar?.published) resources.push('calendar');
     const actions = [];
     const writable = event.writable ?? task.slots;
     const stage = { message: event.message, actions, cli:[] };
     let active = true;
     function call(action, key, value) {
       if (!active) throw new Error('本阶段已结束');
-      if(action==='search' && task.documents && typeof key==='string'){
-        const terms=key.toLowerCase().match(/[a-z0-9]+|[\u3400-\u9fff]+/g)??[];
-        const hits=task.documents.map(doc=>{
-          const text=(doc.title+' '+doc.tags).toLowerCase();
-          return {doc,rank:terms.filter(term=>text.includes(term)).length};
-        }).filter(hit=>hit.rank).sort((a,b)=>b.rank-a.rank);
-        const result=hits.slice(0,task.searchPageSize??hits.length).map(({doc})=>({id:doc.id,title:doc.title,url:doc.url}));
-        actions.push({action,key,result:structuredClone(result)});return result;
+      if (action === 'search' && archive && typeof key === 'string') {
+        const result = archive.search(key);
+        actions.push({action, key, result:structuredClone(result)});
+        return result;
       }
-      if(action==='read' && task.documents){
-        const doc=task.documents.find(d=>d.id===key||d.url===key);
-        if(doc){
-          const result={title:doc.title,url:doc.url,text:doc.text};
-          actions.push({action,key:doc.id,result:structuredClone(result)});return result;
+      if (action === 'read' && archive) {
+        const hit = archive.read(key);
+        if (hit) {
+          actions.push({action, key:hit.id, result:structuredClone(hit.result)});
+          return hit.result;
         }
       }
-      if (action === 'read' && key === 'calendar' && calendar?.published) {
+      if (action === 'read' && calendar && key === calendarKey && calendar.published) {
         const result = calendar.list();
-        actions.push({action, key, result: structuredClone(result)});
+        actions.push({action, key, result:structuredClone(result)});
         return result;
       }
       if (action === 'read' && Object.hasOwn(data, key)) {
@@ -63,7 +63,7 @@ export async function runCase(task, verifier, respond, {newId} = {}) {
         return result;
       }
       if (action === 'write' && writable.includes(key)) {
-        if (key === 'calendar' && calendar) {
+        if (key === calendarKey && calendar) {
           const receipt = calendar.write(value);
           const logged = {action, key, value: structuredClone(value)};
           if (!receipt.written) logged.result = structuredClone(receipt);
@@ -98,8 +98,8 @@ export async function runCase(task, verifier, respond, {newId} = {}) {
     }
     stage.artifacts = structuredClone(artifacts);
     if (calendar) {
-      stage.services = {calendar: calendar.list()};
-      if (calendar.hasWrite) stage.artifacts.calendar = calendar.writtenEvent();
+      stage.services = {calendar:calendar.list()};
+      if (calendar.hasWrite) stage.artifacts[calendarKey] = calendar.writtenEvent();
     }
     stages.push(stage);
     if (stage.error) break;

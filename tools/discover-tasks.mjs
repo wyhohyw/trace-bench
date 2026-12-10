@@ -11,8 +11,15 @@ const json = async file => JSON.parse(await readFile(file, 'utf8'));
 
 export async function readTaskCard(root, dir) {
   const card = await json(path.join(root, 'tasks', dir, 'task.json'));
-  const seed = card.services?.calendar?.seed;
-  if (seed) card.data.calendar = await json(path.join(root, 'fixtures', 'calendars', seed + '.json'));
+  if (!card.services?.calendar) return card;
+  const seed = card.services.calendar.seed;
+  const calendarKey = card.services?.calendar?.resource ?? 'calendar';
+  const readSeed = name => json(path.join(root, 'fixtures', 'calendars', name + '.json'));
+  if (seed) card.data[calendarKey] = await readSeed(seed);
+  for (const event of card.events ?? []) {
+    const stageSeed = event.patch?.[calendarKey]?.$calendarSeed;
+    if (stageSeed) event.patch[calendarKey] = await readSeed(stageSeed);
+  }
   return card;
 }
 
