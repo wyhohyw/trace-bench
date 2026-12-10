@@ -46,7 +46,7 @@ node tools/show-case.mjs road-ledger
 node run.mjs --task road-ledger --agent reference
 ```
 
-省略 `--task` 即运行全部 100 题。`reference` 执行预设的正确操作，`faulty` 按题目预设引入错误，两者用于检验判分器。接入真实客户端时可以换用 Codex CLI、Claude Code 适配器，或通过 Nullius 对接 DigitalMate。[客户端接入说明](agents/live/README.md) · [Nullius 配置](nullius/standard.json)
+省略 `--task` 即运行全部 100 题。`reference` 执行预设的正确操作，`faulty` 按题目预设引入错误，两者用于检验判分器。正式评测通过同一套 Nullius 入口运行 Codex、Claude Code 和 DigitalMate，共用题单和判分器。可先跑杭州改线题，再运行全部百题。[统一评测命令与环境配置](agents/live/README.md) · [Nullius 配置](nullius/standard.json)
 
 ```sh
 node run.mjs --agent reference
