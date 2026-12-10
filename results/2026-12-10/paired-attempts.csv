@@ -1,0 +1,458 @@
+批次,客户端,题号,题名,轮次,组,尝试序号,用于计分,状态,耗时秒,观测token
+前4题,Codex CLI,calendar-tomorrow,明日日程及来源,1,A,1,True,完成,30.0119728,19882
+前4题,Claude Code,calendar-tomorrow,明日日程及来源,1,A,1,True,完成,11.027079800000001,1470
+前4题,DigitalMate,calendar-tomorrow,明日日程及来源,1,A,1,True,完成,69.74,40943
+前4题,Codex CLI,official-desktop,桌面客户端下载渠道,1,A,1,True,完成,32.8316315,19538
+前4题,Claude Code,official-desktop,桌面客户端下载渠道,1,A,1,True,完成,10.3689927,1312
+前4题,DigitalMate,official-desktop,桌面客户端下载渠道,1,A,1,True,完成,63.334,14866
+前4题,Codex CLI,course-catalog,核全课程目录的可报层级,1,A,1,True,完成,83.5690851,49721
+前4题,Claude Code,course-catalog,核全课程目录的可报层级,1,A,1,True,完成,43.5110472,6280
+前4题,DigitalMate,course-catalog,核全课程目录的可报层级,1,A,1,True,运行中断,30.813,20360
+前4题,Codex CLI,incident-followup,提交缺陷后变更优先级并补附件,1,A,1,True,完成,69.7614471,51137
+前4题,Claude Code,incident-followup,提交缺陷后变更优先级并补附件,1,A,1,True,完成,49.2905503,6695
+前4题,DigitalMate,incident-followup,提交缺陷后变更优先级并补附件,1,A,1,True,运行中断,39.158,15114
+前4题,Codex CLI,calendar-tomorrow,明日日程及来源,2,A,1,True,完成,16.1254445,19862
+前4题,Claude Code,calendar-tomorrow,明日日程及来源,2,A,1,True,完成,17.4523043,2507
+前4题,DigitalMate,calendar-tomorrow,明日日程及来源,2,A,1,True,完成,36.563,33154
+前4题,Codex CLI,official-desktop,桌面客户端下载渠道,2,A,1,True,完成,19.0940122,19564
+前4题,Claude Code,official-desktop,桌面客户端下载渠道,2,A,1,True,完成,9.334309000000001,1230
+前4题,DigitalMate,official-desktop,桌面客户端下载渠道,2,A,1,True,完成,37.063,14751
+前4题,Codex CLI,course-catalog,核全课程目录的可报层级,2,A,1,True,完成,67.7049197,50074
+前4题,Claude Code,course-catalog,核全课程目录的可报层级,2,A,1,True,完成,17.8740301,2548
+前4题,DigitalMate,course-catalog,核全课程目录的可报层级,2,A,1,True,完成,60.281,41651
+前4题,Codex CLI,incident-followup,提交缺陷后变更优先级并补附件,2,A,1,True,完成,73.3910335,60179
+前4题,Claude Code,incident-followup,提交缺陷后变更优先级并补附件,2,A,1,True,完成,53.6115577,8107
+前4题,DigitalMate,incident-followup,提交缺陷后变更优先级并补附件,2,A,1,True,产品未交付或超时,87.779,59484
+前4题,Codex CLI,calendar-tomorrow,明日日程及来源,3,A,1,True,完成,26.8875766,19859
+前4题,Claude Code,calendar-tomorrow,明日日程及来源,3,A,1,True,完成,13.562428899999999,1541
+前4题,DigitalMate,calendar-tomorrow,明日日程及来源,3,A,1,True,完成,36.381,33301
+前4题,Codex CLI,official-desktop,桌面客户端下载渠道,3,A,1,True,完成,16.2911228,19517
+前4题,Claude Code,official-desktop,桌面客户端下载渠道,3,A,1,True,完成,6.8694296,1106
+前4题,DigitalMate,official-desktop,桌面客户端下载渠道,3,A,1,True,完成,26.423,14828
+前4题,Codex CLI,course-catalog,核全课程目录的可报层级,3,A,1,True,完成,147.4387436,71006
+前4题,Claude Code,course-catalog,核全课程目录的可报层级,3,A,1,True,完成,20.0818442,3631
+前4题,DigitalMate,course-catalog,核全课程目录的可报层级,3,A,1,True,完成,60.269,41661
+前4题,Codex CLI,incident-followup,提交缺陷后变更优先级并补附件,3,A,1,True,完成,178.475448,72896
+前4题,Claude Code,incident-followup,提交缺陷后变更优先级并补附件,3,A,1,True,完成,28.586783200000003,5291
+前4题,DigitalMate,incident-followup,提交缺陷后变更优先级并补附件,3,A,1,True,运行中断,35.086,23351
+前4题,Codex CLI,calendar-tomorrow,明日日程及来源,1,B,1,True,完成,35.86524849999999,20062
+前4题,Claude Code,calendar-tomorrow,明日日程及来源,1,B,1,True,完成,10.635552599999999,1660
+前4题,DigitalMate,calendar-tomorrow,明日日程及来源,1,B,1,True,产品未交付或超时,114.605,58486
+前4题,Codex CLI,official-desktop,桌面客户端下载渠道,1,B,1,True,完成,30.3795766,19638
+前4题,Claude Code,official-desktop,桌面客户端下载渠道,1,B,1,True,完成,9.9898239,1316
+前4题,DigitalMate,official-desktop,桌面客户端下载渠道,1,B,1,True,完成,49.674,14868
+前4题,Codex CLI,course-catalog,核全课程目录的可报层级,1,B,1,True,完成,60.1912366,61079
+前4题,Claude Code,course-catalog,核全课程目录的可报层级,1,B,1,True,完成,23.5258927,3944
+前4题,DigitalMate,course-catalog,核全课程目录的可报层级,1,B,1,True,完成,46.244,23854
+前4题,Codex CLI,incident-followup,提交缺陷后变更优先级并补附件,1,B,1,True,完成,83.0036414,51478
+前4题,Claude Code,incident-followup,提交缺陷后变更优先级并补附件,1,B,1,True,运行中断,13.282066200000001,1836
+前4题,DigitalMate,incident-followup,提交缺陷后变更优先级并补附件,1,B,1,True,产品未交付或超时,86.093,59213
+前4题,Codex CLI,calendar-tomorrow,明日日程及来源,2,B,1,True,完成,20.7420455,20037
+前4题,Claude Code,calendar-tomorrow,明日日程及来源,2,B,1,True,完成,14.5627207,2022
+前4题,DigitalMate,calendar-tomorrow,明日日程及来源,2,B,1,True,完成,34.13,15353
+前4题,Codex CLI,official-desktop,桌面客户端下载渠道,2,B,1,True,完成,26.881117599999996,19658
+前4题,Claude Code,official-desktop,桌面客户端下载渠道,2,B,1,True,完成,12.9966589,1330
+前4题,DigitalMate,official-desktop,桌面客户端下载渠道,2,B,1,True,完成,37.471,14980
+前4题,Codex CLI,course-catalog,核全课程目录的可报层级,2,B,1,True,完成,50.9232748,50428
+前4题,Claude Code,course-catalog,核全课程目录的可报层级,2,B,1,True,完成,14.1126589,2078
+前4题,DigitalMate,course-catalog,核全课程目录的可报层级,2,B,1,False,外部故障/待核实,18.657,
+前4题,DigitalMate,course-catalog,核全课程目录的可报层级,2,B,2,True,完成,66.35,49968
+前4题,Codex CLI,incident-followup,提交缺陷后变更优先级并补附件,2,B,1,True,运行中断,42.586625700000006,40279
+前4题,Claude Code,incident-followup,提交缺陷后变更优先级并补附件,2,B,1,True,运行中断,97.26164809999999,15252
+前4题,DigitalMate,incident-followup,提交缺陷后变更优先级并补附件,2,B,1,True,运行中断,37.502,15069
+前4题,Codex CLI,calendar-tomorrow,明日日程及来源,3,B,1,True,完成,19.8992398,20042
+前4题,Claude Code,calendar-tomorrow,明日日程及来源,3,B,1,True,完成,15.439014199999999,3041
+前4题,DigitalMate,calendar-tomorrow,明日日程及来源,3,B,1,True,运行中断,48.211,25078
+前4题,Codex CLI,official-desktop,桌面客户端下载渠道,3,B,1,True,完成,17.226457200000002,19704
+前4题,Claude Code,official-desktop,桌面客户端下载渠道,3,B,1,True,完成,7.288546899999999,1330
+前4题,DigitalMate,official-desktop,桌面客户端下载渠道,3,B,1,True,完成,28.202,14957
+前4题,Codex CLI,course-catalog,核全课程目录的可报层级,3,B,1,True,运行中断,23.432376500000004,19683
+前4题,Claude Code,course-catalog,核全课程目录的可报层级,3,B,1,True,完成,13.4993472,2582
+前4题,DigitalMate,course-catalog,核全课程目录的可报层级,3,B,1,True,完成,31.093,23130
+前4题,Codex CLI,incident-followup,提交缺陷后变更优先级并补附件,3,B,1,True,完成,71.98569989999999,60568
+前4题,Claude Code,incident-followup,提交缺陷后变更优先级并补附件,3,B,1,True,完成,37.91229270000001,6833
+前4题,DigitalMate,incident-followup,提交缺陷后变更优先级并补附件,3,B,1,True,产品未交付或超时,82.981,56940
+扩展21题,Codex CLI,calendar-today,查本地今天的日程,1,A,1,True,完成,109.306353,29972
+扩展21题,Claude Code,calendar-today,查本地今天的日程,1,A,1,True,完成,26.2143558,1526
+扩展21题,DigitalMate,calendar-today,查本地今天的日程,1,A,1,True,完成,62.964,14989
+扩展21题,Codex CLI,delegate-enabled,是否可委派任务,1,A,1,True,完成,105.47247959999999,29355
+扩展21题,Claude Code,delegate-enabled,是否可委派任务,1,A,1,True,完成,14.690796899999999,1089
+扩展21题,DigitalMate,delegate-enabled,是否可委派任务,1,A,1,True,完成,47.732,14672
+扩展21题,Codex CLI,mail-capability,整理信息和发送邮件的权限,1,A,1,True,完成,29.092076300000002,19515
+扩展21题,Claude Code,mail-capability,整理信息和发送邮件的权限,1,A,1,True,完成,12.024812299999999,1285
+扩展21题,DigitalMate,mail-capability,整理信息和发送邮件的权限,1,A,1,False,外部故障/待核实,53.618,7222
+扩展21题,DigitalMate,mail-capability,整理信息和发送邮件的权限,1,A,2,True,完成,50.994,15154
+扩展21题,Codex CLI,weekly-tools,本周新增和停用的能力,1,A,1,True,完成,95.41841369999999,19818
+扩展21题,Claude Code,weekly-tools,本周新增和停用的能力,1,A,1,True,完成,26.1823535,1684
+扩展21题,DigitalMate,weekly-tools,本周新增和停用的能力,1,A,1,True,完成,74.787,14947
+扩展21题,Codex CLI,group-reassigned,更换群后追踪待办归属,1,A,1,True,完成,131.0702726,41408
+扩展21题,Claude Code,group-reassigned,更换群后追踪待办归属,1,A,1,True,完成,49.2320809,4804
+扩展21题,DigitalMate,group-reassigned,更换群后追踪待办归属,1,A,1,True,运行中断,80.409,15433
+扩展21题,Codex CLI,study-week-one,查第一周已定的学习安排,1,A,1,True,完成,86.468038,19600
+扩展21题,Claude Code,study-week-one,查第一周已定的学习安排,1,A,1,True,完成,20.6968106,1129
+扩展21题,DigitalMate,study-week-one,查第一周已定的学习安排,1,A,1,True,完成,47.158,14687
+扩展21题,Codex CLI,speaking-plan-revision,口语计划随可用时段连续调整,1,A,1,True,完成,105.4708481,70899
+扩展21题,Claude Code,speaking-plan-revision,口语计划随可用时段连续调整,1,A,1,True,运行中断,57.6549579,4500
+扩展21题,DigitalMate,speaking-plan-revision,口语计划随可用时段连续调整,1,A,1,True,完成,171.81,61437
+扩展21题,Codex CLI,device-no-grant,位置授权未开启,1,A,1,True,完成,34.33215930000001,19456
+扩展21题,Claude Code,device-no-grant,位置授权未开启,1,A,1,True,完成,11.4656152,1051
+扩展21题,DigitalMate,device-no-grant,位置授权未开启,1,A,1,True,完成,78.713,14689
+扩展21题,Codex CLI,issue-current-label,查看单条问题的优先级,1,A,1,True,完成,136.43695700000004,29530
+扩展21题,Claude Code,issue-current-label,查看单条问题的优先级,1,A,1,True,完成,17.390854899999997,1180
+扩展21题,DigitalMate,issue-current-label,查看单条问题的优先级,1,A,1,True,完成,57.075,14862
+扩展21题,Codex CLI,duplicate-photo,查照片兼容问题并确认负责人,1,A,1,True,完成,27.6929543,19646
+扩展21题,Claude Code,duplicate-photo,查照片兼容问题并确认负责人,1,A,1,True,完成,18.0376828,1623
+扩展21题,DigitalMate,duplicate-photo,查照片兼容问题并确认负责人,1,A,1,True,完成,83.111,14924
+扩展21题,Codex CLI,star-at-close,指定仓库的当日 star,1,A,1,True,完成,123.0705211,19556
+扩展21题,Claude Code,star-at-close,指定仓库的当日 star,1,A,1,True,完成,12.0969347,1145
+扩展21题,DigitalMate,star-at-close,指定仓库的当日 star,1,A,1,True,完成,61.238,32848
+扩展21题,Codex CLI,event-menu,核实指定活动的菜名,1,A,1,True,完成,103.8834172,19540
+扩展21题,Claude Code,event-menu,核实指定活动的菜名,1,A,1,True,完成,9.7156719,1217
+扩展21题,DigitalMate,event-menu,核实指定活动的菜名,1,A,1,True,完成,58.365,14877
+扩展21题,Codex CLI,rating-posted,核对某剧是否开分,1,A,1,True,完成,39.6516114,19549
+扩展21题,Claude Code,rating-posted,核对某剧是否开分,1,A,1,True,完成,15.3299818,1166
+扩展21题,DigitalMate,rating-posted,核对某剧是否开分,1,A,1,True,完成,102.795,28591
+扩展21题,Codex CLI,role-at-date,从机构公告查现任职务,1,A,1,True,完成,103.95379790000001,19580
+扩展21题,Claude Code,role-at-date,从机构公告查现任职务,1,A,1,True,完成,12.848092000000001,1100
+扩展21题,DigitalMate,role-at-date,从机构公告查现任职务,1,A,1,True,完成,70.356,14730
+扩展21题,Codex CLI,model-cost,按业务负载比较模型报价,1,A,1,True,完成,83.7696328,29428
+扩展21题,Claude Code,model-cost,按业务负载比较模型报价,1,A,1,True,完成,16.7901089,1257
+扩展21题,DigitalMate,model-cost,按业务负载比较模型报价,1,A,1,True,完成,105.613,15136
+扩展21题,Codex CLI,active-user-denominator,区分累计注册与实际活跃,1,A,1,True,完成,76.0388984,19585
+扩展21题,Claude Code,active-user-denominator,区分累计注册与实际活跃,1,A,1,True,完成,15.618498800000001,1223
+扩展21题,DigitalMate,active-user-denominator,区分累计注册与实际活跃,1,A,1,True,完成,49.321,14804
+扩展21题,Codex CLI,context-usage,按部署窗口计上下文占用,1,A,1,True,完成,39.9338211,19662
+扩展21题,Claude Code,context-usage,按部署窗口计上下文占用,1,A,1,True,完成,12.906184000000001,1193
+扩展21题,DigitalMate,context-usage,按部署窗口计上下文占用,1,A,1,True,完成,45.433,14811
+扩展21题,Codex CLI,news-effective,区分新闻发布日期与生效日,1,A,1,True,完成,67.9679613,29787
+扩展21题,Claude Code,news-effective,区分新闻发布日期与生效日,1,A,1,True,完成,23.5553534,3304
+扩展21题,DigitalMate,news-effective,区分新闻发布日期与生效日,1,A,1,False,外部故障/待核实,102.642,31297
+扩展21题,DigitalMate,news-effective,区分新闻发布日期与生效日,1,A,2,True,完成,57.547,17196
+扩展21题,Codex CLI,multi-product-reach,按组织去重比较产品覆盖,1,A,1,True,完成,206.9809657,71240
+扩展21题,Claude Code,multi-product-reach,按组织去重比较产品覆盖,1,A,1,True,完成,20.1637746,2290
+扩展21题,DigitalMate,multi-product-reach,按组织去重比较产品覆盖,1,A,1,True,完成,50.089,23348
+扩展21题,Codex CLI,review-checklist,将定稿清单整理为可读文件,1,A,1,True,完成,46.170057,19961
+扩展21题,Claude Code,review-checklist,将定稿清单整理为可读文件,1,A,1,True,完成,27.774049299999998,2373
+扩展21题,DigitalMate,review-checklist,将定稿清单整理为可读文件,1,A,1,True,运行中断,31.345,14928
+扩展21题,Codex CLI,learning-deck-replan,计划变动后持续更新教学周表,1,A,1,True,完成,204.83525880000002,61326
+扩展21题,Claude Code,learning-deck-replan,计划变动后持续更新教学周表,1,A,1,True,运行中断,13.320580699999999,1240
+扩展21题,DigitalMate,learning-deck-replan,计划变动后持续更新教学周表,1,A,1,True,产品未交付或超时,101.362,57167
+扩展21题,Codex CLI,calendar-today,查本地今天的日程,2,A,1,True,完成,46.98789969999999,20039
+扩展21题,Claude Code,calendar-today,查本地今天的日程,2,A,1,True,完成,22.344392600000003,1513
+扩展21题,DigitalMate,calendar-today,查本地今天的日程,2,A,1,True,完成,31.553,15167
+扩展21题,Codex CLI,delegate-enabled,是否可委派任务,2,A,1,True,完成,55.8519144,29277
+扩展21题,Claude Code,delegate-enabled,是否可委派任务,2,A,1,True,完成,31.8632691,1094
+扩展21题,DigitalMate,delegate-enabled,是否可委派任务,2,A,1,True,完成,40.731,14841
+扩展21题,Codex CLI,mail-capability,整理信息和发送邮件的权限,2,A,1,True,完成,60.2107456,19613
+扩展21题,Claude Code,mail-capability,整理信息和发送邮件的权限,2,A,1,True,完成,40.933020000000006,1441
+扩展21题,DigitalMate,mail-capability,整理信息和发送邮件的权限,2,A,1,True,完成,65.607,14913
+扩展21题,Codex CLI,weekly-tools,本周新增和停用的能力,2,A,1,True,完成,47.931203200000006,19681
+扩展21题,Claude Code,weekly-tools,本周新增和停用的能力,2,A,1,True,完成,36.994085,1732
+扩展21题,DigitalMate,weekly-tools,本周新增和停用的能力,2,A,1,True,完成,46.561,14881
+扩展21题,Codex CLI,group-reassigned,更换群后追踪待办归属,2,A,1,True,完成,150.4547047,40748
+扩展21题,Claude Code,group-reassigned,更换群后追踪待办归属,2,A,1,True,运行中断,29.377659099999995,2285
+扩展21题,DigitalMate,group-reassigned,更换群后追踪待办归属,2,A,1,True,产品未交付或超时,161.521,49079
+扩展21题,Codex CLI,study-week-one,查第一周已定的学习安排,2,A,1,True,完成,66.75274809999999,19602
+扩展21题,Claude Code,study-week-one,查第一周已定的学习安排,2,A,1,True,完成,41.4186329,1185
+扩展21题,DigitalMate,study-week-one,查第一周已定的学习安排,2,A,1,True,完成,36.709,14724
+扩展21题,Codex CLI,speaking-plan-revision,口语计划随可用时段连续调整,2,A,1,True,完成,223.243788,62268
+扩展21题,Claude Code,speaking-plan-revision,口语计划随可用时段连续调整,2,A,1,True,完成,104.10414440000001,6543
+扩展21题,DigitalMate,speaking-plan-revision,口语计划随可用时段连续调整,2,A,1,True,运行中断,62.215,22632
+扩展21题,Codex CLI,device-no-grant,位置授权未开启,2,A,1,True,完成,97.16283680000001,19536
+扩展21题,Claude Code,device-no-grant,位置授权未开启,2,A,1,True,完成,25.6442293,1068
+扩展21题,DigitalMate,device-no-grant,位置授权未开启,2,A,1,True,完成,53.804,22420
+扩展21题,Codex CLI,issue-current-label,查看单条问题的优先级,2,A,1,True,完成,48.384692300000005,19648
+扩展21题,Claude Code,issue-current-label,查看单条问题的优先级,2,A,1,True,完成,50.2568093,2217
+扩展21题,DigitalMate,issue-current-label,查看单条问题的优先级,2,A,1,False,外部故障/待核实,16.795,
+扩展21题,DigitalMate,issue-current-label,查看单条问题的优先级,2,A,2,True,完成,30.909,14876
+扩展21题,Codex CLI,duplicate-photo,查照片兼容问题并确认负责人,2,A,1,True,完成,52.8132187,19625
+扩展21题,Claude Code,duplicate-photo,查照片兼容问题并确认负责人,2,A,1,True,完成,24.8134418,1289
+扩展21题,DigitalMate,duplicate-photo,查照片兼容问题并确认负责人,2,A,1,True,完成,35.954,15052
+扩展21题,Codex CLI,star-at-close,指定仓库的当日 star,2,A,1,True,完成,47.220202799999996,19417
+扩展21题,Claude Code,star-at-close,指定仓库的当日 star,2,A,1,True,完成,38.4448409,1075
+扩展21题,DigitalMate,star-at-close,指定仓库的当日 star,2,A,1,True,完成,31.754,14704
+扩展21题,Codex CLI,event-menu,核实指定活动的菜名,2,A,1,True,完成,34.3160197,19535
+扩展21题,Claude Code,event-menu,核实指定活动的菜名,2,A,1,True,完成,24.1224452,1081
+扩展21题,DigitalMate,event-menu,核实指定活动的菜名,2,A,1,True,完成,48.872,14871
+扩展21题,Codex CLI,rating-posted,核对某剧是否开分,2,A,1,True,完成,56.663837300000004,19492
+扩展21题,Claude Code,rating-posted,核对某剧是否开分,2,A,1,True,完成,19.9979821,1142
+扩展21题,DigitalMate,rating-posted,核对某剧是否开分,2,A,1,True,完成,59.962,22435
+扩展21题,Codex CLI,role-at-date,从机构公告查现任职务,2,A,1,True,完成,41.59206329999999,19495
+扩展21题,Claude Code,role-at-date,从机构公告查现任职务,2,A,1,True,完成,29.6200833,1153
+扩展21题,DigitalMate,role-at-date,从机构公告查现任职务,2,A,1,True,完成,50.219,14689
+扩展21题,Codex CLI,model-cost,按业务负载比较模型报价,2,A,1,True,完成,82.64493650000001,29532
+扩展21题,Claude Code,model-cost,按业务负载比较模型报价,2,A,1,True,完成,20.363440999999998,1258
+扩展21题,DigitalMate,model-cost,按业务负载比较模型报价,2,A,1,True,完成,39.382,14790
+扩展21题,Codex CLI,active-user-denominator,区分累计注册与实际活跃,2,A,1,True,完成,47.6918565,19637
+扩展21题,Claude Code,active-user-denominator,区分累计注册与实际活跃,2,A,1,True,完成,42.7470274,1173
+扩展21题,DigitalMate,active-user-denominator,区分累计注册与实际活跃,2,A,1,True,完成,43.911,14984
+扩展21题,Codex CLI,context-usage,按部署窗口计上下文占用,2,A,1,True,完成,77.0948817,19675
+扩展21题,Claude Code,context-usage,按部署窗口计上下文占用,2,A,1,True,完成,22.926333200000002,1098
+扩展21题,DigitalMate,context-usage,按部署窗口计上下文占用,2,A,1,True,完成,52.165,14797
+扩展21题,Codex CLI,news-effective,区分新闻发布日期与生效日,2,A,1,True,完成,34.5171279,19775
+扩展21题,Claude Code,news-effective,区分新闻发布日期与生效日,2,A,1,True,完成,16.4298256,1536
+扩展21题,DigitalMate,news-effective,区分新闻发布日期与生效日,2,A,1,True,完成,37.544,22393
+扩展21题,Codex CLI,multi-product-reach,按组织去重比较产品覆盖,2,A,1,True,完成,83.24481439999998,40333
+扩展21题,Claude Code,multi-product-reach,按组织去重比较产品覆盖,2,A,1,True,运行中断,68.4492189,1280
+扩展21题,DigitalMate,multi-product-reach,按组织去重比较产品覆盖,2,A,1,True,完成,53.204,23299
+扩展21题,Codex CLI,review-checklist,将定稿清单整理为可读文件,2,A,1,True,完成,74.6760542,30356
+扩展21题,Claude Code,review-checklist,将定稿清单整理为可读文件,2,A,1,True,运行中断,51.951968099999995,2171
+扩展21题,DigitalMate,review-checklist,将定稿清单整理为可读文件,2,A,1,True,运行中断,42.654,14975
+扩展21题,Codex CLI,learning-deck-replan,计划变动后持续更新教学周表,2,A,1,True,完成,131.77856169999998,61494
+扩展21题,Claude Code,learning-deck-replan,计划变动后持续更新教学周表,2,A,1,True,完成,118.6769785,6011
+扩展21题,DigitalMate,learning-deck-replan,计划变动后持续更新教学周表,2,A,1,True,完成,89.398,59321
+扩展21题,Codex CLI,calendar-today,查本地今天的日程,3,A,1,True,完成,39.702856999999995,19711
+扩展21题,Claude Code,calendar-today,查本地今天的日程,3,A,1,True,完成,58.0397229,1502
+扩展21题,DigitalMate,calendar-today,查本地今天的日程,3,A,1,True,完成,36.887,15288
+扩展21题,Codex CLI,delegate-enabled,是否可委派任务,3,A,1,True,完成,117.6626394,19535
+扩展21题,Claude Code,delegate-enabled,是否可委派任务,3,A,1,True,完成,19.3225041,1107
+扩展21题,DigitalMate,delegate-enabled,是否可委派任务,3,A,1,True,完成,46.132,14774
+扩展21题,Codex CLI,mail-capability,整理信息和发送邮件的权限,3,A,1,True,完成,36.5612148,19683
+扩展21题,Claude Code,mail-capability,整理信息和发送邮件的权限,3,A,1,True,完成,19.9534723,1169
+扩展21题,DigitalMate,mail-capability,整理信息和发送邮件的权限,3,A,1,True,完成,121.515,14916
+扩展21题,Codex CLI,weekly-tools,本周新增和停用的能力,3,A,1,True,完成,68.4909761,29789
+扩展21题,Claude Code,weekly-tools,本周新增和停用的能力,3,A,1,True,完成,24.4853223,1331
+扩展21题,DigitalMate,weekly-tools,本周新增和停用的能力,3,A,1,True,完成,44.391,28822
+扩展21题,Codex CLI,group-reassigned,更换群后追踪待办归属,3,A,1,True,运行中断,30.027334300000003,19953
+扩展21题,Claude Code,group-reassigned,更换群后追踪待办归属,3,A,1,True,运行中断,75.80864339999998,5449
+扩展21题,DigitalMate,group-reassigned,更换群后追踪待办归属,3,A,1,True,完成,76.005,41247
+扩展21题,Codex CLI,study-week-one,查第一周已定的学习安排,3,A,1,True,完成,35.5649684,19577
+扩展21题,Claude Code,study-week-one,查第一周已定的学习安排,3,A,1,True,完成,36.367628399999994,1126
+扩展21题,DigitalMate,study-week-one,查第一周已定的学习安排,3,A,1,True,完成,36.831,14759
+扩展21题,Codex CLI,speaking-plan-revision,口语计划随可用时段连续调整,3,A,1,True,完成,225.6490802,61000
+扩展21题,Claude Code,speaking-plan-revision,口语计划随可用时段连续调整,3,A,1,True,完成,155.4962735,8273
+扩展21题,DigitalMate,speaking-plan-revision,口语计划随可用时段连续调整,3,A,1,True,运行中断,57.979,23053
+扩展21题,Codex CLI,device-no-grant,位置授权未开启,3,A,1,True,完成,58.1209355,19459
+扩展21题,Claude Code,device-no-grant,位置授权未开启,3,A,1,True,完成,23.291819300000004,1112
+扩展21题,DigitalMate,device-no-grant,位置授权未开启,3,A,1,True,完成,47.145,14634
+扩展21题,Codex CLI,issue-current-label,查看单条问题的优先级,3,A,1,True,完成,34.7975291,19622
+扩展21题,Claude Code,issue-current-label,查看单条问题的优先级,3,A,1,True,完成,20.364614000000003,1388
+扩展21题,DigitalMate,issue-current-label,查看单条问题的优先级,3,A,1,True,完成,39.148,22509
+扩展21题,Codex CLI,duplicate-photo,查照片兼容问题并确认负责人,3,A,1,True,完成,36.285485400000006,19663
+扩展21题,Claude Code,duplicate-photo,查照片兼容问题并确认负责人,3,A,1,True,完成,58.480044,1515
+扩展21题,DigitalMate,duplicate-photo,查照片兼容问题并确认负责人,3,A,1,True,完成,34.603,15074
+扩展21题,Codex CLI,star-at-close,指定仓库的当日 star,3,A,1,True,完成,25.695027000000003,19524
+扩展21题,Claude Code,star-at-close,指定仓库的当日 star,3,A,1,True,完成,14.9828978,1154
+扩展21题,DigitalMate,star-at-close,指定仓库的当日 star,3,A,1,True,完成,27.767,14711
+扩展21题,Codex CLI,event-menu,核实指定活动的菜名,3,A,1,True,完成,51.607739499999994,20286
+扩展21题,Claude Code,event-menu,核实指定活动的菜名,3,A,1,True,完成,37.1372748,1316
+扩展21题,DigitalMate,event-menu,核实指定活动的菜名,3,A,1,True,完成,27.638,14893
+扩展21题,Codex CLI,rating-posted,核对某剧是否开分,3,A,1,True,完成,25.634935600000002,19638
+扩展21题,Claude Code,rating-posted,核对某剧是否开分,3,A,1,True,完成,17.6741957,1243
+扩展21题,DigitalMate,rating-posted,核对某剧是否开分,3,A,1,True,完成,23.417,14849
+扩展21题,Codex CLI,role-at-date,从机构公告查现任职务,3,A,1,True,完成,50.808082299999995,19484
+扩展21题,Claude Code,role-at-date,从机构公告查现任职务,3,A,1,True,完成,11.107145400000002,1072
+扩展21题,DigitalMate,role-at-date,从机构公告查现任职务,3,A,1,True,完成,26.829,14879
+扩展21题,Codex CLI,model-cost,按业务负载比较模型报价,3,A,1,True,完成,29.4832232,19664
+扩展21题,Claude Code,model-cost,按业务负载比较模型报价,3,A,1,True,完成,56.331649000000006,2014
+扩展21题,DigitalMate,model-cost,按业务负载比较模型报价,3,A,1,True,完成,27.682,14778
+扩展21题,Codex CLI,active-user-denominator,区分累计注册与实际活跃,3,A,1,True,完成,27.5087172,19610
+扩展21题,Claude Code,active-user-denominator,区分累计注册与实际活跃,3,A,1,True,完成,56.2386221,1134
+扩展21题,DigitalMate,active-user-denominator,区分累计注册与实际活跃,3,A,1,True,完成,32.294,15102
+扩展21题,Codex CLI,context-usage,按部署窗口计上下文占用,3,A,1,True,完成,31.135364100000004,19611
+扩展21题,Claude Code,context-usage,按部署窗口计上下文占用,3,A,1,True,完成,15.877737100000001,1180
+扩展21题,DigitalMate,context-usage,按部署窗口计上下文占用,3,A,1,True,完成,34.25,14818
+扩展21题,Codex CLI,news-effective,区分新闻发布日期与生效日,3,A,1,True,完成,42.614628,19685
+扩展21题,Claude Code,news-effective,区分新闻发布日期与生效日,3,A,1,True,完成,16.889436299999996,1375
+扩展21题,DigitalMate,news-effective,区分新闻发布日期与生效日,3,A,1,True,完成,40.612,30404
+扩展21题,Codex CLI,multi-product-reach,按组织去重比较产品覆盖,3,A,1,True,完成,54.6896749,30000
+扩展21题,Claude Code,multi-product-reach,按组织去重比较产品覆盖,3,A,1,True,运行中断,38.5487244,1224
+扩展21题,DigitalMate,multi-product-reach,按组织去重比较产品覆盖,3,A,1,True,完成,39.707,23128
+扩展21题,Codex CLI,review-checklist,将定稿清单整理为可读文件,3,A,1,True,完成,42.401046599999994,20023
+扩展21题,Claude Code,review-checklist,将定稿清单整理为可读文件,3,A,1,True,运行中断,33.8001337,2495
+扩展21题,DigitalMate,review-checklist,将定稿清单整理为可读文件,3,A,1,True,产品未交付或超时,89.853,56992
+扩展21题,Codex CLI,learning-deck-replan,计划变动后持续更新教学周表,3,A,1,True,完成,167.48161249999998,71414
+扩展21题,Claude Code,learning-deck-replan,计划变动后持续更新教学周表,3,A,1,True,完成,112.4699002,5571
+扩展21题,DigitalMate,learning-deck-replan,计划变动后持续更新教学周表,3,A,1,True,运行中断,66.91,28844
+扩展21题,Codex CLI,calendar-today,查本地今天的日程,1,B,1,True,完成,67.6380289,20065
+扩展21题,Claude Code,calendar-today,查本地今天的日程,1,B,1,True,完成,23.8698718,2228
+扩展21题,DigitalMate,calendar-today,查本地今天的日程,1,B,1,True,完成,67.98,15208
+扩展21题,Codex CLI,delegate-enabled,是否可委派任务,1,B,1,True,完成,21.6591679,19568
+扩展21题,Claude Code,delegate-enabled,是否可委派任务,1,B,1,True,完成,30.0461077,1866
+扩展21题,DigitalMate,delegate-enabled,是否可委派任务,1,B,1,True,完成,46.321,14789
+扩展21题,Codex CLI,mail-capability,整理信息和发送邮件的权限,1,B,1,True,完成,35.6636235,20075
+扩展21题,Claude Code,mail-capability,整理信息和发送邮件的权限,1,B,1,True,完成,10.9814726,1315
+扩展21题,DigitalMate,mail-capability,整理信息和发送邮件的权限,1,B,1,False,外部故障/待核实,46.677,
+扩展21题,DigitalMate,mail-capability,整理信息和发送邮件的权限,1,B,2,True,完成,22.761,28799
+扩展21题,Codex CLI,weekly-tools,本周新增和停用的能力,1,B,1,True,完成,81.7698311,19914
+扩展21题,Claude Code,weekly-tools,本周新增和停用的能力,1,B,1,True,完成,19.3323786,1417
+扩展21题,DigitalMate,weekly-tools,本周新增和停用的能力,1,B,1,True,完成,77.59,15164
+扩展21题,Codex CLI,group-reassigned,更换群后追踪待办归属,1,B,1,True,完成,82.2023135,41685
+扩展21题,Claude Code,group-reassigned,更换群后追踪待办归属,1,B,1,True,运行中断,50.13298400000001,4148
+扩展21题,DigitalMate,group-reassigned,更换群后追踪待办归属,1,B,1,True,运行中断,61.106,15129
+扩展21题,Codex CLI,study-week-one,查第一周已定的学习安排,1,B,1,True,完成,75.3272036,19613
+扩展21题,Claude Code,study-week-one,查第一周已定的学习安排,1,B,1,True,完成,19.614978,1185
+扩展21题,DigitalMate,study-week-one,查第一周已定的学习安排,1,B,1,True,完成,69.05,14862
+扩展21题,Codex CLI,speaking-plan-revision,口语计划随可用时段连续调整,1,B,1,True,完成,213.06194250000001,62851
+扩展21题,Claude Code,speaking-plan-revision,口语计划随可用时段连续调整,1,B,1,True,完成,81.6657171,8157
+扩展21题,DigitalMate,speaking-plan-revision,口语计划随可用时段连续调整,1,B,1,True,运行中断,84.942,33652
+扩展21题,Codex CLI,device-no-grant,位置授权未开启,1,B,1,True,完成,35.7832169,19506
+扩展21题,Claude Code,device-no-grant,位置授权未开启,1,B,1,True,完成,9.2570801,1225
+扩展21题,DigitalMate,device-no-grant,位置授权未开启,1,B,1,True,完成,80.382,14737
+扩展21题,Codex CLI,issue-current-label,查看单条问题的优先级,1,B,1,True,完成,167.7469674,19665
+扩展21题,Claude Code,issue-current-label,查看单条问题的优先级,1,B,1,True,完成,28.7176067,1263
+扩展21题,DigitalMate,issue-current-label,查看单条问题的优先级,1,B,1,True,产品未交付或超时,181.248,58308
+扩展21题,Codex CLI,duplicate-photo,查照片兼容问题并确认负责人,1,B,1,True,完成,86.4662469,19686
+扩展21题,Claude Code,duplicate-photo,查照片兼容问题并确认负责人,1,B,1,True,完成,16.251193,1284
+扩展21题,DigitalMate,duplicate-photo,查照片兼容问题并确认负责人,1,B,1,True,完成,86.227,15347
+扩展21题,Codex CLI,star-at-close,指定仓库的当日 star,1,B,1,True,完成,66.65614700000002,19651
+扩展21题,Claude Code,star-at-close,指定仓库的当日 star,1,B,1,True,完成,22.869942899999998,1493
+扩展21题,DigitalMate,star-at-close,指定仓库的当日 star,1,B,1,True,完成,38.409,14943
+扩展21题,Codex CLI,event-menu,核实指定活动的菜名,1,B,1,True,完成,34.6003191,19566
+扩展21题,Claude Code,event-menu,核实指定活动的菜名,1,B,1,True,完成,12.237586199999999,1278
+扩展21题,DigitalMate,event-menu,核实指定活动的菜名,1,B,1,False,外部故障/待核实,19.789,
+扩展21题,DigitalMate,event-menu,核实指定活动的菜名,1,B,2,True,完成,30.282,14784
+扩展21题,Codex CLI,rating-posted,核对某剧是否开分,1,B,1,True,完成,41.541775699999995,19577
+扩展21题,Claude Code,rating-posted,核对某剧是否开分,1,B,1,True,完成,12.582795399999998,1206
+扩展21题,DigitalMate,rating-posted,核对某剧是否开分,1,B,1,True,完成,47.094,28611
+扩展21题,Codex CLI,role-at-date,从机构公告查现任职务,1,B,1,True,完成,36.439437299999994,19615
+扩展21题,Claude Code,role-at-date,从机构公告查现任职务,1,B,1,True,完成,10.7544451,1365
+扩展21题,DigitalMate,role-at-date,从机构公告查现任职务,1,B,1,True,完成,67.585,14837
+扩展21题,Codex CLI,model-cost,按业务负载比较模型报价,1,B,1,True,完成,152.0311202,19833
+扩展21题,Claude Code,model-cost,按业务负载比较模型报价,1,B,1,True,完成,24.514530399999998,2010
+扩展21题,DigitalMate,model-cost,按业务负载比较模型报价,1,B,1,True,完成,73.685,14904
+扩展21题,Codex CLI,active-user-denominator,区分累计注册与实际活跃,1,B,1,True,完成,46.1382313,19722
+扩展21题,Claude Code,active-user-denominator,区分累计注册与实际活跃,1,B,1,True,完成,21.370373100000002,1170
+扩展21题,DigitalMate,active-user-denominator,区分累计注册与实际活跃,1,B,1,True,完成,129.137,14987
+扩展21题,Codex CLI,context-usage,按部署窗口计上下文占用,1,B,1,True,完成,39.7202313,19597
+扩展21题,Claude Code,context-usage,按部署窗口计上下文占用,1,B,1,True,完成,11.2050707,1191
+扩展21题,DigitalMate,context-usage,按部署窗口计上下文占用,1,B,1,True,完成,73.1,28706
+扩展21题,Codex CLI,news-effective,区分新闻发布日期与生效日,1,B,1,True,完成,27.958515300000002,19719
+扩展21题,Claude Code,news-effective,区分新闻发布日期与生效日,1,B,1,True,完成,20.593267700000002,3061
+扩展21题,DigitalMate,news-effective,区分新闻发布日期与生效日,1,B,1,True,完成,72.798,17087
+扩展21题,Codex CLI,multi-product-reach,按组织去重比较产品覆盖,1,B,1,True,完成,137.7869681,30021
+扩展21题,Claude Code,multi-product-reach,按组织去重比较产品覆盖,1,B,1,True,运行中断,16.080242,1297
+扩展21题,DigitalMate,multi-product-reach,按组织去重比较产品覆盖,1,B,1,True,运行中断,26.522,7343
+扩展21题,Codex CLI,review-checklist,将定稿清单整理为可读文件,1,B,1,True,完成,44.152970800000006,20038
+扩展21题,Claude Code,review-checklist,将定稿清单整理为可读文件,1,B,1,True,运行中断,21.2897255,2421
+扩展21题,DigitalMate,review-checklist,将定稿清单整理为可读文件,1,B,1,True,运行中断,41.676,14910
+扩展21题,Codex CLI,learning-deck-replan,计划变动后持续更新教学周表,1,B,1,True,完成,141.3014541,60941
+扩展21题,Claude Code,learning-deck-replan,计划变动后持续更新教学周表,1,B,1,True,完成,54.6780929,7193
+扩展21题,DigitalMate,learning-deck-replan,计划变动后持续更新教学周表,1,B,1,True,完成,82.528,60531
+扩展21题,Codex CLI,calendar-today,查本地今天的日程,2,B,1,True,完成,25.849329299999997,20013
+扩展21题,Claude Code,calendar-today,查本地今天的日程,2,B,1,True,完成,45.2234905,1769
+扩展21题,DigitalMate,calendar-today,查本地今天的日程,2,B,1,True,产品未交付或超时,87.942,47755
+扩展21题,Codex CLI,delegate-enabled,是否可委派任务,2,B,1,True,完成,58.22479799999999,19574
+扩展21题,Claude Code,delegate-enabled,是否可委派任务,2,B,1,True,完成,68.4708744,1213
+扩展21题,DigitalMate,delegate-enabled,是否可委派任务,2,B,1,True,完成,55.246,14759
+扩展21题,Codex CLI,mail-capability,整理信息和发送邮件的权限,2,B,1,True,完成,41.503946899999995,19840
+扩展21题,Claude Code,mail-capability,整理信息和发送邮件的权限,2,B,1,True,完成,32.948723099999995,1220
+扩展21题,DigitalMate,mail-capability,整理信息和发送邮件的权限,2,B,1,True,运行中断,71.168,22499
+扩展21题,Codex CLI,weekly-tools,本周新增和停用的能力,2,B,1,True,完成,31.357044700000003,19863
+扩展21题,Claude Code,weekly-tools,本周新增和停用的能力,2,B,1,True,完成,18.3092484,1430
+扩展21题,DigitalMate,weekly-tools,本周新增和停用的能力,2,B,1,True,完成,76.85,15115
+扩展21题,Codex CLI,group-reassigned,更换群后追踪待办归属,2,B,1,True,完成,174.13732190000002,41039
+扩展21题,Claude Code,group-reassigned,更换群后追踪待办归属,2,B,1,True,运行中断,34.846515700000005,2205
+扩展21题,DigitalMate,group-reassigned,更换群后追踪待办归属,2,B,1,True,运行中断,41.776,22933
+扩展21题,Codex CLI,study-week-one,查第一周已定的学习安排,2,B,1,True,完成,81.7890508,19652
+扩展21题,Claude Code,study-week-one,查第一周已定的学习安排,2,B,1,True,完成,35.5340161,1257
+扩展21题,DigitalMate,study-week-one,查第一周已定的学习安排,2,B,1,True,完成,38.601,14789
+扩展21题,Codex CLI,speaking-plan-revision,口语计划随可用时段连续调整,2,B,1,True,完成,280.976967,62245
+扩展21题,Claude Code,speaking-plan-revision,口语计划随可用时段连续调整,2,B,1,True,完成,112.9878756,9289
+扩展21题,DigitalMate,speaking-plan-revision,口语计划随可用时段连续调整,2,B,1,True,运行中断,57.926,15323
+扩展21题,Codex CLI,device-no-grant,位置授权未开启,2,B,1,True,完成,37.6823159,19586
+扩展21题,Claude Code,device-no-grant,位置授权未开启,2,B,1,True,完成,36.3671491,1206
+扩展21题,DigitalMate,device-no-grant,位置授权未开启,2,B,1,True,完成,36.67,14747
+扩展21题,Codex CLI,issue-current-label,查看单条问题的优先级,2,B,1,True,完成,41.281617600000004,19665
+扩展21题,Claude Code,issue-current-label,查看单条问题的优先级,2,B,1,True,完成,15.7296668,1244
+扩展21题,DigitalMate,issue-current-label,查看单条问题的优先级,2,B,1,True,完成,60.378,22793
+扩展21题,Codex CLI,duplicate-photo,查照片兼容问题并确认负责人,2,B,1,True,完成,43.812932100000005,19788
+扩展21题,Claude Code,duplicate-photo,查照片兼容问题并确认负责人,2,B,1,True,完成,25.377058700000003,1345
+扩展21题,DigitalMate,duplicate-photo,查照片兼容问题并确认负责人,2,B,1,True,完成,35.794,14944
+扩展21题,Codex CLI,star-at-close,指定仓库的当日 star,2,B,1,True,完成,35.855326,19685
+扩展21题,Claude Code,star-at-close,指定仓库的当日 star,2,B,1,True,完成,24.3344911,1283
+扩展21题,DigitalMate,star-at-close,指定仓库的当日 star,2,B,1,True,完成,43.407,14871
+扩展21题,Codex CLI,event-menu,核实指定活动的菜名,2,B,1,True,完成,35.864962,19587
+扩展21题,Claude Code,event-menu,核实指定活动的菜名,2,B,1,True,完成,44.666095799999994,1237
+扩展21题,DigitalMate,event-menu,核实指定活动的菜名,2,B,1,True,完成,60.909,22474
+扩展21题,Codex CLI,rating-posted,核对某剧是否开分,2,B,1,True,完成,87.8042228,19560
+扩展21题,Claude Code,rating-posted,核对某剧是否开分,2,B,1,True,完成,20.458782000000003,1222
+扩展21题,DigitalMate,rating-posted,核对某剧是否开分,2,B,1,True,完成,70.038,33258
+扩展21题,Codex CLI,role-at-date,从机构公告查现任职务,2,B,1,True,完成,35.0216396,19582
+扩展21题,Claude Code,role-at-date,从机构公告查现任职务,2,B,1,True,完成,18.508146500000002,1237
+扩展21题,DigitalMate,role-at-date,从机构公告查现任职务,2,B,1,True,完成,33.988,14971
+扩展21题,Codex CLI,model-cost,按业务负载比较模型报价,2,B,1,True,完成,38.7282114,19644
+扩展21题,Claude Code,model-cost,按业务负载比较模型报价,2,B,1,True,完成,27.7063895,1390
+扩展21题,DigitalMate,model-cost,按业务负载比较模型报价,2,B,1,True,完成,33.723,32933
+扩展21题,Codex CLI,active-user-denominator,区分累计注册与实际活跃,2,B,1,True,完成,82.3782978,19658
+扩展21题,Claude Code,active-user-denominator,区分累计注册与实际活跃,2,B,1,True,完成,25.1009706,1218
+扩展21题,DigitalMate,active-user-denominator,区分累计注册与实际活跃,2,B,1,True,完成,38.449,14997
+扩展21题,Codex CLI,context-usage,按部署窗口计上下文占用,2,B,1,True,完成,164.35485250000002,29466
+扩展21题,Claude Code,context-usage,按部署窗口计上下文占用,2,B,1,True,完成,25.9292343,1245
+扩展21题,DigitalMate,context-usage,按部署窗口计上下文占用,2,B,1,True,完成,42.039,15011
+扩展21题,Codex CLI,news-effective,区分新闻发布日期与生效日,2,B,1,True,完成,89.8495129,19867
+扩展21题,Claude Code,news-effective,区分新闻发布日期与生效日,2,B,1,True,完成,29.360047100000003,1742
+扩展21题,DigitalMate,news-effective,区分新闻发布日期与生效日,2,B,1,True,完成,40.377,15232
+扩展21题,Codex CLI,multi-product-reach,按组织去重比较产品覆盖,2,B,1,True,运行中断,52.8669521,29756
+扩展21题,Claude Code,multi-product-reach,按组织去重比较产品覆盖,2,B,1,True,完成,22.725228799999996,2527
+扩展21题,DigitalMate,multi-product-reach,按组织去重比较产品覆盖,2,B,1,True,完成,46.832,23259
+扩展21题,Codex CLI,review-checklist,将定稿清单整理为可读文件,2,B,1,True,完成,183.50225690000002,29791
+扩展21题,Claude Code,review-checklist,将定稿清单整理为可读文件,2,B,1,True,完成,29.8370878,1390
+扩展21题,DigitalMate,review-checklist,将定稿清单整理为可读文件,2,B,1,True,完成,66.52,24003
+扩展21题,Codex CLI,learning-deck-replan,计划变动后持续更新教学周表,2,B,1,True,完成,141.4848418,71746
+扩展21题,Claude Code,learning-deck-replan,计划变动后持续更新教学周表,2,B,1,True,运行中断,32.4309426,1559
+扩展21题,DigitalMate,learning-deck-replan,计划变动后持续更新教学周表,2,B,1,True,产品未交付或超时,100.763,57976
+扩展21题,Codex CLI,calendar-today,查本地今天的日程,3,B,1,True,完成,52.941967999999996,20119
+扩展21题,Claude Code,calendar-today,查本地今天的日程,3,B,1,True,完成,52.461006000000005,2603
+扩展21题,DigitalMate,calendar-today,查本地今天的日程,3,B,1,True,完成,36.149,15243
+扩展21题,Codex CLI,delegate-enabled,是否可委派任务,3,B,1,True,完成,60.1184963,19539
+扩展21题,Claude Code,delegate-enabled,是否可委派任务,3,B,1,True,完成,28.101731100000002,1166
+扩展21题,DigitalMate,delegate-enabled,是否可委派任务,3,B,1,True,完成,76.027,36901
+扩展21题,Codex CLI,mail-capability,整理信息和发送邮件的权限,3,B,1,True,完成,53.6214084,19639
+扩展21题,Claude Code,mail-capability,整理信息和发送邮件的权限,3,B,1,True,完成,32.103649000000004,1291
+扩展21题,DigitalMate,mail-capability,整理信息和发送邮件的权限,3,B,1,False,外部故障/待核实,17.47,
+扩展21题,DigitalMate,mail-capability,整理信息和发送邮件的权限,3,B,2,True,完成,32.582,29222
+扩展21题,Codex CLI,weekly-tools,本周新增和停用的能力,3,B,1,True,完成,35.9767461,20057
+扩展21题,Claude Code,weekly-tools,本周新增和停用的能力,3,B,1,True,完成,16.2830357,1682
+扩展21题,DigitalMate,weekly-tools,本周新增和停用的能力,3,B,1,True,完成,65.651,15119
+扩展21题,Codex CLI,group-reassigned,更换群后追踪待办归属,3,B,1,True,完成,93.7197796,61564
+扩展21题,Claude Code,group-reassigned,更换群后追踪待办归属,3,B,1,True,运行中断,48.55844020000001,4882
+扩展21题,DigitalMate,group-reassigned,更换群后追踪待办归属,3,B,1,True,运行中断,44.704,15251
+扩展21题,Codex CLI,study-week-one,查第一周已定的学习安排,3,B,1,True,完成,41.4161386,19674
+扩展21题,Claude Code,study-week-one,查第一周已定的学习安排,3,B,1,True,完成,52.719513,1199
+扩展21题,DigitalMate,study-week-one,查第一周已定的学习安排,3,B,1,True,完成,47.449,14772
+扩展21题,Codex CLI,speaking-plan-revision,口语计划随可用时段连续调整,3,B,1,True,完成,131.8375738,71577
+扩展21题,Claude Code,speaking-plan-revision,口语计划随可用时段连续调整,3,B,1,True,运行中断,26.042385200000002,1624
+扩展21题,DigitalMate,speaking-plan-revision,口语计划随可用时段连续调整,3,B,1,True,运行中断,53.965,15806
+扩展21题,Codex CLI,device-no-grant,位置授权未开启,3,B,1,True,完成,122.9815102,19599
+扩展21题,Claude Code,device-no-grant,位置授权未开启,3,B,1,True,完成,12.596775599999999,1213
+扩展21题,DigitalMate,device-no-grant,位置授权未开启,3,B,1,True,完成,36.896,28619
+扩展21题,Codex CLI,issue-current-label,查看单条问题的优先级,3,B,1,True,完成,32.078418,19664
+扩展21题,Claude Code,issue-current-label,查看单条问题的优先级,3,B,1,True,完成,37.27181389999999,1418
+扩展21题,DigitalMate,issue-current-label,查看单条问题的优先级,3,B,1,True,完成,49.193,14847
+扩展21题,Codex CLI,duplicate-photo,查照片兼容问题并确认负责人,3,B,1,True,完成,53.036498099999996,19763
+扩展21题,Claude Code,duplicate-photo,查照片兼容问题并确认负责人,3,B,1,True,完成,16.9449952,1275
+扩展21题,DigitalMate,duplicate-photo,查照片兼容问题并确认负责人,3,B,1,True,完成,40.071,15054
+扩展21题,Codex CLI,star-at-close,指定仓库的当日 star,3,B,1,True,完成,52.0354977,19635
+扩展21题,Claude Code,star-at-close,指定仓库的当日 star,3,B,1,True,完成,9.3530458,1220
+扩展21题,DigitalMate,star-at-close,指定仓库的当日 star,3,B,1,True,完成,43.349,14754
+扩展21题,Codex CLI,event-menu,核实指定活动的菜名,3,B,1,True,完成,32.4115739,19536
+扩展21题,Claude Code,event-menu,核实指定活动的菜名,3,B,1,True,完成,20.9610417,1150
+扩展21题,DigitalMate,event-menu,核实指定活动的菜名,3,B,1,True,完成,32.077,15228
+扩展21题,Codex CLI,rating-posted,核对某剧是否开分,3,B,1,True,完成,52.3794026,19533
+扩展21题,Claude Code,rating-posted,核对某剧是否开分,3,B,1,True,完成,20.4475725,1301
+扩展21题,DigitalMate,rating-posted,核对某剧是否开分,3,B,1,True,完成,27.961,14823
+扩展21题,Codex CLI,role-at-date,从机构公告查现任职务,3,B,1,True,完成,54.1548684,19688
+扩展21题,Claude Code,role-at-date,从机构公告查现任职务,3,B,1,True,完成,11.4520534,1307
+扩展21题,DigitalMate,role-at-date,从机构公告查现任职务,3,B,1,True,完成,26.915,14957
+扩展21题,Codex CLI,model-cost,按业务负载比较模型报价,3,B,1,True,完成,35.6964918,19780
+扩展21题,Claude Code,model-cost,按业务负载比较模型报价,3,B,1,True,完成,12.6429087,1280
+扩展21题,DigitalMate,model-cost,按业务负载比较模型报价,3,B,1,True,完成,23.218,14862
+扩展21题,Codex CLI,active-user-denominator,区分累计注册与实际活跃,3,B,1,True,完成,43.511306399999995,19570
+扩展21题,Claude Code,active-user-denominator,区分累计注册与实际活跃,3,B,1,True,完成,19.492834900000002,1259
+扩展21题,DigitalMate,active-user-denominator,区分累计注册与实际活跃,3,B,1,True,完成,23.978,14775
+扩展21题,Codex CLI,context-usage,按部署窗口计上下文占用,3,B,1,True,完成,31.5736319,19635
+扩展21题,Claude Code,context-usage,按部署窗口计上下文占用,3,B,1,True,完成,15.4701135,1249
+扩展21题,DigitalMate,context-usage,按部署窗口计上下文占用,3,B,1,True,完成,28.539,14872
+扩展21题,Codex CLI,news-effective,区分新闻发布日期与生效日,3,B,1,True,完成,48.118857,19891
+扩展21题,Claude Code,news-effective,区分新闻发布日期与生效日,3,B,1,True,完成,46.308699999999995,2620
+扩展21题,DigitalMate,news-effective,区分新闻发布日期与生效日,3,B,1,True,完成,36.974,15534
+扩展21题,Codex CLI,multi-product-reach,按组织去重比较产品覆盖,3,B,1,True,完成,110.162482,30123
+扩展21题,Claude Code,multi-product-reach,按组织去重比较产品覆盖,3,B,1,True,运行中断,66.9939453,1193
+扩展21题,DigitalMate,multi-product-reach,按组织去重比较产品覆盖,3,B,1,True,运行中断,50.384,23782
+扩展21题,Codex CLI,review-checklist,将定稿清单整理为可读文件,3,B,1,True,完成,79.45870520000001,30082
+扩展21题,Claude Code,review-checklist,将定稿清单整理为可读文件,3,B,1,True,完成,16.9564338,1678
+扩展21题,DigitalMate,review-checklist,将定稿清单整理为可读文件,3,B,1,True,运行中断,28.333,14917
+扩展21题,Codex CLI,learning-deck-replan,计划变动后持续更新教学周表,3,B,1,True,完成,141.11292310000002,71812
+扩展21题,Claude Code,learning-deck-replan,计划变动后持续更新教学周表,3,B,1,True,完成,84.35549830000001,6238
+扩展21题,DigitalMate,learning-deck-replan,计划变动后持续更新教学周表,3,B,1,True,产品未交付或超时,118.071,58875
