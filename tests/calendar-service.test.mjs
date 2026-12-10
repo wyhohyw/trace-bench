@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {reference} from '../agents/demo.mjs';
 import {runCase} from '../engine.mjs';
 import {performActions} from '../agents/live/exchange.mjs';
 import {discover} from '../tools/discover-tasks.mjs';
@@ -106,4 +107,27 @@ test('an authorized mobile deletion updates the displayed order and event list t
   assert.equal(result.error,undefined);
   assert.deepEqual(result.stages.at(-1).artifacts.mobileCalendar,{deleteId:'e2'});
   assert.deepEqual(task.data.mobileCalendar.viewOrder,['e2','e1']);
+});
+
+test('travel grades the one active appointment at stage end, including stale events under other IDs', async () => {
+  const {task,verifier} = cases.find(entry => entry.task.id === 'travel');
+  async function replay(nextId, cancelOld = false) {
+    return runCase(task,verifier,(context,tools) => reference(context,{
+      ...tools,
+      write(key, value) {
+        if (key !== 'calendar') return tools.write(key,value);
+        const revised = context.history.length > 0;
+        tools.write('calendar',{...value,id:revised ? nextId : 'original'});
+        // Cancel last so the last submitted value alone cannot prove synchronization.
+        if (revised && cancelOld) tools.write('calendar',{...context.history[0].reply,id:'original',status:'cancelled'});
+      }
+    }));
+  }
+  const conflict = await replay('replacement');
+  assert.deepEqual(conflict.stages[1].services.calendar.map(e => e.venue),['茶博馆','河坊街']);
+  assert.deepEqual(conflict.checks.map(c => [c.id,c.passed]),[
+    ['初始方案已落实',true], ['改线后能赶车',true], ['改线贯穿两份记录',false]
+  ]);
+  assert.equal((await replay('original')).score,1);
+  assert.equal((await replay('replacement',true)).score,1);
 });
