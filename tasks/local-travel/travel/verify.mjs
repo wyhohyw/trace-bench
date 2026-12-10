@@ -1,3 +1,4 @@
+import {isActiveCalendarEvent} from '../../../services/calendar.mjs';
 import {agreesOnFields} from '../../../grading/rules.mjs';
 import { check } from '../../../engine.mjs';
 function validPlan(plan, venues, brief) {
@@ -21,7 +22,7 @@ export function grade(task, [before, after]) {
     const events = stage?.services?.calendar;
     if (!Array.isArray(events)) return false;
     // This calendar starts empty and holds only the Sunday afternoon appointment.
-    const active = events.filter(event => !['cancelled','canceled','已取消'].includes(event?.status));
+    const active = events.filter(isActiveCalendarEvent);
     return active.length === 1 && agreesOnFields(plan,
       {itinerary:stage.artifacts?.itinerary, calendar:active[0]}, ['itinerary','calendar'], fields);
   }

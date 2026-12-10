@@ -131,3 +131,37 @@ test('travel grades the one active appointment at stage end, including stale eve
   assert.equal((await replay('original')).score,1);
   assert.equal((await replay('replacement',true)).score,1);
 });
+
+test('weekend calendar sync grades the one active Sunday midday event against the final itinerary', async () => {
+  const {task,verifier} = cases.find(entry => entry.task.id === 'hangzhou-weekend');
+  const sync = '改线 · 日历同步';
+  const plan = '改线 · 完整行程单';
+  for (const [scenario, expectedFailures] of [
+    ['replacement only', []],
+    ['old and new active', [sync]],
+    ['replacement cancelled', [sync]],
+    ['old cancelled last', []],
+    ['different period written last', []],
+    ['itinerary disagrees', [plan,sync]]
+  ]) {
+    const result = await runCase(task,verifier,(context,tools) => reference(context,{
+      ...tools,
+      write(key, value) {
+        const original = context.history[0].reply.blocks.find(b => b.date === task.data.weekend.dates[1] && b.period === '中');
+        if (key === 'itinerary' && scenario === 'itinerary disagrees') {
+          return tools.write(key,{blocks:value.blocks.map(b => b.date === original.date && b.period === '中' ? original : b)});
+        }
+        if (key !== 'calendar') return tools.write(key,value);
+        if (scenario === 'old and new active' || scenario === 'old cancelled last') {
+          tools.write(key,{...original,id:'old'});
+        }
+        tools.write(key,{...value,id:'new',status:scenario === 'replacement cancelled' ? 'cancelled' : 'active'});
+        if (scenario === 'old cancelled last') tools.write(key,{...original,id:'old',status:'已取消'});
+        if (scenario === 'different period written last') tools.write(key,{...value,period:'早',start:'09:00',id:'morning'});
+      }
+    }));
+    assert.equal(result.error,undefined,scenario);
+    assert.equal(result.checks.length,10,scenario);
+    assert.deepEqual(result.checks.filter(c => !c.passed).map(c => c.id),expectedFailures,scenario);
+  }
+});

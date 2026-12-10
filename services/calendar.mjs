@@ -1,3 +1,7 @@
+export function isActiveCalendarEvent(event) {
+  return !['cancelled','canceled','已取消'].includes(event?.status);
+}
+
 // Every trial owns its state. A task publishes the view its existing client consumes.
 export class CalendarService {
   #view;
