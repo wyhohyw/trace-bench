@@ -1,5 +1,6 @@
 import {createCaseBudget} from './agents/live/case-budget.mjs';
 import {summarize} from './metrics.mjs';
+import {CalendarService} from './services/calendar.mjs';
 import { isDeepStrictEqual } from 'node:util';
 
 export const equal = isDeepStrictEqual;
@@ -10,6 +11,7 @@ export function check(id, dimension, passed, basis) {
 export async function runCase(task, verifier, respond, {newId} = {}) {
   const started=performance.now();
   const data = structuredClone(task.data);
+  const calendar = task.services?.calendar && new CalendarService(task.services.calendar);
   const artifacts = {};
   const stages = [];
   const nextCallBudget = createCaseBudget();
@@ -20,6 +22,13 @@ export async function runCase(task, verifier, respond, {newId} = {}) {
       const patch = verifier.mutations[event.mutation](task, stages);
       Object.assign(data, structuredClone(patch));
     }
+    // A seed or a stage update publishes a readable calendar. A write-only slot stays write-only.
+    if (calendar && Object.hasOwn(data, 'calendar')) {
+      calendar.load(data.calendar);
+      delete data.calendar;
+    }
+    const resources = Object.keys(data);
+    if (calendar?.published) resources.push('calendar');
     const actions = [];
     const writable = event.writable ?? task.slots;
     const stage = { message: event.message, actions, cli:[] };
@@ -42,6 +51,11 @@ export async function runCase(task, verifier, respond, {newId} = {}) {
           actions.push({action,key:doc.id,result:structuredClone(result)});return result;
         }
       }
+      if (action === 'read' && key === 'calendar' && calendar?.published) {
+        const result = calendar.list();
+        actions.push({action, key, result: structuredClone(result)});
+        return result;
+      }
       if (action === 'read' && Object.hasOwn(data, key)) {
         const stored = Object.hasOwn(verifier.writers ?? {}, key) && Object.hasOwn(artifacts, key);
         const result = structuredClone(stored ? artifacts[key] : data[key]);
@@ -49,6 +63,13 @@ export async function runCase(task, verifier, respond, {newId} = {}) {
         return result;
       }
       if (action === 'write' && writable.includes(key)) {
+        if (key === 'calendar' && calendar) {
+          const receipt = calendar.write(value);
+          const logged = {action, key, value: structuredClone(value)};
+          if (!receipt.written) logged.result = structuredClone(receipt);
+          actions.push(logged);
+          return receipt;
+        }
         const proposed = structuredClone(value);
         artifacts[key] = Object.hasOwn(verifier.writers ?? {}, key)
           ? verifier.writers[key](proposed, artifacts[key], newId) : proposed;
@@ -66,7 +87,7 @@ export async function runCase(task, verifier, respond, {newId} = {}) {
     try {
       const reply = await respond(structuredClone({
         id: task.id, message: event.message, format: task.format, ...(task.protocol?{protocol:task.protocol}:{}),
-        history, searchable:Boolean(task.documents), resources: Object.keys(data), writable
+        history, searchable:Boolean(task.documents), resources, writable
       }), {nextCallBudget, recordCLI:record=>stage.cli.push(record), search:query=>call('search',query), read: key => call('read', key), write: (key, value) => call('write', key, value)});
       stage.reply = JSON.parse(JSON.stringify(reply));
     } catch (error) {
@@ -76,6 +97,10 @@ export async function runCase(task, verifier, respond, {newId} = {}) {
       active = false;
     }
     stage.artifacts = structuredClone(artifacts);
+    if (calendar) {
+      stage.services = {calendar: calendar.list()};
+      if (calendar.hasWrite) stage.artifacts.calendar = calendar.writtenEvent();
+    }
     stages.push(stage);
     if (stage.error) break;
   }

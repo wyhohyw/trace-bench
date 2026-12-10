@@ -1,6 +1,18 @@
 import {normalizeFileReply} from './file-protocol.mjs';
 import {rules} from './tool-rules.mjs';
 
+export function performActions(actions, tools) {
+  return (actions ?? []).map(action => {
+    if (action.op === 'read') return {key: action.key, value: tools.read(action.key)};
+    if (action.op === 'search') return {query: action.key, hits: tools.search(action.key)};
+    if (action.op === 'write') {
+      const receipt = tools.write(action.key, action.value);
+      return {key: action.key, ...(receipt ?? {written: true})};
+    }
+    throw new Error('Unsupported mock tool action');
+  });
+}
+
 export async function respondWith(context, tools, request) {
   const exchanges = [];
   while (true) {
@@ -18,19 +30,7 @@ export async function respondWith(context, tools, request) {
       continue;
     }
     decision=normalizeFileReply(context,decision);
-    const results = [];
-    for (const action of decision.actions ?? []) {
-      if (action.op === 'read') {
-        results.push({key: action.key, value: tools.read(action.key)});
-      } else if (action.op === 'search') {
-        results.push({query: action.key, hits: tools.search(action.key)});
-      } else if (action.op === 'write') {
-        tools.write(action.key, action.value);
-        results.push({key: action.key, written: true});
-      } else {
-        throw new Error('Unsupported mock tool action');
-      }
-    }
+    const results = performActions(decision.actions, tools);
     if (Object.hasOwn(decision, 'reply')) return decision.reply;
     exchanges.push({decision, results});
   }

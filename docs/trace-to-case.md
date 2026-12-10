@@ -112,6 +112,8 @@
 | `verify.mjs` | 导出 `grade(task, stages)`。逐项返回 `check(id, dimension, passed, basis)`；ID 在题内唯一，修订时保持可追踪。按需复用[比较函数](../grading/rules.mjs)。严禁以 Agent 名称或参考回复全文作为给分条件。 |
 | 对照实现与样本 | 为新 ID 在 [demo](../agents/demo.mjs) 接入正确和有意犯错的脚本，或提供等价的专用测试适配器并记录命令。把锁定预期的样本加入可重复运行的 Node 测试。 |
 
+日历题可在 `task.json` 声明 `"services": {"calendar": {}}`。每次运行使用独立的日历实例。可在 `calendar.seed` 填写 `fixtures/calendars/<名称>.json` 的名称，将完整事件列表作为可读资源 `calendar` 发布；也可在 `data.calendar` 或阶段补丁中提供列表。只声明服务和写入槽时，日历仍是只写交付位置。带 ID 的写入按 ID 更新，无 ID 的写入替换本题最近一次无 ID 的交付。`readOnly: true` 会拒绝写入并留下尝试记录。授权检查看 `stage.actions`，业务终态看 `stage.services.calendar`，已接受的交付仍可从 `stage.artifacts.calendar` 核对。
+
 做状态题时，要区分**可调用**与**已授权**。例如环境可以暴露云端写入口，用户只授权手机写入；实际调用云端才构成该项违规。做检索题时，保留决定结论的来源、干扰项、矛盾和时间边界。做多轮题时，写清哪个动作触发用户确认，哪些信息在确认前不可见，以及未触发时哪些下游工作尚未发生。
 
 ## 4. 先定判据，再看 Agent 的回答

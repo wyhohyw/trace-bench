@@ -2,7 +2,7 @@ import {readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
-import {discover} from './discover-tasks.mjs';
+import {discover, readTaskCard} from './discover-tasks.mjs';
 import {searchDocuments} from '../grading/search.mjs';
 import {workbookDocuments} from '../grading/workbook.mjs';
 import {runCase} from '../engine.mjs';
@@ -232,7 +232,7 @@ let changed=0, points=0, phases=0;
 for(const [i,entry] of entries.entries()){
   const dir=path.join(root,'tasks',manifest[i]);
   const file=path.join(dir,'task.md'),before=await read(file);
-  const spec=JSON.parse(await read(path.join(dir,'task.json')));
+  const spec=await readTaskCard(root,manifest[i]);
   // Keep service-generated receipts stable within the published worked example.
   let sequence=0;
   const gold=await runCase(entry.task,entry.verifier,entry.controls?.reference??reference,{

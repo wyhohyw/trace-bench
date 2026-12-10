@@ -59,7 +59,10 @@ async function handle(req) {
   if (req.op === 'turn') return result.done ? {done:true} : {message:result.message};
   if (req.op !== 'score') throw Error('Unknown driver op '+req.op);
   const r=result.result;
-  return {reward:r.score, passed:r.success, detail:{checks:r.checks,stages:r.stages.map(({message,actions,reply,error})=>({message,actions,reply,error})),taskError:r.error??null}};
+  const stages = r.stages.map(({message, actions, reply, error, services}) => ({
+    message, actions, reply, error, ...(services && {services})
+  }));
+  return {reward:r.score, passed:r.success, detail:{checks:r.checks, stages, taskError:r.error??null}};
 }
 for await (const line of createInterface({input:process.stdin})) {
   try { console.log(JSON.stringify(await handle(JSON.parse(line)))); }
