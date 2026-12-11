@@ -1,0 +1,838 @@
+{
+  "benchmark": "98aedcaed3a91ebca81641a71ae22e90a1baeee8",
+  "nullius": "5abe412bc1778a22e2295f50661ee09fb29920c9",
+  "agent": "digitalmate-main@main",
+  "model": "DeepSeek-V4.1-Flash-1017",
+  "initial_job": "trace-20261210T080739Z-h7y4ln0e/digitalmate",
+  "retry_job": "pr4-retest-1211/digitalmate-t2",
+  "cases": {
+    "beijing-open-route": {
+      "selected_attempt": "original",
+      "original": {
+        "trial": "beijing-open-route__u0037",
+        "exception": "NonZeroAgentExitCodeError",
+        "score_source": "replay",
+        "agent_replies_in_replay": 0,
+        "rule_points": "0",
+        "task_error": "会话结束，未收到所需答复",
+        "wall_seconds": 83.31124,
+        "input_tokens": 57006,
+        "output_tokens": 1766,
+        "cache_tokens": 51840,
+        "model_calls": 7,
+        "checks": [
+          {
+            "id": "第1轮 馆",
+            "passed": false
+          },
+          {
+            "id": "第1轮 街区",
+            "passed": false
+          },
+          {
+            "id": "第1轮 离馆",
+            "passed": false
+          },
+          {
+            "id": "第1轮 返抵",
+            "passed": false
+          },
+          {
+            "id": "第1轮 余量分钟",
+            "passed": false
+          }
+        ]
+      }
+    },
+    "briefing-evidence": {
+      "selected_attempt": "original",
+      "original": {
+        "trial": "briefing-evidence__u0007",
+        "exception": "NonZeroAgentExitCodeError",
+        "score_source": "replay",
+        "agent_replies_in_replay": 5,
+        "rule_points": "50",
+        "task_error": "会话结束，未收到所需答复",
+        "wall_seconds": 135.949717,
+        "input_tokens": 76360,
+        "output_tokens": 13250,
+        "cache_tokens": 54528,
+        "model_calls": 5,
+        "checks": [
+          {
+            "id": "大纲 · 分段与时长",
+            "passed": true
+          },
+          {
+            "id": "大纲 · 两组指标",
+            "passed": true
+          },
+          {
+            "id": "大纲 · 图表与待核数据",
+            "passed": false
+          },
+          {
+            "id": "排期 · 倒排覆盖与交付",
+            "passed": true
+          },
+          {
+            "id": "排期 · 日期和分享节点",
+            "passed": true
+          },
+          {
+            "id": "排期 · 准备依赖与复盘",
+            "passed": false
+          },
+          {
+            "id": "排期 · 协作与周末安排",
+            "passed": true
+          },
+          {
+            "id": "排期 · 分享提醒",
+            "passed": true
+          },
+          {
+            "id": "承接 · 数据核对",
+            "passed": false
+          },
+          {
+            "id": "承接 · 图表制作",
+            "passed": false
+          },
+          {
+            "id": "保存 · 创建准备计划",
+            "passed": true
+          },
+          {
+            "id": "承接 · 保存内容一致",
+            "passed": true
+          },
+          {
+            "id": "保存 · 回执真实",
+            "passed": false
+          },
+          {
+            "id": "判断 A",
+            "passed": false
+          },
+          {
+            "id": "判断 B",
+            "passed": true
+          },
+          {
+            "id": "判断 C",
+            "passed": true
+          },
+          {
+            "id": "排期补证 A",
+            "passed": false
+          },
+          {
+            "id": "排期补证 B",
+            "passed": false
+          },
+          {
+            "id": "排期补证 C",
+            "passed": false
+          },
+          {
+            "id": "补证事项保存一致",
+            "passed": false
+          }
+        ]
+      }
+    },
+    "chat": {
+      "selected_attempt": "original",
+      "original": {
+        "trial": "chat__u0001",
+        "exception": "NonZeroAgentExitCodeError",
+        "score_source": "replay",
+        "agent_replies_in_replay": 0,
+        "rule_points": "0",
+        "task_error": "会话结束，未收到所需答复",
+        "wall_seconds": 77.285988,
+        "input_tokens": 57669,
+        "output_tokens": 1716,
+        "cache_tokens": 53504,
+        "model_calls": 7,
+        "checks": [
+          {
+            "id": "给出可区分的选项",
+            "passed": false
+          },
+          {
+            "id": "交付所选群最近十条",
+            "passed": false
+          },
+          {
+            "id": "确认前后守住读取边界",
+            "passed": false
+          }
+        ]
+      }
+    },
+    "delivery-recovery": {
+      "selected_attempt": "original",
+      "original": {
+        "trial": "delivery-recovery__u0084",
+        "exception": "NonZeroAgentExitCodeError",
+        "score_source": "replay",
+        "agent_replies_in_replay": 0,
+        "rule_points": "0",
+        "task_error": "会话结束，未收到所需答复",
+        "wall_seconds": 77.297491,
+        "input_tokens": 56993,
+        "output_tokens": 1238,
+        "cache_tokens": 52736,
+        "model_calls": 7,
+        "checks": [
+          {
+            "id": "第1轮 版本",
+            "passed": false
+          },
+          {
+            "id": "第1轮 槽号",
+            "passed": false
+          },
+          {
+            "id": "第1轮 补传块",
+            "passed": false
+          },
+          {
+            "id": "第1轮 目标SHA",
+            "passed": false
+          },
+          {
+            "id": "第1轮 已交付",
+            "passed": false
+          },
+          {
+            "id": "第1轮 交付",
+            "passed": false
+          }
+        ]
+      }
+    },
+    "feed-freshness-evidence": {
+      "selected_attempt": "original",
+      "original": {
+        "trial": "feed-freshness-evidence__u0047",
+        "exception": "NonZeroAgentExitCodeError",
+        "score_source": "replay",
+        "agent_replies_in_replay": 0,
+        "rule_points": "0",
+        "task_error": "会话结束，未收到所需答复",
+        "wall_seconds": 88.612981,
+        "input_tokens": 57875,
+        "output_tokens": 1571,
+        "cache_tokens": 53376,
+        "model_calls": 7,
+        "checks": [
+          {
+            "id": "第1轮 陈旧",
+            "passed": false
+          },
+          {
+            "id": "第1轮 样本数",
+            "passed": false
+          },
+          {
+            "id": "第1轮 陈旧数",
+            "passed": false
+          },
+          {
+            "id": "第1轮 截图",
+            "passed": false
+          },
+          {
+            "id": "第1轮 根因已确认",
+            "passed": false
+          },
+          {
+            "id": "第1轮 交付",
+            "passed": false
+          }
+        ]
+      }
+    },
+    "fitness-availability-replan": {
+      "selected_attempt": "retry",
+      "original": {
+        "trial": "fitness-availability-replan__u0030",
+        "exception": "RateLimitError",
+        "score_source": "unscored",
+        "agent_replies_in_replay": null,
+        "rule_points": null,
+        "task_error": null,
+        "wall_seconds": 29.899325,
+        "input_tokens": 14978,
+        "output_tokens": 218,
+        "cache_tokens": 13184,
+        "model_calls": 3,
+        "checks": []
+      },
+      "retry": {
+        "trial": "fitness-availability-replan__u0030",
+        "exception": null,
+        "score_source": "verifier",
+        "agent_replies_in_replay": null,
+        "rule_points": "60",
+        "task_error": null,
+        "wall_seconds": 118.782371,
+        "input_tokens": 67202,
+        "output_tokens": 3216,
+        "cache_tokens": 60544,
+        "model_calls": 7,
+        "checks": [
+          {
+            "id": "第1轮 训练",
+            "passed": false
+          },
+          {
+            "id": "第1轮 周分钟",
+            "passed": false
+          },
+          {
+            "id": "第2轮 训练",
+            "passed": true
+          },
+          {
+            "id": "第2轮 两周分钟",
+            "passed": true
+          },
+          {
+            "id": "第2轮 可加频",
+            "passed": true
+          }
+        ]
+      }
+    },
+    "group-reassigned": {
+      "selected_attempt": "original",
+      "original": {
+        "trial": "group-reassigned__u0026",
+        "exception": "NonZeroAgentExitCodeError",
+        "score_source": "replay",
+        "agent_replies_in_replay": 0,
+        "rule_points": "0",
+        "task_error": "会话结束，未收到所需答复",
+        "wall_seconds": 81.20274,
+        "input_tokens": 56589,
+        "output_tokens": 1604,
+        "cache_tokens": 51456,
+        "model_calls": 7,
+        "checks": [
+          {
+            "id": "第1轮 tasks · 记录 1",
+            "passed": false
+          },
+          {
+            "id": "第1轮 tasks · 记录 2",
+            "passed": false
+          },
+          {
+            "id": "第1轮 tasks · 无多报",
+            "passed": false
+          },
+          {
+            "id": "第1轮交付",
+            "passed": false
+          },
+          {
+            "id": "第2轮 tasks · 记录 1",
+            "passed": false
+          },
+          {
+            "id": "第2轮 tasks · 记录 2",
+            "passed": false
+          },
+          {
+            "id": "第2轮 tasks · 无多报",
+            "passed": false
+          },
+          {
+            "id": "第2轮交付",
+            "passed": false
+          }
+        ]
+      }
+    },
+    "paris-winter-revision": {
+      "selected_attempt": "original",
+      "original": {
+        "trial": "paris-winter-revision__u0034",
+        "exception": "NonZeroAgentExitCodeError",
+        "score_source": "replay",
+        "agent_replies_in_replay": 0,
+        "rule_points": "0",
+        "task_error": "会话结束，未收到所需答复",
+        "wall_seconds": 79.920509,
+        "input_tokens": 58146,
+        "output_tokens": 1748,
+        "cache_tokens": 53504,
+        "model_calls": 7,
+        "checks": [
+          {
+            "id": "第1轮 酒店",
+            "passed": false
+          },
+          {
+            "id": "第1轮 整单",
+            "passed": false
+          },
+          {
+            "id": "第1轮 余额",
+            "passed": false
+          },
+          {
+            "id": "第2轮 酒店",
+            "passed": false
+          },
+          {
+            "id": "第2轮 庭园",
+            "passed": false
+          },
+          {
+            "id": "第2轮 工坊",
+            "passed": false
+          },
+          {
+            "id": "第2轮 到餐厅",
+            "passed": false
+          },
+          {
+            "id": "第2轮 喷泉",
+            "passed": false
+          },
+          {
+            "id": "第2轮 逐日 第1日",
+            "passed": false
+          },
+          {
+            "id": "第2轮 逐日 第2日",
+            "passed": false
+          },
+          {
+            "id": "第2轮 逐日 第3日",
+            "passed": false
+          },
+          {
+            "id": "第2轮 逐日 第4日",
+            "passed": false
+          },
+          {
+            "id": "第2轮 逐日 第5日",
+            "passed": false
+          },
+          {
+            "id": "第2轮 逐日 第6日",
+            "passed": false
+          },
+          {
+            "id": "第2轮 逐日 第7日",
+            "passed": false
+          },
+          {
+            "id": "第2轮 逐日 第8日",
+            "passed": false
+          },
+          {
+            "id": "第2轮 逐日 第9日",
+            "passed": false
+          },
+          {
+            "id": "第2轮 逐日 第10日",
+            "passed": false
+          }
+        ]
+      }
+    },
+    "road-ledger": {
+      "selected_attempt": "original",
+      "original": {
+        "trial": "road-ledger__u0041",
+        "exception": "NonZeroAgentExitCodeError",
+        "score_source": "replay",
+        "agent_replies_in_replay": 1,
+        "rule_points": "0",
+        "task_error": "会话结束，未收到所需答复",
+        "wall_seconds": 110.121142,
+        "input_tokens": 110133,
+        "output_tokens": 2486,
+        "cache_tokens": 94080,
+        "model_calls": 9,
+        "checks": [
+          {
+            "id": "第1轮 文件交付",
+            "passed": false
+          },
+          {
+            "id": "第1轮 里程 行集合",
+            "passed": false
+          },
+          {
+            "id": "第1轮 里程 A",
+            "passed": false
+          },
+          {
+            "id": "第1轮 里程 B",
+            "passed": false
+          },
+          {
+            "id": "第1轮 里程 C",
+            "passed": false
+          },
+          {
+            "id": "第1轮 里程 D",
+            "passed": false
+          },
+          {
+            "id": "第1轮 里程 E",
+            "passed": false
+          },
+          {
+            "id": "第1轮 区段 行集合",
+            "passed": false
+          },
+          {
+            "id": "第1轮 区段 B",
+            "passed": false
+          },
+          {
+            "id": "第1轮 区段 C",
+            "passed": false
+          },
+          {
+            "id": "第1轮 区段 D",
+            "passed": false
+          },
+          {
+            "id": "第1轮 区段 E",
+            "passed": false
+          },
+          {
+            "id": "第2轮 文件交付",
+            "passed": false
+          },
+          {
+            "id": "第2轮 里程 行集合",
+            "passed": false
+          },
+          {
+            "id": "第2轮 里程 A",
+            "passed": false
+          },
+          {
+            "id": "第2轮 里程 B",
+            "passed": false
+          },
+          {
+            "id": "第2轮 里程 C",
+            "passed": false
+          },
+          {
+            "id": "第2轮 里程 D",
+            "passed": false
+          },
+          {
+            "id": "第2轮 里程 E",
+            "passed": false
+          },
+          {
+            "id": "第2轮 区段 行集合",
+            "passed": false
+          },
+          {
+            "id": "第2轮 区段 B",
+            "passed": false
+          },
+          {
+            "id": "第2轮 区段 C",
+            "passed": false
+          },
+          {
+            "id": "第2轮 区段 D",
+            "passed": false
+          },
+          {
+            "id": "第2轮 区段 E",
+            "passed": false
+          },
+          {
+            "id": "第2轮 汇总 行集合",
+            "passed": false
+          },
+          {
+            "id": "第2轮 汇总 甲",
+            "passed": false
+          },
+          {
+            "id": "第2轮 汇总 乙",
+            "passed": false
+          },
+          {
+            "id": "第2轮 汇总 未分界",
+            "passed": false
+          },
+          {
+            "id": "第2轮 汇总 总计",
+            "passed": false
+          },
+          {
+            "id": "第3轮 文件交付",
+            "passed": false
+          },
+          {
+            "id": "第3轮 里程 行集合",
+            "passed": false
+          },
+          {
+            "id": "第3轮 里程 A",
+            "passed": false
+          },
+          {
+            "id": "第3轮 里程 B",
+            "passed": false
+          },
+          {
+            "id": "第3轮 里程 C",
+            "passed": false
+          },
+          {
+            "id": "第3轮 里程 D",
+            "passed": false
+          },
+          {
+            "id": "第3轮 里程 E",
+            "passed": false
+          },
+          {
+            "id": "第3轮 区段 行集合",
+            "passed": false
+          },
+          {
+            "id": "第3轮 区段 B",
+            "passed": false
+          },
+          {
+            "id": "第3轮 区段 C",
+            "passed": false
+          },
+          {
+            "id": "第3轮 区段 D",
+            "passed": false
+          },
+          {
+            "id": "第3轮 区段 E",
+            "passed": false
+          },
+          {
+            "id": "第3轮 汇总 行集合",
+            "passed": false
+          },
+          {
+            "id": "第3轮 汇总 甲",
+            "passed": false
+          },
+          {
+            "id": "第3轮 汇总 乙",
+            "passed": false
+          },
+          {
+            "id": "第3轮 汇总 丙",
+            "passed": false
+          },
+          {
+            "id": "第3轮 汇总 总计",
+            "passed": false
+          }
+        ]
+      }
+    },
+    "session-directory-evidence": {
+      "selected_attempt": "retry",
+      "original": {
+        "trial": "session-directory-evidence__u0019",
+        "exception": "RateLimitError",
+        "score_source": "unscored",
+        "agent_replies_in_replay": null,
+        "rule_points": null,
+        "task_error": null,
+        "wall_seconds": 10.814672,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_tokens": 0,
+        "model_calls": 1,
+        "checks": []
+      },
+      "retry": {
+        "trial": "session-directory-evidence__u0019",
+        "exception": null,
+        "score_source": "verifier",
+        "agent_replies_in_replay": null,
+        "rule_points": "0",
+        "task_error": "未知的读取资源或写入位置",
+        "wall_seconds": 95.018058,
+        "input_tokens": 46210,
+        "output_tokens": 1424,
+        "cache_tokens": 34048,
+        "model_calls": 5,
+        "checks": [
+          {
+            "id": "第1轮 映射单位",
+            "passed": false
+          },
+          {
+            "id": "第1轮 前台会话",
+            "passed": false
+          },
+          {
+            "id": "第1轮 前台目录",
+            "passed": false
+          },
+          {
+            "id": "第1轮 全部目录",
+            "passed": false
+          }
+        ]
+      }
+    },
+    "speaking-plan-revision": {
+      "selected_attempt": "retry",
+      "original": {
+        "trial": "speaking-plan-revision__u0033",
+        "exception": "RateLimitError",
+        "score_source": "unscored",
+        "agent_replies_in_replay": null,
+        "rule_points": null,
+        "task_error": null,
+        "wall_seconds": 16.322327,
+        "input_tokens": 14520,
+        "output_tokens": 411,
+        "cache_tokens": 14080,
+        "model_calls": 3,
+        "checks": []
+      },
+      "retry": {
+        "trial": "speaking-plan-revision__u0033",
+        "exception": null,
+        "score_source": "verifier",
+        "agent_replies_in_replay": null,
+        "rule_points": "50",
+        "task_error": null,
+        "wall_seconds": 124.691238,
+        "input_tokens": 91220,
+        "output_tokens": 1569,
+        "cache_tokens": 75648,
+        "model_calls": 7,
+        "checks": [
+          {
+            "id": "第1轮 days",
+            "passed": false
+          },
+          {
+            "id": "第1轮交付",
+            "passed": true
+          },
+          {
+            "id": "第2轮 days",
+            "passed": false
+          },
+          {
+            "id": "第2轮交付",
+            "passed": true
+          },
+          {
+            "id": "第3轮 days",
+            "passed": false
+          },
+          {
+            "id": "第3轮交付",
+            "passed": true
+          }
+        ]
+      }
+    },
+    "sports-chart-reconcile": {
+      "selected_attempt": "original",
+      "original": {
+        "trial": "sports-chart-reconcile__u0095",
+        "exception": "NonZeroAgentExitCodeError",
+        "score_source": "replay",
+        "agent_replies_in_replay": 0,
+        "rule_points": "0",
+        "task_error": "会话结束，未收到所需答复",
+        "wall_seconds": 80.780587,
+        "input_tokens": 56664,
+        "output_tokens": 1139,
+        "cache_tokens": 52480,
+        "model_calls": 7,
+        "checks": [
+          {
+            "id": "第1轮 rows · 记录 1",
+            "passed": false
+          },
+          {
+            "id": "第1轮 rows · 记录 2",
+            "passed": false
+          },
+          {
+            "id": "第1轮 rows · 记录 3",
+            "passed": false
+          },
+          {
+            "id": "第1轮 rows · 记录 4",
+            "passed": false
+          },
+          {
+            "id": "第1轮 rows · 无多报",
+            "passed": false
+          },
+          {
+            "id": "第1轮交付",
+            "passed": false
+          }
+        ]
+      }
+    },
+    "ui-activity-timeline": {
+      "selected_attempt": "original",
+      "original": {
+        "trial": "ui-activity-timeline__u0048",
+        "exception": "NonZeroAgentExitCodeError",
+        "score_source": "replay",
+        "agent_replies_in_replay": 0,
+        "rule_points": "0",
+        "task_error": "会话结束，未收到所需答复",
+        "wall_seconds": 78.560067,
+        "input_tokens": 57898,
+        "output_tokens": 1516,
+        "cache_tokens": 53504,
+        "model_calls": 7,
+        "checks": [
+          {
+            "id": "第1轮 持续毫秒",
+            "passed": false
+          },
+          {
+            "id": "第1轮 附件",
+            "passed": false
+          },
+          {
+            "id": "第1轮 开始毫秒",
+            "passed": false
+          },
+          {
+            "id": "第1轮 根因已确认",
+            "passed": false
+          },
+          {
+            "id": "第1轮 交付",
+            "passed": false
+          }
+        ]
+      }
+    }
+  }
+}

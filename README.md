@@ -8,7 +8,15 @@ Challenge100 用 100 道从真实用户轨迹改编的题目评测 agent。每�
 
 ## 当前实测结果
 
-[查看三个客户端的百题规则分、混合分、耗时与 token，以及 25 题 A/B 对照](results/2026-12-10/README.md)。逐题成绩与重试记录均可下载为 CSV。
+同一模型 `DeepSeek-V4.1-Flash-1017` 经 Nullius 运行三个客户端，每端 100 题（12 月 10 日首测，12 月 11 日补测并复核 DigitalMate）。
+
+| 客户端 | 取得正式判分 | 规则均分 | 中断题整题计零后的均分 |
+|---|---:|---:|---:|
+| Codex CLI | 100/100 | 89.97 | 81.93 |
+| Claude Code | 100/100 | 87.35 | 68.79 |
+| DigitalMate | 90/100 | 73.31 | 62.29 |
+
+两种均分都计入全部 100 题。DigitalMate 的 90 题有在线判分回执，另 10 题用同版判分器回放已有作答。规则均分保留中断前取得的分数。[本轮与历史成绩、耗时及用量、25 题配对实验](results/2026-12-10/README.md) · [本轮逐题 CSV](results/2026-12-10/challenge100-nullius.csv)
 
 ## 先看三道题
 
@@ -46,7 +54,7 @@ node tools/show-case.mjs road-ledger
 node run.mjs --task road-ledger --agent reference
 ```
 
-省略 `--task` 即运行全部 100 题。`reference` 执行预设的正确操作，`faulty` 按题目预设引入错误，两者用于检验判分器。接入真实客户端时可以换用 Codex CLI、Claude Code 适配器，或通过 Nullius 对接 DigitalMate。[客户端接入说明](agents/live/README.md) · [Nullius 配置](nullius/standard.json)
+省略 `--task` 即运行全部 100 题。`reference` 执行预设的正确操作，`faulty` 按题目预设引入错误，两者用于检验判分器。正式评测通过同一套 Nullius 入口运行 Codex、Claude Code 和 DigitalMate，共用题单和判分器。可先跑杭州改线题，再运行全部百题。[统一评测命令与环境配置](agents/live/README.md) · [Nullius 配置](nullius/standard.json)
 
 ```sh
 node run.mjs --agent reference
