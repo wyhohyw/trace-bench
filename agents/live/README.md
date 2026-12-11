@@ -1,6 +1,6 @@
 # 使用 Nullius 评测真实客户端
 
-Codex、Claude Code、DigitalMate 共用 `nullius/driver.mjs`、冻结数据集 `frozen` 和每题的 verifier。入口固定 Nullius 提交和客户端定义，默认仅运行杭州改线题 `travel`。一次 `all` 作业让三者使用同一题单、模型 ID 和 provider，每个客户端各在独立容器中作答。
+Codex、Claude Code、DigitalMate 和 DSH 共用 `nullius/driver.mjs`、冻结数据集 `frozen` 和每题的 verifier。入口固定 Nullius 提交和客户端定义，默认仅运行杭州改线题 `travel`。一次 `all` 作业让四个客户端使用同一题单、模型 ID 和 provider，每个客户端各在独立容器中作答。
 
 ## 准备
 
@@ -35,7 +35,7 @@ python nullius/run.py all --task travel --model DeepSeek-V4.1-Flash-1017 --provi
 python nullius/run.py all --all-tasks --model DeepSeek-V4.1-Flash-1017 --provider custom
 ```
 
-把 `all` 换成 `codex`、`claude-code` 、`digitalmate` 或 `dsh` 可单跑或复测一个客户端。每次运行会打印新的结果目录，默认在 `~/nullius-jobs/`，可用 `--jobs` 更改。目录中的 `plan.json` 记录版本、题目范围和模型配置，各客户端子目录内保存 Nullius 原始作业。逐题核对 `result.json` 和 `verifier/score.json`，区分执行故障和判分器给出的零分。`summary.json` 在每个客户端结束后写入，列出实得均分、已判分题数和未判分题号。均分以每个参与者计划的题数为分母，故障或缺失作答按零分计。
+把 `all` 换成 `codex`、`claude-code`、`digitalmate` 或 `dsh` 可单跑或复测一个客户端。每次运行会打印新的结果目录，默认在 `~/nullius-jobs/`，可用 `--jobs` 更改。目录中的 `plan.json` 记录版本、题目范围和模型配置，各客户端子目录内保存 Nullius 原始作业。逐题核对 `result.json` 和 `verifier/score.json`，区分执行故障和判分器给出的零分。`summary.json` 在每个客户端结束后写入，列出实得均分、已判分题数和未判分题号。均分以每个参与者计划的题数为分母，故障或缺失作答按零分计。
 
 ## 原有 CLI 入口
 

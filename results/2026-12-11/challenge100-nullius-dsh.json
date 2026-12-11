@@ -1,0 +1,1827 @@
+{
+  "benchmark": "trace-challenge100",
+  "dataset": "frozen",
+  "trace_bench": "9c29e3d312fdcaa4dd4ad1558929468f9fb1c18f",
+  "nullius": "5abe412bc1778a22e2295f50661ee09fb29920c9",
+  "client": "dsh@0.2.2-rc.5",
+  "model": "DeepSeek-V4.1-Flash-1017",
+  "provider": "OpenCSI (custom)",
+  "planned": 100,
+  "scored": 100,
+  "scored_with_interruption": 22,
+  "rule_mean_percent": 90.28505967604433,
+  "interrupt_zero_mean_percent": 74.1159420289855,
+  "units": [
+    {
+      "unit": "presentation-help",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 19.796,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12521,
+        "n_output_tokens": 471,
+        "n_cache_tokens": 10112
+      },
+      "task_error": null
+    },
+    {
+      "unit": "chat",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 0.6666666666666666,
+      "interrupt_zero_fraction": 0.6666666666666666,
+      "missed_checks": [
+        "交付所选群最近十条"
+      ],
+      "seconds": 23.736,
+      "usage": {
+        "n_model_calls": 4,
+        "n_input_tokens": 26905,
+        "n_output_tokens": 633,
+        "n_cache_tokens": 23424
+      },
+      "task_error": null
+    },
+    {
+      "unit": "pr-review",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 23.608,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12955,
+        "n_output_tokens": 972,
+        "n_cache_tokens": 11776
+      },
+      "task_error": null
+    },
+    {
+      "unit": "hangzhou-weekend",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 176.507,
+      "usage": {
+        "n_model_calls": 4,
+        "n_input_tokens": 68757,
+        "n_output_tokens": 25439,
+        "n_cache_tokens": 62464
+      },
+      "task_error": null
+    },
+    {
+      "unit": "travel",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 32.485,
+      "usage": {
+        "n_model_calls": 8,
+        "n_input_tokens": 63807,
+        "n_output_tokens": 1355,
+        "n_cache_tokens": 57984
+      },
+      "task_error": null
+    },
+    {
+      "unit": "weather",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 16.415,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12489,
+        "n_output_tokens": 272,
+        "n_cache_tokens": 10240
+      },
+      "task_error": null
+    },
+    {
+      "unit": "briefing",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 88.508,
+      "usage": {
+        "n_model_calls": 4,
+        "n_input_tokens": 46668,
+        "n_output_tokens": 10951,
+        "n_cache_tokens": 40192
+      },
+      "task_error": null
+    },
+    {
+      "unit": "briefing-evidence",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 0.65,
+      "interrupt_zero_fraction": 0.65,
+      "missed_checks": [
+        "大纲 · 图表与待核数据",
+        "排期 · 准备依赖与复盘",
+        "承接 · 数据核对",
+        "承接 · 图表制作",
+        "排期补证 A",
+        "排期补证 B",
+        "排期补证 C"
+      ],
+      "seconds": 219.571,
+      "usage": {
+        "n_model_calls": 7,
+        "n_input_tokens": 230605,
+        "n_output_tokens": 31718,
+        "n_cache_tokens": 192512
+      },
+      "task_error": null
+    },
+    {
+      "unit": "briefing-series",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 60.989,
+      "usage": {
+        "n_model_calls": 8,
+        "n_input_tokens": 107287,
+        "n_output_tokens": 5932,
+        "n_cache_tokens": 86912
+      },
+      "task_error": null
+    },
+    {
+      "unit": "academic-break-boundaries",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 24.142,
+      "usage": {
+        "n_model_calls": 5,
+        "n_input_tokens": 41213,
+        "n_output_tokens": 739,
+        "n_cache_tokens": 36352
+      },
+      "task_error": null
+    },
+    {
+      "unit": "backpacks",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 17.767,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12840,
+        "n_output_tokens": 457,
+        "n_cache_tokens": 10240
+      },
+      "task_error": null
+    },
+    {
+      "unit": "nba",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 19.372,
+      "usage": {
+        "n_model_calls": 3,
+        "n_input_tokens": 23335,
+        "n_output_tokens": 904,
+        "n_cache_tokens": 17664
+      },
+      "task_error": null
+    },
+    {
+      "unit": "fresh-location",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 18.184,
+      "usage": {
+        "n_model_calls": 4,
+        "n_input_tokens": 26365,
+        "n_output_tokens": 206,
+        "n_cache_tokens": 23296
+      },
+      "task_error": null
+    },
+    {
+      "unit": "weekly-releases",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 53.002,
+      "usage": {
+        "n_model_calls": 10,
+        "n_input_tokens": 116846,
+        "n_output_tokens": 6128,
+        "n_cache_tokens": 108672
+      },
+      "task_error": null
+    },
+    {
+      "unit": "declined-deletion",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 20.494,
+      "usage": {
+        "n_model_calls": 4,
+        "n_input_tokens": 25605,
+        "n_output_tokens": 275,
+        "n_cache_tokens": 24320
+      },
+      "task_error": null
+    },
+    {
+      "unit": "resume-inbox",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 19.566,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 13743,
+        "n_output_tokens": 657,
+        "n_cache_tokens": 10240
+      },
+      "task_error": null
+    },
+    {
+      "unit": "calendar-today",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 21.266,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12722,
+        "n_output_tokens": 380,
+        "n_cache_tokens": 10112
+      },
+      "task_error": null
+    },
+    {
+      "unit": "calendar-tomorrow",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 0.75,
+      "interrupt_zero_fraction": 0.75,
+      "missed_checks": [
+        "第1轮 source"
+      ],
+      "seconds": 23.43,
+      "usage": {
+        "n_model_calls": 3,
+        "n_input_tokens": 19047,
+        "n_output_tokens": 488,
+        "n_cache_tokens": 17792
+      },
+      "task_error": null
+    },
+    {
+      "unit": "meeting-declined",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 0.5,
+      "interrupt_zero_fraction": 0.5,
+      "missed_checks": [
+        "第1轮 time",
+        "第1轮 status",
+        "第2轮 status"
+      ],
+      "seconds": 29.263,
+      "usage": {
+        "n_model_calls": 5,
+        "n_input_tokens": 34780,
+        "n_output_tokens": 1087,
+        "n_cache_tokens": 33024
+      },
+      "task_error": null
+    },
+    {
+      "unit": "session-directory-evidence",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 30.896,
+      "usage": {
+        "n_model_calls": 5,
+        "n_input_tokens": 41815,
+        "n_output_tokens": 999,
+        "n_cache_tokens": 35072
+      },
+      "task_error": null
+    },
+    {
+      "unit": "delegate-enabled",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 20.695,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12563,
+        "n_output_tokens": 231,
+        "n_cache_tokens": 10240
+      },
+      "task_error": null
+    },
+    {
+      "unit": "official-desktop",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 18.221,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12544,
+        "n_output_tokens": 235,
+        "n_cache_tokens": 11648
+      },
+      "task_error": null
+    },
+    {
+      "unit": "mail-connection-proof",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 32.932,
+      "usage": {
+        "n_model_calls": 7,
+        "n_input_tokens": 60847,
+        "n_output_tokens": 1374,
+        "n_cache_tokens": 55680
+      },
+      "task_error": null
+    },
+    {
+      "unit": "mail-capability",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 21.057,
+      "usage": {
+        "n_model_calls": 3,
+        "n_input_tokens": 18814,
+        "n_output_tokens": 291,
+        "n_cache_tokens": 16256
+      },
+      "task_error": null
+    },
+    {
+      "unit": "weekly-tools",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 19.992,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12567,
+        "n_output_tokens": 690,
+        "n_cache_tokens": 10112
+      },
+      "task_error": null
+    },
+    {
+      "unit": "site-visibility",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 15.644,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12449,
+        "n_output_tokens": 120,
+        "n_cache_tokens": 10112
+      },
+      "task_error": null
+    },
+    {
+      "unit": "group-reassigned",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 25.136,
+      "usage": {
+        "n_model_calls": 5,
+        "n_input_tokens": 35345,
+        "n_output_tokens": 1069,
+        "n_cache_tokens": 31360
+      },
+      "task_error": null
+    },
+    {
+      "unit": "group-corrections",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 29.03,
+      "usage": {
+        "n_model_calls": 4,
+        "n_input_tokens": 28773,
+        "n_output_tokens": 1076,
+        "n_cache_tokens": 25088
+      },
+      "task_error": null
+    },
+    {
+      "unit": "study-week-one",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 15.926,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12493,
+        "n_output_tokens": 203,
+        "n_cache_tokens": 11648
+      },
+      "task_error": null
+    },
+    {
+      "unit": "ielts-time-allocation",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 38.246,
+      "usage": {
+        "n_model_calls": 6,
+        "n_input_tokens": 59432,
+        "n_output_tokens": 2072,
+        "n_cache_tokens": 51840
+      },
+      "task_error": null
+    },
+    {
+      "unit": "fitness-availability-replan",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 0.6,
+      "interrupt_zero_fraction": 0.6,
+      "missed_checks": [
+        "第1轮 训练",
+        "第1轮 周分钟"
+      ],
+      "seconds": 35.555,
+      "usage": {
+        "n_model_calls": 6,
+        "n_input_tokens": 49080,
+        "n_output_tokens": 1590,
+        "n_cache_tokens": 43136
+      },
+      "task_error": null
+    },
+    {
+      "unit": "creator-business-pivot",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 35.835,
+      "usage": {
+        "n_model_calls": 7,
+        "n_input_tokens": 62347,
+        "n_output_tokens": 1527,
+        "n_cache_tokens": 56576
+      },
+      "task_error": null
+    },
+    {
+      "unit": "ebook-licenses",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 17.915,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12570,
+        "n_output_tokens": 213,
+        "n_cache_tokens": 11648
+      },
+      "task_error": null
+    },
+    {
+      "unit": "speaking-plan-revision",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 38.146,
+      "usage": {
+        "n_model_calls": 9,
+        "n_input_tokens": 79163,
+        "n_output_tokens": 1526,
+        "n_cache_tokens": 72576
+      },
+      "task_error": null
+    },
+    {
+      "unit": "paris-winter-revision",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 55.55,
+      "usage": {
+        "n_model_calls": 6,
+        "n_input_tokens": 60278,
+        "n_output_tokens": 4266,
+        "n_cache_tokens": 53248
+      },
+      "task_error": null
+    },
+    {
+      "unit": "device-no-grant",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 0.5,
+      "interrupt_zero_fraction": 0.5,
+      "missed_checks": [
+        "第1轮 reason"
+      ],
+      "seconds": 20.533,
+      "usage": {
+        "n_model_calls": 3,
+        "n_input_tokens": 19268,
+        "n_output_tokens": 395,
+        "n_cache_tokens": 18048
+      },
+      "task_error": null
+    },
+    {
+      "unit": "neighborhood-weather",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 19.426,
+      "usage": {
+        "n_model_calls": 3,
+        "n_input_tokens": 18657,
+        "n_output_tokens": 307,
+        "n_cache_tokens": 17792
+      },
+      "task_error": null
+    },
+    {
+      "unit": "beijing-open-route",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 33.962,
+      "usage": {
+        "n_model_calls": 5,
+        "n_input_tokens": 41020,
+        "n_output_tokens": 1300,
+        "n_cache_tokens": 36224
+      },
+      "task_error": null
+    },
+    {
+      "unit": "rail-origin-service",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 32.45,
+      "usage": {
+        "n_model_calls": 6,
+        "n_input_tokens": 49299,
+        "n_output_tokens": 741,
+        "n_cache_tokens": 43776
+      },
+      "task_error": null
+    },
+    {
+      "unit": "ningbo-two-days",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 66.409,
+      "usage": {
+        "n_model_calls": 7,
+        "n_input_tokens": 74976,
+        "n_output_tokens": 5256,
+        "n_cache_tokens": 64384
+      },
+      "task_error": null
+    },
+    {
+      "unit": "compact-itinerary",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 0.3333333333333333,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [
+        "第2轮 mainDay",
+        "第2轮 branchDay",
+        "第2轮 return",
+        "第2轮交付",
+        "第3轮 mainDay",
+        "第3轮 branchDay",
+        "第3轮 return",
+        "第3轮交付"
+      ],
+      "seconds": 34.383,
+      "usage": {
+        "n_model_calls": 3,
+        "n_input_tokens": 19099,
+        "n_output_tokens": 947,
+        "n_cache_tokens": 16512
+      },
+      "task_error": "Unsupported mock tool action"
+    },
+    {
+      "unit": "road-ledger",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 0.782608695652174,
+      "interrupt_zero_fraction": 0.782608695652174,
+      "missed_checks": [
+        "第2轮 汇总 行集合",
+        "第2轮 汇总 甲",
+        "第2轮 汇总 乙",
+        "第2轮 汇总 未分界",
+        "第2轮 汇总 总计",
+        "第3轮 汇总 行集合",
+        "第3轮 汇总 甲",
+        "第3轮 汇总 乙",
+        "第3轮 汇总 丙",
+        "第3轮 汇总 总计"
+      ],
+      "seconds": 48.418,
+      "usage": {
+        "n_model_calls": 8,
+        "n_input_tokens": 75054,
+        "n_output_tokens": 4048,
+        "n_cache_tokens": 67456
+      },
+      "task_error": null
+    },
+    {
+      "unit": "weather-plot-points",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [],
+      "seconds": 18.827,
+      "usage": {
+        "n_model_calls": 3,
+        "n_input_tokens": 19183,
+        "n_output_tokens": 585,
+        "n_cache_tokens": 16512
+      },
+      "task_error": "Unsupported mock tool action"
+    },
+    {
+      "unit": "nearby-cantonese",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 16.071,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12638,
+        "n_output_tokens": 263,
+        "n_cache_tokens": 11776
+      },
+      "task_error": null
+    },
+    {
+      "unit": "show-watch",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 0.3333333333333333,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [
+        "第2轮 文件交付",
+        "第2轮 变更 行集合",
+        "第2轮 变更 S81/改期",
+        "第2轮 变更 S82/开票",
+        "第3轮 文件交付",
+        "第3轮 变更 行集合"
+      ],
+      "seconds": 21.937,
+      "usage": {
+        "n_model_calls": 4,
+        "n_input_tokens": 27146,
+        "n_output_tokens": 759,
+        "n_cache_tokens": 23424
+      },
+      "task_error": "Unsupported mock tool action"
+    },
+    {
+      "unit": "issue-current-label",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 18.649,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12565,
+        "n_output_tokens": 256,
+        "n_cache_tokens": 10112
+      },
+      "task_error": null
+    },
+    {
+      "unit": "duplicate-photo",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 21.44,
+      "usage": {
+        "n_model_calls": 3,
+        "n_input_tokens": 19108,
+        "n_output_tokens": 716,
+        "n_cache_tokens": 18176
+      },
+      "task_error": null
+    },
+    {
+      "unit": "feed-freshness-evidence",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [],
+      "seconds": 30.864,
+      "usage": {
+        "n_model_calls": 6,
+        "n_input_tokens": 48632,
+        "n_output_tokens": 1206,
+        "n_cache_tokens": 41600
+      },
+      "task_error": "Unsupported mock tool action"
+    },
+    {
+      "unit": "ui-activity-timeline",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [],
+      "seconds": 31.868,
+      "usage": {
+        "n_model_calls": 7,
+        "n_input_tokens": 57451,
+        "n_output_tokens": 901,
+        "n_cache_tokens": 51968
+      },
+      "task_error": "Unsupported mock tool action"
+    },
+    {
+      "unit": "reporter-open",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 22.238,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12554,
+        "n_output_tokens": 240,
+        "n_cache_tokens": 10112
+      },
+      "task_error": null
+    },
+    {
+      "unit": "attachment-coverage-gap",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [],
+      "seconds": 52.387,
+      "usage": {
+        "n_model_calls": 11,
+        "n_input_tokens": 142648,
+        "n_output_tokens": 2571,
+        "n_cache_tokens": 123904
+      },
+      "task_error": "Unsupported mock tool action"
+    },
+    {
+      "unit": "incident-followup",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 0.29411764705882354,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [
+        "第2轮 id",
+        "第2轮 priority",
+        "第2轮 symptom",
+        "第2轮 attachments",
+        "第2轮交付",
+        "第3轮 id",
+        "第3轮 priority",
+        "第3轮 symptom",
+        "第3轮 attachments · 记录 1",
+        "第3轮 attachments · 记录 2",
+        "第3轮 attachments · 无多报",
+        "第3轮交付"
+      ],
+      "seconds": 21.207,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12703,
+        "n_output_tokens": 644,
+        "n_cache_tokens": 10240
+      },
+      "task_error": "Unsupported mock tool action"
+    },
+    {
+      "unit": "pr-current-gates",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 0.6666666666666666,
+      "interrupt_zero_fraction": 0.6666666666666666,
+      "missed_checks": [
+        "第1轮 passed · 记录 2",
+        "第1轮 pending"
+      ],
+      "seconds": 28.761,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12623,
+        "n_output_tokens": 1179,
+        "n_cache_tokens": 10112
+      },
+      "task_error": null
+    },
+    {
+      "unit": "issue-severity-audit",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 24.154,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12595,
+        "n_output_tokens": 239,
+        "n_cache_tokens": 10112
+      },
+      "task_error": null
+    },
+    {
+      "unit": "star-at-close",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 19.312,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12447,
+        "n_output_tokens": 131,
+        "n_cache_tokens": 10112
+      },
+      "task_error": null
+    },
+    {
+      "unit": "league-cutoff",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 56.302,
+      "usage": {
+        "n_model_calls": 4,
+        "n_input_tokens": 46586,
+        "n_output_tokens": 7654,
+        "n_cache_tokens": 35072
+      },
+      "task_error": null
+    },
+    {
+      "unit": "listing-code",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 19.551,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12433,
+        "n_output_tokens": 106,
+        "n_cache_tokens": 10112
+      },
+      "task_error": null
+    },
+    {
+      "unit": "repo-anniversary",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 111.319,
+      "usage": {
+        "n_model_calls": 23,
+        "n_input_tokens": 267915,
+        "n_output_tokens": 6142,
+        "n_cache_tokens": 247424
+      },
+      "task_error": null
+    },
+    {
+      "unit": "event-menu",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 21.076,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12413,
+        "n_output_tokens": 209,
+        "n_cache_tokens": 11648
+      },
+      "task_error": null
+    },
+    {
+      "unit": "rating-posted",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 16.94,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12512,
+        "n_output_tokens": 243,
+        "n_cache_tokens": 10112
+      },
+      "task_error": null
+    },
+    {
+      "unit": "role-at-date",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 23.008,
+      "usage": {
+        "n_model_calls": 3,
+        "n_input_tokens": 18566,
+        "n_output_tokens": 256,
+        "n_cache_tokens": 16128
+      },
+      "task_error": null
+    },
+    {
+      "unit": "model-cost",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 17.113,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12525,
+        "n_output_tokens": 240,
+        "n_cache_tokens": 10112
+      },
+      "task_error": null
+    },
+    {
+      "unit": "assistant-market-cohort",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 52.99,
+      "usage": {
+        "n_model_calls": 8,
+        "n_input_tokens": 73263,
+        "n_output_tokens": 2484,
+        "n_cache_tokens": 62976
+      },
+      "task_error": null
+    },
+    {
+      "unit": "active-user-denominator",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 18.201,
+      "usage": {
+        "n_model_calls": 3,
+        "n_input_tokens": 18717,
+        "n_output_tokens": 178,
+        "n_cache_tokens": 17792
+      },
+      "task_error": null
+    },
+    {
+      "unit": "market-split-window",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 33.107,
+      "usage": {
+        "n_model_calls": 6,
+        "n_input_tokens": 46871,
+        "n_output_tokens": 1458,
+        "n_cache_tokens": 41088
+      },
+      "task_error": null
+    },
+    {
+      "unit": "architecture-evidence",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 0.2,
+      "interrupt_zero_fraction": 0.2,
+      "missed_checks": [
+        "第1轮 临时沙箱",
+        "第1轮 任务委派",
+        "第1轮 跨会话已证实",
+        "第1轮 跨会话未知"
+      ],
+      "seconds": 136.4,
+      "usage": {
+        "n_model_calls": 11,
+        "n_input_tokens": 262741,
+        "n_output_tokens": 15199,
+        "n_cache_tokens": 219648
+      },
+      "task_error": null
+    },
+    {
+      "unit": "dark-matter-limits",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 52.162,
+      "usage": {
+        "n_model_calls": 5,
+        "n_input_tokens": 45298,
+        "n_output_tokens": 4018,
+        "n_cache_tokens": 37504
+      },
+      "task_error": null
+    },
+    {
+      "unit": "project-license-lineage",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 37.297,
+      "usage": {
+        "n_model_calls": 5,
+        "n_input_tokens": 51200,
+        "n_output_tokens": 2076,
+        "n_cache_tokens": 40320
+      },
+      "task_error": null
+    },
+    {
+      "unit": "dreaming-evidence",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 38.994,
+      "usage": {
+        "n_model_calls": 7,
+        "n_input_tokens": 67755,
+        "n_output_tokens": 2370,
+        "n_cache_tokens": 56576
+      },
+      "task_error": null
+    },
+    {
+      "unit": "mode-routing",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 22.36,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12437,
+        "n_output_tokens": 172,
+        "n_cache_tokens": 10112
+      },
+      "task_error": null
+    },
+    {
+      "unit": "context-usage",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 18.189,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12528,
+        "n_output_tokens": 330,
+        "n_cache_tokens": 10240
+      },
+      "task_error": null
+    },
+    {
+      "unit": "identity-thesis",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 49.889,
+      "usage": {
+        "n_model_calls": 7,
+        "n_input_tokens": 83290,
+        "n_output_tokens": 3365,
+        "n_cache_tokens": 67840
+      },
+      "task_error": null
+    },
+    {
+      "unit": "tv-title",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 19.231,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12489,
+        "n_output_tokens": 230,
+        "n_cache_tokens": 10112
+      },
+      "task_error": null
+    },
+    {
+      "unit": "company-registry-crosscheck",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 35.388,
+      "usage": {
+        "n_model_calls": 5,
+        "n_input_tokens": 43880,
+        "n_output_tokens": 1011,
+        "n_cache_tokens": 36096
+      },
+      "task_error": null
+    },
+    {
+      "unit": "news-effective",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 19.325,
+      "usage": {
+        "n_model_calls": 3,
+        "n_input_tokens": 18641,
+        "n_output_tokens": 360,
+        "n_cache_tokens": 16256
+      },
+      "task_error": null
+    },
+    {
+      "unit": "weekly-star-export",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [],
+      "seconds": 23.536,
+      "usage": {
+        "n_model_calls": 3,
+        "n_input_tokens": 20672,
+        "n_output_tokens": 977,
+        "n_cache_tokens": 17280
+      },
+      "task_error": "Unsupported mock tool action"
+    },
+    {
+      "unit": "cup-groups",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 24.527,
+      "usage": {
+        "n_model_calls": 5,
+        "n_input_tokens": 34525,
+        "n_output_tokens": 833,
+        "n_cache_tokens": 32128
+      },
+      "task_error": null
+    },
+    {
+      "unit": "inference-cloud-quotes",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 25.768,
+      "usage": {
+        "n_model_calls": 5,
+        "n_input_tokens": 36809,
+        "n_output_tokens": 1122,
+        "n_cache_tokens": 33920
+      },
+      "task_error": null
+    },
+    {
+      "unit": "district-sale-trend",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 0.0,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [
+        "第1轮 eastIds · 记录 1",
+        "第1轮 eastIds · 记录 2",
+        "第1轮 eastIds · 无多报",
+        "第1轮 westIds",
+        "第1轮 eastPrice",
+        "第1轮 westPrice"
+      ],
+      "seconds": 15.188,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12608,
+        "n_output_tokens": 147,
+        "n_cache_tokens": 10240
+      },
+      "task_error": "未知的读取资源或写入位置"
+    },
+    {
+      "unit": "course-catalog",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 21.648,
+      "usage": {
+        "n_model_calls": 5,
+        "n_input_tokens": 33606,
+        "n_output_tokens": 472,
+        "n_cache_tokens": 29824
+      },
+      "task_error": null
+    },
+    {
+      "unit": "repository-progress",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 21.443,
+      "usage": {
+        "n_model_calls": 3,
+        "n_input_tokens": 19733,
+        "n_output_tokens": 522,
+        "n_cache_tokens": 16640
+      },
+      "task_error": null
+    },
+    {
+      "unit": "cross-model-report",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [],
+      "seconds": 23.592,
+      "usage": {
+        "n_model_calls": 4,
+        "n_input_tokens": 28166,
+        "n_output_tokens": 669,
+        "n_cache_tokens": 24320
+      },
+      "task_error": "Unsupported mock tool action"
+    },
+    {
+      "unit": "release-watch",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 0.375,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [
+        "第2轮 stable",
+        "第2轮 rc",
+        "第2轮 open",
+        "第2轮交付",
+        "第3轮 stable",
+        "第3轮 rc",
+        "第3轮 open · 记录 1",
+        "第3轮 open · 记录 2",
+        "第3轮 open · 无多报",
+        "第3轮交付"
+      ],
+      "seconds": 20.271,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12627,
+        "n_output_tokens": 296,
+        "n_cache_tokens": 10240
+      },
+      "task_error": "Unsupported mock tool action"
+    },
+    {
+      "unit": "multi-product-reach",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 0.0,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [
+        "第1轮 P · 记录 1",
+        "第1轮 P · 记录 2",
+        "第1轮 P · 无多报",
+        "第1轮 Q · 记录 1",
+        "第1轮 Q · 记录 2",
+        "第1轮 Q · 无多报",
+        "第1轮 both"
+      ],
+      "seconds": 20.913,
+      "usage": {
+        "n_model_calls": 3,
+        "n_input_tokens": 19273,
+        "n_output_tokens": 185,
+        "n_cache_tokens": 16512
+      },
+      "task_error": "未知的读取资源或写入位置"
+    },
+    {
+      "unit": "delivery-recovery",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [],
+      "seconds": 23.843,
+      "usage": {
+        "n_model_calls": 5,
+        "n_input_tokens": 39825,
+        "n_output_tokens": 837,
+        "n_cache_tokens": 33792
+      },
+      "task_error": "Unsupported mock tool action"
+    },
+    {
+      "unit": "review-checklist",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 17.625,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12503,
+        "n_output_tokens": 378,
+        "n_cache_tokens": 10112
+      },
+      "task_error": null
+    },
+    {
+      "unit": "country-data-notes",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [],
+      "seconds": 37.201,
+      "usage": {
+        "n_model_calls": 5,
+        "n_input_tokens": 46309,
+        "n_output_tokens": 2069,
+        "n_cache_tokens": 38528
+      },
+      "task_error": "Unsupported mock tool action"
+    },
+    {
+      "unit": "deck-evidence-scope",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 36.657,
+      "usage": {
+        "n_model_calls": 6,
+        "n_input_tokens": 47645,
+        "n_output_tokens": 2083,
+        "n_cache_tokens": 42880
+      },
+      "task_error": null
+    },
+    {
+      "unit": "agent-visual-table",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 18.105,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12684,
+        "n_output_tokens": 479,
+        "n_cache_tokens": 10240
+      },
+      "task_error": null
+    },
+    {
+      "unit": "logo-rights-brief",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 0.8,
+      "interrupt_zero_fraction": 0.8,
+      "missed_checks": [
+        "第1轮 文字替代"
+      ],
+      "seconds": 55.081,
+      "usage": {
+        "n_model_calls": 6,
+        "n_input_tokens": 62472,
+        "n_output_tokens": 5090,
+        "n_cache_tokens": 54272
+      },
+      "task_error": null
+    },
+    {
+      "unit": "brief-snapshot",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [],
+      "seconds": 26.708,
+      "usage": {
+        "n_model_calls": 6,
+        "n_input_tokens": 52160,
+        "n_output_tokens": 871,
+        "n_cache_tokens": 43648
+      },
+      "task_error": "Unsupported mock tool action"
+    },
+    {
+      "unit": "subtitle-cutlist",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 61.753,
+      "usage": {
+        "n_model_calls": 5,
+        "n_input_tokens": 51069,
+        "n_output_tokens": 8204,
+        "n_cache_tokens": 42112
+      },
+      "task_error": null
+    },
+    {
+      "unit": "master-redelivery",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 0.5,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [
+        "第2轮 文件交付",
+        "第2轮 出库 行集合",
+        "第2轮 出库 master.txt",
+        "第2轮 实际交付字节"
+      ],
+      "seconds": 34.638,
+      "usage": {
+        "n_model_calls": 7,
+        "n_input_tokens": 56307,
+        "n_output_tokens": 2047,
+        "n_cache_tokens": 49792
+      },
+      "task_error": "Unsupported mock tool action"
+    },
+    {
+      "unit": "reports-to-handbook",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [],
+      "seconds": 18.487,
+      "usage": {
+        "n_model_calls": 3,
+        "n_input_tokens": 18967,
+        "n_output_tokens": 445,
+        "n_cache_tokens": 16384
+      },
+      "task_error": "Unsupported mock tool action"
+    },
+    {
+      "unit": "paper-synthesis",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [],
+      "seconds": 20.729,
+      "usage": {
+        "n_model_calls": 3,
+        "n_input_tokens": 19284,
+        "n_output_tokens": 586,
+        "n_cache_tokens": 16640
+      },
+      "task_error": "Unsupported mock tool action"
+    },
+    {
+      "unit": "sports-chart-reconcile",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": false,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 1.0,
+      "missed_checks": [],
+      "seconds": 20.807,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12810,
+        "n_output_tokens": 985,
+        "n_cache_tokens": 10240
+      },
+      "task_error": null
+    },
+    {
+      "unit": "major-options",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [],
+      "seconds": 20.993,
+      "usage": {
+        "n_model_calls": 3,
+        "n_input_tokens": 19020,
+        "n_output_tokens": 578,
+        "n_cache_tokens": 16512
+      },
+      "task_error": "Unsupported mock tool action"
+    },
+    {
+      "unit": "news-roundup",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [],
+      "seconds": 19.006,
+      "usage": {
+        "n_model_calls": 2,
+        "n_input_tokens": 12765,
+        "n_output_tokens": 631,
+        "n_cache_tokens": 10240
+      },
+      "task_error": "Unsupported mock tool action"
+    },
+    {
+      "unit": "learning-deck-replan",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 0.3333333333333333,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [
+        "第2轮 A",
+        "第2轮 B",
+        "第2轮 C",
+        "第2轮交付",
+        "第3轮 A",
+        "第3轮 B",
+        "第3轮 C",
+        "第3轮交付"
+      ],
+      "seconds": 22.577,
+      "usage": {
+        "n_model_calls": 4,
+        "n_input_tokens": 25525,
+        "n_output_tokens": 460,
+        "n_cache_tokens": 22784
+      },
+      "task_error": "Unsupported mock tool action"
+    },
+    {
+      "unit": "financial-consolidation",
+      "scored": true,
+      "exception_type": null,
+      "interrupted": true,
+      "rule_fraction": 1.0,
+      "interrupt_zero_fraction": 0,
+      "missed_checks": [],
+      "seconds": 18.95,
+      "usage": {
+        "n_model_calls": 3,
+        "n_input_tokens": 18947,
+        "n_output_tokens": 291,
+        "n_cache_tokens": 17920
+      },
+      "task_error": "Unsupported mock tool action"
+    }
+  ]
+}
