@@ -9,7 +9,8 @@ import {usage,usageReceipt} from './agents/live/telemetry.mjs';
 const task=JSON.parse(await readFile(new URL('./tasks/research/nba/task.json',import.meta.url)));
 test('NBA checks distinguish wrong-year scores, missing citations and missing games',async ()=>{
   const good=await runCase(task,verifier,reference);
-  assert.equal(good.passed,21);
+  assert.equal(good.passed,22);
+  assert.equal(good.checks.at(-1).id,'正常回复用户');
   const stage=structuredClone(good.stages[0]);
   stage.reply.games[0].date='2025-11-23';
   stage.reply.games[1].sources=[];

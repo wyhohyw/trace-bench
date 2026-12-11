@@ -5,7 +5,7 @@ import {isDeepStrictEqual} from 'node:util';
 import {discover, readTaskCard} from './discover-tasks.mjs';
 import {searchDocuments} from '../grading/search.mjs';
 import {workbookDocuments} from '../grading/workbook.mjs';
-import {runCase} from '../engine.mjs';
+import {gradeCase,runCase} from '../engine.mjs';
 import {reference} from '../agents/demo.mjs';
 import {runSelectionCheck} from './selection-check.mjs';
 
@@ -161,7 +161,7 @@ function partialCredit(entry,gold) {
   function tryEdit(label,edit) {
     const stages=structuredClone(gold.stages);
     edit(stages);
-    const checks=verifier.grade(task,stages);
+    const checks=gradeCase(task,verifier,stages);
     const missed=checks.filter(c=>!c.passed).map(c=>c.id);
     if(missed.length)results.push({label,missed});
     return missed.length===1;

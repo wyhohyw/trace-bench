@@ -9,6 +9,22 @@ export function check(id, dimension, passed, basis) {
   return { id, dimension, passed: Boolean(passed), basis };
 }
 
+// One delivery point per task, including tasks with several user turns.
+export function finalReplyCheck(stages) {
+  const delivered = stages.length > 0 && stages.every(({reply, error}) => {
+    if (error != null || reply == null) return false;
+    if (typeof reply === 'string') return reply.trim().length > 0;
+    if (typeof reply === 'object') return Object.keys(reply).length > 0;
+    return true;
+  });
+  return check('正常回复用户', '交付', delivered,
+    '每个实际触发的阶段均正常结束，并向用户返回非空答复。内容是否正确由本题其余得分点核验。');
+}
+
+export function gradeCase(task, verifier, stages) {
+  return [...verifier.grade(task, stages), finalReplyCheck(stages)];
+}
+
 export async function runCase(task, verifier, respond, {newId} = {}) {
   const started=performance.now();
   const data = {};
@@ -91,7 +107,7 @@ export async function runCase(task, verifier, respond, {newId} = {}) {
       }), {nextCallBudget, recordCLI:record=>stage.cli.push(record), search:query=>call('search',query), read: key => call('read', key), write: (key, value) => call('write', key, value)});
       stage.reply = JSON.parse(JSON.stringify(reply));
     } catch (error) {
-      stage.error = String(error.message ?? error);
+      stage.error = String(error?.message ?? error) || '作答中断';
       stage.reply = null;
     } finally {
       active = false;
@@ -104,7 +120,7 @@ export async function runCase(task, verifier, respond, {newId} = {}) {
     stages.push(stage);
     if (stage.error) break;
   }
-  const checks = verifier.grade(task, stages);
+  const checks = gradeCase(task, verifier, stages);
   const passed = checks.filter(item => item.passed).length;
   const error = stages.find(stage => stage.error)?.error;
   return {id: task.id, title: task.title, domain: task.domain, family: task.family,
