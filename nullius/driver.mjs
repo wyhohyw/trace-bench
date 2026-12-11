@@ -22,11 +22,12 @@ function runtime(req) {
     return [hex.slice(0,8), hex.slice(8,12), hex.slice(12,16), hex.slice(16,20), hex.slice(20)].join('-');
   }};
 }
-async function replay(entry, answers, final, services) {
+async function replay(entry, answers, final, services, observePrompt) {
   let position = 0;
   let next;
   const waiting = new Promise(resolve => { next = resolve; });
   const respond = (context, tools) => respondWith(context, tools, async prompt => {
+    observePrompt?.(position, prompt);
     if (position < answers.length) return {answer: answers[position++], calls: []};
     if (final) throw new Error('会话结束，未收到所需答复');
     next({message: prompt});
@@ -47,6 +48,22 @@ async function handle(req) {
       op:a.action, key:a.key, ...(a.action==='write' ? {value:a.value} : {})
     })), reply:s.reply}));
     return {answer:JSON.stringify(decisions)};
+  }
+  if (req.op === 'score_retained') {
+    const {turns} = req;
+    let matched = 0;
+    const answers = turns.map(turn => turn.answer);
+    const observe = (position, prompt) => {
+      if (!position) return;
+      if (prompt !== turns[position - 1].nextPrompt) throw Error('Replay prompt mismatch');
+      matched = position;
+    };
+    let scored = await replay(e, answers, true, runtime(req), observe);
+    if (matched === turns.length) return {score: scored.result.score, turns: matched};
+    if (!matched) throw Error('No recorded turn could be verified');
+    // Discard effects from the first unverified answer and everything after it.
+    scored = await replay(e, answers.slice(0, matched), true, runtime(req));
+    return {score: scored.result.score, turns: matched, warning: 'Remaining turns could not be verified'};
   }
   const answers = (req.transcript ?? []).filter(t => t.role === 'agent').map(t => t.text);
   if (req.op === 'score' && !(req.transcript ?? []).length && req.answer) {

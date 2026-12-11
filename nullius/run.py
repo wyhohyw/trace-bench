@@ -15,18 +15,63 @@ AGENTS = {"codex": "codex@2.12.1", "claude-code": "claude-code@2.1.333",
           "digitalmate": "digitalmate-main@main", "dsh": "dsh@0.2.2-rc.5"}
 
 
+def replay_retained(trial_dir, unit):
+    """Grade turns acknowledged by the next benchmark prompt after a client exit."""
+    path = trial_dir / "agent/trajectory.json"
+    if not path.is_file():
+        return None
+    steps = json.loads(path.read_text(encoding="utf-8"))["steps"]
+    turns = []
+    answer = None
+    for step in steps:
+        message = step.get("message")
+        if step.get("source") == "user":
+            if answer is not None:
+                turns.append({"answer": answer, "nextPrompt": message})
+            answer = ""
+        elif step.get("source") == "agent" and answer is not None and isinstance(message, str):
+            if message and not step.get("tool_calls"):
+                answer = message
+    if not any(turn["answer"] for turn in turns):
+        return None
+
+    # The original workspace path seeds the verifier's receipt IDs.
+    request = {"op": "score_retained", "unit": unit, "dir": str(trial_dir.resolve() / "workspace"),
+               "turns": turns}
+    run = subprocess.run(["node", str(ROOT / "nullius/driver.mjs")],
+                         input=json.dumps(request) + "\n", capture_output=True,
+                         encoding="utf-8", check=True)
+    result = json.loads(run.stdout)
+    if "error" in result:
+        raise ValueError(result["error"])
+    return result
+
+
 def summarize(job, units):
     rewards = {}
+    replayed = {}
+    replay_errors = {}
     for path in job.glob("*__u*/result.json"):
         trial = json.loads(path.read_text(encoding="utf-8"))
         unit = trial.get("standard", {}).get("unit")
         result = trial.get("verifier_result") or {}
         score = (result.get("rewards") or {}).get("score")
-        if unit in units and not trial.get("exception_info") and isinstance(score, (float, int)):
+        if unit not in units:
+            continue
+        if not trial.get("exception_info") and isinstance(score, (float, int)):
             rewards[unit] = score
+        else:
+            try:
+                retained = replay_retained(path.parent, unit)
+            except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+                replay_errors[unit] = str(exc)
+                continue
+            if retained:
+                replayed[unit] = retained
     return {"planned": len(units), "scored": len(rewards),
             "unscored": [unit for unit in units if unit not in rewards],
-            "mean": sum(rewards.values()) / len(units)}
+            "replayed": replayed, "replay_errors": replay_errors,
+            "mean": (sum(rewards.values()) + sum(r["score"] for r in replayed.values())) / len(units)}
 
 
 def main():

@@ -35,7 +35,7 @@ python nullius/run.py all --task travel --model DeepSeek-V4.1-Flash-1017 --provi
 python nullius/run.py all --all-tasks --model DeepSeek-V4.1-Flash-1017 --provider custom
 ```
 
-把 `all` 换成 `codex`、`claude-code`、`digitalmate` 或 `dsh` 可单跑或复测一个客户端。每次运行会打印新的结果目录，默认在 `~/nullius-jobs/`，可用 `--jobs` 更改。目录中的 `plan.json` 记录版本、题目范围和模型配置，各客户端子目录内保存 Nullius 原始作业。逐题核对 `result.json` 和 `verifier/score.json`，区分执行故障和判分器给出的零分。`summary.json` 在每个客户端结束后写入，列出实得均分、已判分题数和未判分题号。均分以每个参与者计划的题数为分母，故障或缺失作答按零分计。
+把 `all` 换成 `codex`、`claude-code`、`digitalmate` 或 `dsh` 可单跑或复测一个客户端。每次运行会打印新的结果目录，默认在 `~/nullius-jobs/`，可用 `--jobs` 更改。目录中的 `plan.json` 记录版本、题目范围和模型配置，各客户端子目录内保存 Nullius 原始作业。逐题核对 `result.json` 和 `verifier/score.json`，区分执行故障和判分器给出的零分。`summary.json` 在每个客户端结束后写入，列出实得均分、已判分题数和未判分题号。均分以计划题数为分母，按已通过的得分点计分。在线判分缺失时，入口从原始轨迹提取作答，用同版驱动重建状态，并逐轮与实际收到的下一条题面比对。能核验的回合计入均分；作答中断时尚未提交的输出没有得分依据。`replayed` 列出回放题的分数和已核验回合数，`replay_errors` 记录回放错误。没有可用回执或可核验回合的题计零。`scored` 和 `unscored` 继续表示在线判分覆盖情况。
 
 ## 原有 CLI 入口
 

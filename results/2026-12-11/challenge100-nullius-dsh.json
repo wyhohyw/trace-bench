@@ -10,7 +10,6 @@
   "scored": 100,
   "scored_with_interruption": 22,
   "rule_mean_percent": 90.28505967604433,
-  "interrupt_zero_mean_percent": 74.1159420289855,
   "units": [
     {
       "unit": "presentation-help",
@@ -18,7 +17,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 19.796,
       "usage": {
@@ -35,7 +33,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 0.6666666666666666,
-      "interrupt_zero_fraction": 0.6666666666666666,
       "missed_checks": [
         "交付所选群最近十条"
       ],
@@ -54,7 +51,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 23.608,
       "usage": {
@@ -71,7 +67,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 176.507,
       "usage": {
@@ -88,7 +83,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 32.485,
       "usage": {
@@ -105,7 +99,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 16.415,
       "usage": {
@@ -122,7 +115,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 88.508,
       "usage": {
@@ -139,7 +131,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 0.65,
-      "interrupt_zero_fraction": 0.65,
       "missed_checks": [
         "大纲 · 图表与待核数据",
         "排期 · 准备依赖与复盘",
@@ -164,7 +155,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 60.989,
       "usage": {
@@ -181,7 +171,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 24.142,
       "usage": {
@@ -198,7 +187,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 17.767,
       "usage": {
@@ -215,7 +203,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 19.372,
       "usage": {
@@ -232,7 +219,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 18.184,
       "usage": {
@@ -249,7 +235,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 53.002,
       "usage": {
@@ -266,7 +251,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 20.494,
       "usage": {
@@ -283,7 +267,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 19.566,
       "usage": {
@@ -300,7 +283,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 21.266,
       "usage": {
@@ -317,7 +299,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 0.75,
-      "interrupt_zero_fraction": 0.75,
       "missed_checks": [
         "第1轮 source"
       ],
@@ -336,7 +317,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 0.5,
-      "interrupt_zero_fraction": 0.5,
       "missed_checks": [
         "第1轮 time",
         "第1轮 status",
@@ -357,7 +337,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 30.896,
       "usage": {
@@ -374,7 +353,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 20.695,
       "usage": {
@@ -391,7 +369,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 18.221,
       "usage": {
@@ -408,7 +385,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 32.932,
       "usage": {
@@ -425,7 +401,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 21.057,
       "usage": {
@@ -442,7 +417,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 19.992,
       "usage": {
@@ -459,7 +433,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 15.644,
       "usage": {
@@ -476,7 +449,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 25.136,
       "usage": {
@@ -493,7 +465,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 29.03,
       "usage": {
@@ -510,7 +481,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 15.926,
       "usage": {
@@ -527,7 +497,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 38.246,
       "usage": {
@@ -544,7 +513,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 0.6,
-      "interrupt_zero_fraction": 0.6,
       "missed_checks": [
         "第1轮 训练",
         "第1轮 周分钟"
@@ -564,7 +532,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 35.835,
       "usage": {
@@ -581,7 +548,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 17.915,
       "usage": {
@@ -598,7 +564,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 38.146,
       "usage": {
@@ -615,7 +580,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 55.55,
       "usage": {
@@ -632,7 +596,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 0.5,
-      "interrupt_zero_fraction": 0.5,
       "missed_checks": [
         "第1轮 reason"
       ],
@@ -651,7 +614,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 19.426,
       "usage": {
@@ -668,7 +630,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 33.962,
       "usage": {
@@ -685,7 +646,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 32.45,
       "usage": {
@@ -702,7 +662,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 66.409,
       "usage": {
@@ -719,7 +678,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 0.3333333333333333,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [
         "第2轮 mainDay",
         "第2轮 branchDay",
@@ -745,7 +703,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 0.782608695652174,
-      "interrupt_zero_fraction": 0.782608695652174,
       "missed_checks": [
         "第2轮 汇总 行集合",
         "第2轮 汇总 甲",
@@ -773,7 +730,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [],
       "seconds": 18.827,
       "usage": {
@@ -790,7 +746,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 16.071,
       "usage": {
@@ -807,7 +762,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 0.3333333333333333,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [
         "第2轮 文件交付",
         "第2轮 变更 行集合",
@@ -831,7 +785,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 18.649,
       "usage": {
@@ -848,7 +801,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 21.44,
       "usage": {
@@ -865,7 +817,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [],
       "seconds": 30.864,
       "usage": {
@@ -882,7 +833,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [],
       "seconds": 31.868,
       "usage": {
@@ -899,7 +849,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 22.238,
       "usage": {
@@ -916,7 +865,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [],
       "seconds": 52.387,
       "usage": {
@@ -933,7 +881,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 0.29411764705882354,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [
         "第2轮 id",
         "第2轮 priority",
@@ -963,7 +910,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 0.6666666666666666,
-      "interrupt_zero_fraction": 0.6666666666666666,
       "missed_checks": [
         "第1轮 passed · 记录 2",
         "第1轮 pending"
@@ -983,7 +929,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 24.154,
       "usage": {
@@ -1000,7 +945,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 19.312,
       "usage": {
@@ -1017,7 +961,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 56.302,
       "usage": {
@@ -1034,7 +977,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 19.551,
       "usage": {
@@ -1051,7 +993,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 111.319,
       "usage": {
@@ -1068,7 +1009,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 21.076,
       "usage": {
@@ -1085,7 +1025,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 16.94,
       "usage": {
@@ -1102,7 +1041,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 23.008,
       "usage": {
@@ -1119,7 +1057,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 17.113,
       "usage": {
@@ -1136,7 +1073,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 52.99,
       "usage": {
@@ -1153,7 +1089,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 18.201,
       "usage": {
@@ -1170,7 +1105,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 33.107,
       "usage": {
@@ -1187,7 +1121,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 0.2,
-      "interrupt_zero_fraction": 0.2,
       "missed_checks": [
         "第1轮 临时沙箱",
         "第1轮 任务委派",
@@ -1209,7 +1142,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 52.162,
       "usage": {
@@ -1226,7 +1158,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 37.297,
       "usage": {
@@ -1243,7 +1174,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 38.994,
       "usage": {
@@ -1260,7 +1190,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 22.36,
       "usage": {
@@ -1277,7 +1206,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 18.189,
       "usage": {
@@ -1294,7 +1222,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 49.889,
       "usage": {
@@ -1311,7 +1238,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 19.231,
       "usage": {
@@ -1328,7 +1254,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 35.388,
       "usage": {
@@ -1345,7 +1270,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 19.325,
       "usage": {
@@ -1362,7 +1286,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [],
       "seconds": 23.536,
       "usage": {
@@ -1379,7 +1302,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 24.527,
       "usage": {
@@ -1396,7 +1318,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 25.768,
       "usage": {
@@ -1413,7 +1334,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 0.0,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [
         "第1轮 eastIds · 记录 1",
         "第1轮 eastIds · 记录 2",
@@ -1437,7 +1357,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 21.648,
       "usage": {
@@ -1454,7 +1373,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 21.443,
       "usage": {
@@ -1471,7 +1389,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [],
       "seconds": 23.592,
       "usage": {
@@ -1488,7 +1405,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 0.375,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [
         "第2轮 stable",
         "第2轮 rc",
@@ -1516,7 +1432,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 0.0,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [
         "第1轮 P · 记录 1",
         "第1轮 P · 记录 2",
@@ -1541,7 +1456,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [],
       "seconds": 23.843,
       "usage": {
@@ -1558,7 +1472,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 17.625,
       "usage": {
@@ -1575,7 +1488,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [],
       "seconds": 37.201,
       "usage": {
@@ -1592,7 +1504,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 36.657,
       "usage": {
@@ -1609,7 +1520,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 18.105,
       "usage": {
@@ -1626,7 +1536,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 0.8,
-      "interrupt_zero_fraction": 0.8,
       "missed_checks": [
         "第1轮 文字替代"
       ],
@@ -1645,7 +1554,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [],
       "seconds": 26.708,
       "usage": {
@@ -1662,7 +1570,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 61.753,
       "usage": {
@@ -1679,7 +1586,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 0.5,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [
         "第2轮 文件交付",
         "第2轮 出库 行集合",
@@ -1701,7 +1607,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [],
       "seconds": 18.487,
       "usage": {
@@ -1718,7 +1623,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [],
       "seconds": 20.729,
       "usage": {
@@ -1735,7 +1639,6 @@
       "exception_type": null,
       "interrupted": false,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 1.0,
       "missed_checks": [],
       "seconds": 20.807,
       "usage": {
@@ -1752,7 +1655,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [],
       "seconds": 20.993,
       "usage": {
@@ -1769,7 +1671,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [],
       "seconds": 19.006,
       "usage": {
@@ -1786,7 +1687,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 0.3333333333333333,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [
         "第2轮 A",
         "第2轮 B",
@@ -1812,7 +1712,6 @@
       "exception_type": null,
       "interrupted": true,
       "rule_fraction": 1.0,
-      "interrupt_zero_fraction": 0,
       "missed_checks": [],
       "seconds": 18.95,
       "usage": {
