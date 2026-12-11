@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 PIN = "5abe412bc1778a22e2295f50661ee09fb29920c9"
@@ -47,7 +48,43 @@ def replay_retained(trial_dir, unit):
     return result
 
 
-def summarize(job, units):
+def gateway_failure(trial_dir, exception):
+    """Identify a terminal gateway failure, including one wrapped by the client."""
+    kind = exception.get("exception_type")
+    calls = trial_dir / "agent/calls.jsonl"
+    last = {}
+    if calls.is_file():
+        last_line = ""
+        with calls.open(encoding="utf-8") as stream:
+            for line in stream:
+                if line.strip():
+                    last_line = line
+        if last_line:
+            try:
+                last = json.loads(last_line)
+            except json.JSONDecodeError:
+                pass  # The explicit Nullius exception still applies to a truncated log.
+    status = last.get("status")
+    if kind == "ApiUsageLimitError" or (status == 429 and last.get("error_code") == "insufficient_quota"):
+        return {"reason": "quota_exhausted", "retryable": False}
+    if kind == "RateLimitError" or status == 429:
+        reason = "rate_limit"
+    elif kind in ("NetworkConnectionError", "ServiceUnavailableError") or status in (500, 502, 503, 504):
+        reason = "gateway_unavailable"
+    else:
+        return None
+    failure = {"reason": reason, "retryable": exception.get("retryable") is not False}
+    ended, delay = last.get("t1"), last.get("retry_after")
+    if isinstance(ended, (float, int)) and isinstance(delay, (float, int)) and delay > 0:
+        failure["retry_after_until"] = ended + delay
+    return failure
+
+
+def summarize(job, units, *, expected_retries=()):
+    # If a rerun ends before producing its replacement receipt, the original
+    # external fault is still unresolved.
+    pending = {unit: {"reason": "missing_retry_receipt", "retryable": False} for unit in expected_retries}
+    received = set()
     rewards = {}
     replayed = {}
     replay_errors = {}
@@ -58,20 +95,58 @@ def summarize(job, units):
         score = (result.get("rewards") or {}).get("score")
         if unit not in units:
             continue
-        if not trial.get("exception_info") and isinstance(score, (float, int)):
+        received.add(unit)
+        exception = trial.get("exception_info") or {}
+        if not exception and isinstance(score, (float, int)):
+            pending.pop(unit, None)
             rewards[unit] = score
-        else:
-            try:
-                retained = replay_retained(path.parent, unit)
-            except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
-                replay_errors[unit] = str(exc)
-                continue
-            if retained:
-                replayed[unit] = retained
+            continue
+        failure = gateway_failure(path.parent, exception)
+        if failure:
+            pending[unit] = failure
+            continue
+        if unit in pending and not exception:
+            continue
+        pending.pop(unit, None)
+        try:
+            retained = replay_retained(path.parent, unit)
+        except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+            replay_errors[unit] = str(exc)
+            continue
+        if retained:
+            replayed[unit] = retained
+    missing = [unit for unit in units if unit not in received]
+    total = sum(rewards.values()) + sum(r["score"] for r in replayed.values())
     return {"planned": len(units), "scored": len(rewards),
             "unscored": [unit for unit in units if unit not in rewards],
             "replayed": replayed, "replay_errors": replay_errors,
-            "mean": (sum(rewards.values()) + sum(r["score"] for r in replayed.values())) / len(units)}
+            "pending_external": pending, "missing_trials": missing,
+            "mean": None if pending or missing else total / len(units)}
+
+
+def retry_gateway_units(cli, env, job, units, first, first_exit):
+    pending = first["pending_external"]
+    retryable = {unit for unit, issue in pending.items() if issue["retryable"]}
+    if not retryable or first_exit not in (0, 3):
+        return {"exit_code": first_exit, **first}
+
+    # A refusing gateway may halt the job before some planned units start.
+    # Nullius treats those as first attempts when included in the same rerun.
+    selected = retryable.union(first["missing_trials"])
+    retry_units = [unit for unit in units if unit in selected]
+    unit_file = job.parent / f"{job.name}-gateway-retry.txt"
+    unit_file.write_text("\n".join(retry_units) + "\n", encoding="utf-8")
+    retry_at = max(pending[unit].get("retry_after_until", 0) for unit in retryable)
+    delay = retry_at - time.time()
+    print(f"Running {len(retry_units)} pending unit(s) for {job.name} after gateway failure", flush=True)
+    if delay > 0:
+        time.sleep(delay)
+    # Nullius reuses the job configuration, archives prior attempts in
+    # retried/, and installs the selected receipt at the original trial path.
+    code = subprocess.call([*cli, "rerun", str(job), "--units", str(unit_file),
+                            "--reason", "terminal gateway failure", "--retries", "0", "-j", "1"], env=env)
+    return {"exit_code": code, "first_exit_code": first_exit, "gateway_retry": pending,
+            "retry_units": retry_units, **summarize(job, units, expected_retries=pending)}
 
 
 def main():
@@ -144,9 +219,15 @@ def main():
     for name, version in plan["participants"].items():
         print(f"Running {name} ({version})", flush=True)
         code = subprocess.call([*cli, "run", BENCH, version, "--name", name, *common], env=env)
-        summary[name] = {"exit_code": code, **summarize(run / name, units)}
+        job = run / name
+        first = summarize(job, units)
+        summary[name] = {"exit_code": code, **first}
+        if live and first["pending_external"]:
+            # Persist the pending result before waiting for the gateway.
+            (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+            summary[name] = retry_gateway_units(cli, env, job, units, first, code)
         (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-        if code or summary[name]["unscored"]:
+        if summary[name]["exit_code"] or summary[name]["unscored"]:
             failed.append(name)
     if failed:
         print("Nullius failed for: " + ", ".join(failed), file=sys.stderr)
