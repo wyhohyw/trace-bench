@@ -105,6 +105,60 @@ class GatewayRetryTest(unittest.TestCase):
         self.assertEqual(final["pending_external"], {})
         self.assertAlmostEqual(final["mean"], (1 + 2/3) / 2)
 
+    def test_gateway_configuration_fault_never_becomes_an_agent_score(self):
+        for kind, calls, reason in (
+            ("AgentAuthenticationError", [], "gateway_authentication"),
+            ("ModelNotFoundError", [], "model_not_found"),
+            ("NonZeroAgentExitCodeError", [{"status": 401}], "gateway_authentication"),
+            ("ApiError", [{"status": 404, "error_code": "model_not_found"}], "model_not_found"),
+            ("NonZeroAgentExitCodeError", [{"status": 404}], "gateway_endpoint_not_found"),
+        ):
+            with self.subTest(kind=kind, calls=calls):
+                self.receipt(self.unit, error="RateLimitError")
+                first = summarize(self.job, [self.unit])
+
+                def rerun(command, env):
+                    self.receipt(self.unit, error=kind, calls=calls)
+                    return 0
+
+                with patch("run.subprocess.call", side_effect=rerun) as launch, \
+                        patch("run.replay_retained") as replay:
+                    final = retry_gateway_units(["nullius"], {}, self.job, [self.unit], first, 3)
+                    launch.assert_called_once()
+                    replay.assert_not_called()
+                for outcome in [final, summarize(self.job, [self.unit])]:
+                    self.assertEqual(outcome["pending_external"][self.unit],
+                                     {"reason": reason, "retryable": False})
+                    self.assertEqual(outcome["scored"], 0)
+                    self.assertIsNone(outcome["mean"])
+                    with patch("run.subprocess.call") as launch:
+                        retry_gateway_units(["nullius"], {}, self.job, [self.unit], outcome, 0)
+                        launch.assert_not_called()
+
+    def test_replacement_requires_a_valid_verdict_or_an_attributable_agent_failure(self):
+        for error, score in [("VerifierError", None), ("UnfamiliarError", None),
+                             (None, None), (None, False), (None, -1), (None, float("nan"))]:
+            with self.subTest(error=error, score=score):
+                self.receipt(self.unit, error=error, score=score)
+                with patch("run.replay_retained") as replay:
+                    result = summarize(self.job, [self.unit], expected_retries=[self.unit])
+                    replay.assert_not_called()
+                self.assertIn(self.unit, result["pending_review"])
+                self.assertIn(self.unit, result["pending_external"])
+                self.assertIsNone(result["mean"])
+
+        self.receipt(self.unit, error="AgentTimeoutError")
+        attributed = summarize(self.job, [self.unit], expected_retries=[self.unit])
+        self.assertEqual(attributed["mean"], 0)
+        self.assertFalse(attributed["pending_external"])
+        with patch("run.replay_retained", side_effect=ValueError("unverifiable trace")):
+            broken = summarize(self.job, [self.unit], expected_retries=[self.unit])
+        self.assertIn(self.unit, broken["replay_errors"])
+        self.assertIsNone(broken["mean"])
+        self.receipt(self.unit, score=0)
+        graded = summarize(self.job, [self.unit], expected_retries=[self.unit])
+        self.assertEqual((graded["scored"], graded["mean"], graded["pending_external"]), (1, 0, {}))
+
     def test_wrapped_429_and_missing_retry_remain_pending(self):
         path = self.receipt(self.unit, error="NonZeroAgentExitCodeError", calls=[{"status": 429}])
         with patch("run.replay_retained", side_effect=AssertionError("external failure replayed")):

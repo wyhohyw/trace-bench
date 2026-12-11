@@ -39,9 +39,9 @@ python nullius/run.py all --all-tasks --model DeepSeek-V4.1-Flash-1017 --provide
 
 ### 网关限流与补测
 
-一题因网关 HTTP 429 或临时网关故障结束，运行器会把题号记入 `pending_external` 并跳过作答回放。若网关提供 `Retry-After`，会等到允许重试的时间，再用 Nullius 的 `standard rerun` 在原作业中补测一次。若原作业因网关故障提前停止，尚未取得试次回执的计划题一并继续运行。补测成功按新回执计一次分，原试次（含调用与用量）保存在作业的 `retried/` 下。网关配额耗尽时直接标为待处理。
+一题因网关 HTTP 429 或临时网关故障结束，运行器会把题号记入 `pending_external` 并跳过作答回放。若网关提供 `Retry-After`，会等到允许重试的时间，再用 Nullius 的 `standard rerun` 在原作业中补测一次。若原作业因网关故障提前停止，尚未取得试次回执的计划题一并继续运行。补测成功按新回执计一次分，原试次（含调用与用量）保存在作业的 `retried/` 下。网关配额耗尽、鉴权失败（401/403）或配置的模型不存在时，首轮和补测均标为待处理，修正配置后再运行。
 
-若外部故障仍未解决，或计划内有题一直缺少试次回执，`summary.json` 会将该客户端的 `mean` 写为 `null`，运行器以非零状态退出。`pending_external` 和 `missing_trials` 可用于定位待处理题目。其余题目已经取得的判分保留。
+若外部故障仍未解决、试次缺少有效判分且无法归因于客户端，或回放证据无法核验，`summary.json` 会将该客户端的 `mean` 写为 `null`，运行器以非零状态退出。缺少试次回执也会使均分待定。`pending_external` 记录网关故障，`pending_review` 记录无法归因的回执，`missing_trials` 记录缺失试次，`replay_errors` 记录回放失败。判分器给出的有效零分照常计入。其余题目已经取得的判分保留。
 
 ## 原有 CLI 入口
 

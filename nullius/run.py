@@ -16,6 +16,14 @@ AGENTS = {"codex": "codex@2.12.1", "claude-code": "claude-code@2.1.333",
           "digitalmate": "digitalmate-main@main", "dsh": "dsh@0.2.2-rc.5"}
 
 
+# These Nullius outcomes end the agent's attempt. The original verifier can
+# grade its retained work, including zero when the agent delivered nothing.
+AGENT_INTERRUPTION_TYPES = {
+    "AgentTimeoutError", "NonZeroAgentExitCodeError",
+    "ContextWindowExceededError", "AgentSafetyRefusalError",
+}
+
+
 def replay_retained(trial_dir, unit):
     """Grade turns acknowledged by the next benchmark prompt after a client exit."""
     path = trial_dir / "agent/trajectory.json"
@@ -51,6 +59,10 @@ def replay_retained(trial_dir, unit):
 def gateway_failure(trial_dir, exception):
     """Identify a terminal gateway failure, including one wrapped by the client."""
     kind = exception.get("exception_type")
+    if kind == "AgentAuthenticationError":
+        return {"reason": "gateway_authentication", "retryable": False}
+    if kind == "ModelNotFoundError":
+        return {"reason": "model_not_found", "retryable": False}
     calls = trial_dir / "agent/calls.jsonl"
     last = {}
     if calls.is_file():
@@ -65,6 +77,12 @@ def gateway_failure(trial_dir, exception):
             except json.JSONDecodeError:
                 pass  # The explicit Nullius exception still applies to a truncated log.
     status = last.get("status")
+    if status in (401, 403):
+        return {"reason": "gateway_authentication", "retryable": False}
+    if status == 404:
+        model_error = last.get("error_code") == "model_not_found" or "model" in str(last.get("error", "")).lower()
+        reason = "model_not_found" if model_error else "gateway_endpoint_not_found"
+        return {"reason": reason, "retryable": False}
     if kind == "ApiUsageLimitError" or (status == 429 and last.get("error_code") == "insufficient_quota"):
         return {"reason": "quota_exhausted", "retryable": False}
     if kind == "RateLimitError" or status == 429:
@@ -88,6 +106,7 @@ def summarize(job, units, *, expected_retries=()):
     rewards = {}
     replayed = {}
     replay_errors = {}
+    pending_review = {}
     for path in job.glob("*__u*/result.json"):
         trial = json.loads(path.read_text(encoding="utf-8"))
         unit = trial.get("standard", {}).get("unit")
@@ -97,7 +116,7 @@ def summarize(job, units, *, expected_retries=()):
             continue
         received.add(unit)
         exception = trial.get("exception_info") or {}
-        if not exception and isinstance(score, (float, int)):
+        if not exception and type(score) in (float, int) and 0 <= score <= 1:
             pending.pop(unit, None)
             rewards[unit] = score
             continue
@@ -105,14 +124,20 @@ def summarize(job, units, *, expected_retries=()):
         if failure:
             pending[unit] = failure
             continue
-        if unit in pending and not exception:
+        kind = exception.get("exception_type")
+        if kind not in AGENT_INTERRUPTION_TYPES:
+            pending_review[unit] = kind or "missing_valid_verdict"
+            if unit in pending:
+                pending[unit] = {"reason": "unverified_retry", "retryable": False}
             continue
-        pending.pop(unit, None)
         try:
             retained = replay_retained(path.parent, unit)
         except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
             replay_errors[unit] = str(exc)
+            if unit in pending:
+                pending[unit] = {"reason": "unverifiable_retry", "retryable": False}
             continue
+        pending.pop(unit, None)
         if retained:
             replayed[unit] = retained
     missing = [unit for unit in units if unit not in received]
@@ -120,8 +145,8 @@ def summarize(job, units, *, expected_retries=()):
     return {"planned": len(units), "scored": len(rewards),
             "unscored": [unit for unit in units if unit not in rewards],
             "replayed": replayed, "replay_errors": replay_errors,
-            "pending_external": pending, "missing_trials": missing,
-            "mean": None if pending or missing else total / len(units)}
+            "pending_external": pending, "pending_review": pending_review, "missing_trials": missing,
+            "mean": None if pending or pending_review or replay_errors or missing else total / len(units)}
 
 
 def retry_gateway_units(cli, env, job, units, first, first_exit):
