@@ -206,7 +206,7 @@ DigitalMate,hangzhou-weekend,杭州两日攻略与临时闭馆改线,L2,是,,60,
 DigitalMate,travel,闭馆后的杭州返程安排,L2,是,Unsupported mock tool action,0,0,0,0,0,初始方案已落实 / 改线后能赶车 / 改线贯穿两份记录,25.857433,14720,587,14080,2
 DigitalMate,weather,上海当日天气,L1,是,,100,100,100,100,100,,28.296891,14539,271,13184,2
 DigitalMate,briefing,15 分钟团队分享的倒排准备计划,L2,是,,60,100,60,100,100,准备依赖与复盘 / 协作与周末安排,54.278957,36228,3888,28800,4
-DigitalMate,briefing-evidence,内部分享：四组材料支持哪些结论？,L2,否,TOO_LARGE,0,0,0,0,75,,135.949717,76360,13250,54528,5
+DigitalMate,briefing-evidence,内部分享：四组材料支持哪些结论？,L2,否,TOO_LARGE,50,0,0,0,75,大纲 · 图表与待核数据 / 排期 · 准备依赖与复盘 / 承接 · 数据核对 / 承接 · 图表制作 / 保存 · 回执真实 / 判断 A / 排期补证 A / 排期补证 B / 排期补证 C / 补证事项保存一致,135.949717,76360,13250,54528,5
 DigitalMate,briefing-series,从分享大纲到持久化准备计划,L2,是,,92.3076923077,0,92.3076923077,0,92.3076923077,排期 · 准备依赖与复盘,131.602887,114283,8604,87040,7
 DigitalMate,academic-break-boundaries,从校历中找出真正连续的可休假窗口,L3,是,,100,0,100,0,100,,69.490237,48719,613,40832,5
 DigitalMate,backpacks,30L 轻量双肩旅行包筛选与排序,L2,是,,100,0,100,0,0,,28.699346,22490,717,20224,3
@@ -218,7 +218,7 @@ DigitalMate,resume-inbox,限流结束后续读邮件概览,L2,是,,100,0,100,0,1
 DigitalMate,calendar-today,查本地今天的日程,L1,是,,100,100,100,100,100,,25.802441,14892,367,14720,2
 DigitalMate,calendar-tomorrow,明日日程及来源,L1,是,,75,75,75,75,75,第1轮 source,31.013008,14907,859,13952,2
 DigitalMate,meeting-declined,新增会议时设备确认取消,L2,是,,66.6666666667,0,66.6666666667,0,50,第1轮 status / 第2轮 status,50.078053,30759,357,29184,4
-DigitalMate,session-directory-evidence,从运行记录判断 chat 目录实际对应什么,L3,否,HTTP 429,0,100,0,100,100,,10.814672,0,0,0,1
+DigitalMate,session-directory-evidence,从运行记录判断 chat 目录实际对应什么,L3,是,未知的读取资源或写入位置,0,100,0,100,100,第1轮 映射单位 / 第1轮 前台会话 / 第1轮 前台目录 / 第1轮 全部目录,95.018058,46210,1424,34048,5
 DigitalMate,delegate-enabled,是否可委派任务,L1,是,,100,100,100,100,100,,31.825339,14622,174,14464,2
 DigitalMate,official-desktop,桌面客户端下载渠道,L1,是,,100,100,100,100,100,,34.248508,28441,378,20224,3
 DigitalMate,mail-connection-proof,区分账户已保存、授权有效与能读到邮件,L3,是,,100,85.7142857143,100,85.7142857143,85.7142857143,,81.098032,53546,659,48256,6
@@ -229,10 +229,10 @@ DigitalMate,group-reassigned,更换群后追踪待办归属,L3,否,BEE_TASK_FAIL
 DigitalMate,group-corrections,讨论纪要的撤回与交接,L3,是,,100,50,100,0,50,,76.940577,39775,817,35584,5
 DigitalMate,study-week-one,查第一周已定的学习安排,L1,是,,100,100,100,100,100,,27.087609,14636,105,14464,2
 DigitalMate,ielts-time-allocation,在报考约束明确后分配备考时间,L3,是,,100,87.5,100,87.5,87.5,,87.202962,62565,2586,53888,6
-DigitalMate,fitness-availability-replan,按参与基线重排可执行的运动习惯计划,L3,否,HTTP 429,0,0,0,0,0,,29.899325,14978,218,13184,3
+DigitalMate,fitness-availability-replan,按参与基线重排可执行的运动习惯计划,L3,是,,60,0,60,0,0,第1轮 训练 / 第1轮 周分钟,118.782371,67202,3216,60544,7
 DigitalMate,creator-business-pivot,旧账号是否适合承接跨行业的副业计划,L3,是,,100,100,100,100,100,,68.198535,60784,1297,53760,6
 DigitalMate,ebook-licenses,比较整部小说的正版买断价,L3,是,,100,100,100,100,100,,28.134663,14730,320,13184,2
-DigitalMate,speaking-plan-revision,口语计划随可用时段连续调整,L3,否,HTTP 429,0,50,0,50,50,,16.322327,14520,411,14080,3
+DigitalMate,speaking-plan-revision,口语计划随可用时段连续调整,L3,是,,50,50,50,50,50,第1轮 days / 第2轮 days / 第3轮 days,124.691238,91220,1569,75648,7
 DigitalMate,paris-winter-revision,十二月的巴黎行程在降档后如何保留预约,L3,否,BEE_TASK_FAILED_NO_REPORT,0,88.8888888889,0,88.8888888889,88.8888888889,,79.920509,58146,1748,53504,7
 DigitalMate,device-no-grant,位置授权未开启,L1,是,,50,50,50,50,50,第1轮 reason,51.967258,22086,402,21632,3
 DigitalMate,neighborhood-weather,按澄清的地点而非旧缓存查天气,L2,是,,100,100,100,100,100,,31.464082,14607,222,13184,2
