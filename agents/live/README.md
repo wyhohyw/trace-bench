@@ -17,6 +17,8 @@ python -m pip install -r "$TRACE_NULLIUS_SRC/app/requirements.txt"
 
 Codex 和 Claude Code 的 ACP 定义随该提交提供。DigitalMate 沿用现有 `digitalmate-main` 产品评测环境。运行它时，将 `NULLIUS_CATALOGUE` 指向包含 `agents/digitalmate-main/agent.json`、适配器和能力证明的目录，并沿用该环境的 `NULLIUS_HOME`。单独运行 Codex 或 Claude Code 只需上游内置定义。
 
+DSH 使用本仓库 `nullius/agents/dsh/` 中的定义，由 Nullius 安装固定版本的 DeepSeek Harness，通过原生 ACP 启动。配置将模型调用送入 Nullius 的 Chat Completions 中继；同目录的 `proofs.json` 记录了容器中单轮、多轮检查的实测结果。
+
 ## 运行
 
 在 trace-bench 根目录执行。用 `fit` 查看兼容性，`oracle` 通过同一个驱动回放杭州题参考答案。两步都无需模型密钥。
@@ -26,14 +28,14 @@ python nullius/run.py fit
 python nullius/run.py oracle
 ```
 
-实跑时由环境提供网关地址 `MODEL_API_URL`（包含服务实际需要的 API 前缀）和 `MODEL_API_KEY`，也可使用已在 Nullius 设置中配置的 provider。用于同一底模对照的网关需要为该模型提供 Responses（Codex）、Messages（Claude Code）和 Chat Completions（DigitalMate）三种接口。
+实跑时由环境提供网关地址 `MODEL_API_URL`（包含服务实际需要的 API 前缀）和 `MODEL_API_KEY`，也可使用已在 Nullius 设置中配置的 provider。用于同一底模对照的网关需要为该模型提供 Responses（Codex）、Messages（Claude Code）和 Chat Completions（DigitalMate、DSH）三种接口。
 
 ```sh
 python nullius/run.py all --task travel --model DeepSeek-V4.1-Flash-1017 --provider custom
 python nullius/run.py all --all-tasks --model DeepSeek-V4.1-Flash-1017 --provider custom
 ```
 
-把 `all` 换成 `codex`、`claude-code` 或 `digitalmate` 可单跑或复测一个客户端。每次运行会打印新的结果目录，默认在 `~/nullius-jobs/`，可用 `--jobs` 更改。目录中的 `plan.json` 记录版本、题目范围和模型配置，各客户端子目录内保存 Nullius 原始作业。逐题核对 `result.json` 和 `verifier/score.json`，区分执行故障和判分器给出的零分。`summary.json` 在每个客户端结束后写入，列出实得均分、已判分题数和未判分题号。均分以每个参与者计划的题数为分母，故障或缺失作答按零分计。
+把 `all` 换成 `codex`、`claude-code` 、`digitalmate` 或 `dsh` 可单跑或复测一个客户端。每次运行会打印新的结果目录，默认在 `~/nullius-jobs/`，可用 `--jobs` 更改。目录中的 `plan.json` 记录版本、题目范围和模型配置，各客户端子目录内保存 Nullius 原始作业。逐题核对 `result.json` 和 `verifier/score.json`，区分执行故障和判分器给出的零分。`summary.json` 在每个客户端结束后写入，列出实得均分、已判分题数和未判分题号。均分以每个参与者计划的题数为分母，故障或缺失作答按零分计。
 
 ## 原有 CLI 入口
 

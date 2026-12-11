@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PIN = "5abe412bc1778a22e2295f50661ee09fb29920c9"
 BENCH = "trace-challenge100"
 AGENTS = {"codex": "codex@2.12.1", "claude-code": "claude-code@2.1.333",
-          "digitalmate": "digitalmate-main@main"}
+          "digitalmate": "digitalmate-main@main", "dsh": "dsh@0.2.2-rc.5"}
 
 
 def summarize(job, units):
@@ -52,9 +52,12 @@ def main():
     sys.path.insert(0, str(src / "app"))
     from nullius.paths import catalogue_dir
 
-    dm = Path(catalogue_dir()) / "agents/digitalmate-main"
-    if args.participant in ("digitalmate", "all") and not (dm / "agent.json").is_file():
-        parser.error(f"DigitalMate definition missing at {dm}; set NULLIUS_CATALOGUE")
+    agent_dirs = {"digitalmate": Path(catalogue_dir()) / "agents/digitalmate-main",
+                  "dsh": ROOT / "nullius/agents/dsh"}
+    participants = list(AGENTS) if args.participant == "all" else [args.participant]
+    for name in participants:
+        if name in agent_dirs and not (agent_dirs[name] / "agent.json").is_file():
+            parser.error(f"{name} definition missing at {agent_dirs[name]}; set NULLIUS_CATALOGUE")
     manifest = json.loads((ROOT / "tasks/manifest.json").read_text(encoding="utf-8"))
     units = [Path(folder).name for folder in manifest]
     if not args.all_tasks:
@@ -69,9 +72,10 @@ def main():
     catalogue = run / "catalogue"
     (catalogue / "benchmarks").mkdir(parents=True)
     (catalogue / "benchmarks" / BENCH).symlink_to(ROOT / "nullius", target_is_directory=True)
-    if (dm / "agent.json").is_file():
-        (catalogue / "agents").mkdir()
-        (catalogue / "agents/digitalmate-main").symlink_to(dm.resolve(), target_is_directory=True)
+    (catalogue / "agents").mkdir()
+    for path in agent_dirs.values():
+        if (path / "agent.json").is_file():
+            (catalogue / "agents" / path.name).symlink_to(path.resolve(), target_is_directory=True)
     env = dict(os.environ, PYTHONPATH=str(src / "app"), NULLIUS_CATALOGUE=str(catalogue))
     cli = [sys.executable, "-m", "nullius", "standard"]
     print(f"Run directory: {run}", flush=True)
@@ -84,7 +88,6 @@ def main():
     common += ["--units", str(unit_file)]
     if live:
         common += ["--backend", "container", "--model", args.model, "--provider", args.provider]
-    participants = list(AGENTS) if args.participant == "all" else [args.participant]
     revision = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], text=True, capture_output=True)
     plan = {"nullius": PIN, "benchmark": BENCH, "dataset": "frozen",
             "trace_bench": revision.stdout.strip() if revision.returncode == 0 else None,

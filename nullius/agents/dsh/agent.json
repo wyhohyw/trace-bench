@@ -1,0 +1,39 @@
+{
+  "schema": "nullius.agent/v1",
+  "key": "dsh",
+  "label": "DeepSeek Harness",
+  "company": "DeepSeek",
+  "summary": "Upstream DeepSeek Harness ACP profile.",
+  "upstream": {
+    "package": "@deepseek-ai/dsh",
+    "version": "0.2.2-rc.5",
+    "license": "MIT"
+  },
+  "install": {
+    "npm": [
+      "node@24.13.0",
+      "@deepseek-ai/dsh@0.2.2-rc.5"
+    ]
+  },
+  "start": {
+    "acp": [
+      "{install}/node_modules/.bin/node",
+      "{install}/node_modules/.bin/dsh",
+      "--profile",
+      "acp"
+    ]
+  },
+  "model": {
+    "apis": [
+      "chat"
+    ],
+    "env": {
+      "DSH_HOME": "{home}/.dsh",
+      "NULLIUS_RELAY_KEY": "{key}",
+      "DSH_TELEMETRY_DISABLED": "1"
+    },
+    "files": {
+      "{home}/.dsh/cordis.patch.yml": "relay.yml"
+    }
+  }
+}

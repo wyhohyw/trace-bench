@@ -1,0 +1,15 @@
+- id: llm-pi-ai
+  config:
+    providers:
+      nullius:
+        apiKeyEnv: NULLIUS_RELAY_KEY
+        api: openai-completions
+        baseURL: "{base_url}"
+        compat:
+          thinkingFormat: deepseek
+        models:
+          - id: "{model}"
+- id: acp
+  config:
+    provider: nullius
+    model: "{model}"
