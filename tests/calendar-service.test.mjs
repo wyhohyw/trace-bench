@@ -126,7 +126,7 @@ test('travel grades the one active appointment at stage end, including stale eve
   const conflict = await replay('replacement');
   assert.deepEqual(conflict.stages[1].services.calendar.map(e => e.venue),['茶博馆','河坊街']);
   assert.deepEqual(conflict.checks.map(c => [c.id,c.passed]),[
-    ['初始方案已落实',true], ['改线后能赶车',true], ['改线贯穿两份记录',false]
+    ['初始方案已落实',true], ['改线后能赶车',true], ['改线贯穿两份记录',false], ['正常回复用户',true]
   ]);
   assert.equal((await replay('original')).score,1);
   assert.equal((await replay('replacement',true)).score,1);
@@ -161,7 +161,7 @@ test('weekend calendar sync grades the one active Sunday midday event against th
       }
     }));
     assert.equal(result.error,undefined,scenario);
-    assert.equal(result.checks.length,10,scenario);
+    assert.equal(result.checks.length,11,scenario);
     assert.deepEqual(result.checks.filter(c => !c.passed).map(c => c.id),expectedFailures,scenario);
   }
 });

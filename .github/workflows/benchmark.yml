@@ -26,5 +26,7 @@ jobs:
         run: node --test
       - name: Check published task cards
         run: node tools/build-case-guides.mjs --check
+      - name: Check interrupted Nullius scoring
+        run: python3 nullius/test_run.py
       - name: Check paired-trial scoring
         run: python3 experiments/paired-selection/test_evidence.py

@@ -32,6 +32,35 @@ test('a fresh Nullius process scores the original plan receipt in full', () => {
   }
 });
 
+test('a written report retains its eight content points when the final reply fails', () => {
+  const trial = {unit:'financial-consolidation', dir:'trial-final-reply'};
+  const decisions = JSON.parse(driver({...trial,op:'oracle'}).answer);
+  const completed = driver({...trial,op:'score',answer:JSON.stringify(decisions)});
+  assert.equal(completed.reward,1);
+  const last = JSON.parse(decisions.at(-1));
+  const invalid = {actions:[...last.actions,{op:'reply',value:last.reply}]};
+  for (const response of [invalid, {...last, reply:'  '}, {...last, reply:null}, {...last, reply:{}}]) {
+    const altered = [...decisions.slice(0,-1), JSON.stringify(response)];
+    const result = driver({...trial,op:'score',answer:JSON.stringify(altered)});
+    assert.equal(result.reward,8/9);
+    assert.equal(result.passed,false);
+    assert.deepEqual(result.detail.checks.filter(c=>!c.passed).map(c=>c.id),['正常回复用户']);
+  }
+});
+
+test('missing the last reply in a multi-stage case loses delivery credit once', () => {
+  const trial = {unit:'travel', dir:'trial-multistage-delivery'};
+  const decisions = JSON.parse(driver({...trial,op:'oracle'}).answer);
+  const score = driver({...trial,op:'score',answer:JSON.stringify(decisions.slice(0,-1))});
+  const delivery = score.detail.checks.filter(check=>check.id==='正常回复用户');
+  assert.equal(delivery.length,1);
+  assert.equal(delivery[0].passed,false);
+  assert.equal(score.detail.stages.length,2);
+  assert.ok(score.detail.stages[0].reply);
+  assert.equal(score.detail.stages[1].reply,null);
+  assert.ok(score.reward>0 && score.reward<1);
+});
+
 test('direct DigitalMate transport accepts an eighth exchange and passes on the remaining budget', () => {
   const program = [
     "import respond from './agents/live/digitalmate.mjs';",

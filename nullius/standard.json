@@ -37,7 +37,7 @@
   },
   "score": {
     "kind": "score",
-    "says": "Unweighted fraction of original per-task checks, with original full-pass flag."
+    "says": "Unweighted fraction of task checks, including one point for delivering a nonempty reply in every triggered stage."
   },
   "limits": {
     "turn_seconds": 900,

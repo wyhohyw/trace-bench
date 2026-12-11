@@ -1,0 +1,31 @@
+{
+  "schema": "nullius.proofs/v1",
+  "kind": "agent",
+  "key": "dsh",
+  "versions": {
+    "0.2.2-rc.5": {
+      "offers": [
+        "agent.task/v1",
+        "agent.conversation/v1"
+      ],
+      "proven": {
+        "agent.task/v1": {
+          "passed": "3/3",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "provider": "custom",
+          "version": "0.2.2-rc.5",
+          "kit_version": 1,
+          "backend": "container"
+        },
+        "agent.conversation/v1": {
+          "passed": "2/2",
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "provider": "custom",
+          "version": "0.2.2-rc.5",
+          "kit_version": 1,
+          "backend": "container"
+        }
+      }
+    }
+  }
+}
