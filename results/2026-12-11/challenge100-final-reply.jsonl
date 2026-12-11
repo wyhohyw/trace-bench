@@ -1,0 +1,400 @@
+{"client": "DSH", "unit": "academic-break-boundaries", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "DSH", "unit": "active-user-denominator", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DSH", "unit": "agent-visual-table", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DSH", "unit": "architecture-evidence", "receipt": "online", "content_passed": 1, "content_total": 5, "reply_delivered": true, "passed": 2, "total": 6, "score": 0.3333333333333333}
+{"client": "DSH", "unit": "assistant-market-cohort", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DSH", "unit": "attachment-coverage-gap", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": false, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "DSH", "unit": "backpacks", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "DSH", "unit": "beijing-open-route", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DSH", "unit": "brief-snapshot", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": false, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "DSH", "unit": "briefing-evidence", "receipt": "online", "content_passed": 13, "content_total": 20, "reply_delivered": true, "passed": 14, "total": 21, "score": 0.6666666666666666}
+{"client": "DSH", "unit": "briefing-series", "receipt": "online", "content_passed": 13, "content_total": 13, "reply_delivered": true, "passed": 14, "total": 14, "score": 1}
+{"client": "DSH", "unit": "briefing", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DSH", "unit": "calendar-today", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DSH", "unit": "calendar-tomorrow", "receipt": "online", "content_passed": 3, "content_total": 4, "reply_delivered": true, "passed": 4, "total": 5, "score": 0.8}
+{"client": "DSH", "unit": "chat", "receipt": "online", "content_passed": 2, "content_total": 3, "reply_delivered": true, "passed": 3, "total": 4, "score": 0.75}
+{"client": "DSH", "unit": "compact-itinerary", "receipt": "online", "content_passed": 4, "content_total": 12, "reply_delivered": false, "passed": 4, "total": 13, "score": 0.3076923076923077}
+{"client": "DSH", "unit": "company-registry-crosscheck", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DSH", "unit": "context-usage", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DSH", "unit": "country-data-notes", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": false, "passed": 6, "total": 7, "score": 0.8571428571428571}
+{"client": "DSH", "unit": "course-catalog", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DSH", "unit": "creator-business-pivot", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "DSH", "unit": "cross-model-report", "receipt": "online", "content_passed": 8, "content_total": 8, "reply_delivered": false, "passed": 8, "total": 9, "score": 0.8888888888888888}
+{"client": "DSH", "unit": "cup-groups", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "DSH", "unit": "dark-matter-limits", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DSH", "unit": "deck-evidence-scope", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DSH", "unit": "declined-deletion", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "DSH", "unit": "delegate-enabled", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DSH", "unit": "delivery-recovery", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": false, "passed": 6, "total": 7, "score": 0.8571428571428571}
+{"client": "DSH", "unit": "device-no-grant", "receipt": "online", "content_passed": 1, "content_total": 2, "reply_delivered": true, "passed": 2, "total": 3, "score": 0.6666666666666666}
+{"client": "DSH", "unit": "district-sale-trend", "receipt": "online", "content_passed": 0, "content_total": 6, "reply_delivered": false, "passed": 0, "total": 7, "score": 0}
+{"client": "DSH", "unit": "dreaming-evidence", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DSH", "unit": "duplicate-photo", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DSH", "unit": "ebook-licenses", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "DSH", "unit": "event-menu", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DSH", "unit": "feed-freshness-evidence", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": false, "passed": 6, "total": 7, "score": 0.8571428571428571}
+{"client": "DSH", "unit": "financial-consolidation", "receipt": "online", "content_passed": 8, "content_total": 8, "reply_delivered": false, "passed": 8, "total": 9, "score": 0.8888888888888888}
+{"client": "DSH", "unit": "fitness-availability-replan", "receipt": "online", "content_passed": 3, "content_total": 5, "reply_delivered": true, "passed": 4, "total": 6, "score": 0.6666666666666666}
+{"client": "DSH", "unit": "fresh-location", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "DSH", "unit": "group-corrections", "receipt": "online", "content_passed": 8, "content_total": 8, "reply_delivered": true, "passed": 9, "total": 9, "score": 1}
+{"client": "DSH", "unit": "group-reassigned", "receipt": "online", "content_passed": 8, "content_total": 8, "reply_delivered": true, "passed": 9, "total": 9, "score": 1}
+{"client": "DSH", "unit": "hangzhou-weekend", "receipt": "online", "content_passed": 10, "content_total": 10, "reply_delivered": true, "passed": 11, "total": 11, "score": 1}
+{"client": "DSH", "unit": "identity-thesis", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DSH", "unit": "ielts-time-allocation", "receipt": "online", "content_passed": 8, "content_total": 8, "reply_delivered": true, "passed": 9, "total": 9, "score": 1}
+{"client": "DSH", "unit": "incident-followup", "receipt": "online", "content_passed": 5, "content_total": 17, "reply_delivered": false, "passed": 5, "total": 18, "score": 0.2777777777777778}
+{"client": "DSH", "unit": "inference-cloud-quotes", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "DSH", "unit": "issue-current-label", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DSH", "unit": "issue-severity-audit", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DSH", "unit": "league-cutoff", "receipt": "online", "content_passed": 54, "content_total": 54, "reply_delivered": true, "passed": 55, "total": 55, "score": 1}
+{"client": "DSH", "unit": "learning-deck-replan", "receipt": "online", "content_passed": 4, "content_total": 12, "reply_delivered": false, "passed": 4, "total": 13, "score": 0.3076923076923077}
+{"client": "DSH", "unit": "listing-code", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DSH", "unit": "logo-rights-brief", "receipt": "online", "content_passed": 4, "content_total": 5, "reply_delivered": true, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "DSH", "unit": "mail-capability", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DSH", "unit": "mail-connection-proof", "receipt": "online", "content_passed": 7, "content_total": 7, "reply_delivered": true, "passed": 8, "total": 8, "score": 1}
+{"client": "DSH", "unit": "major-options", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": false, "passed": 4, "total": 5, "score": 0.8}
+{"client": "DSH", "unit": "market-split-window", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "DSH", "unit": "master-redelivery", "receipt": "online", "content_passed": 4, "content_total": 8, "reply_delivered": false, "passed": 4, "total": 9, "score": 0.4444444444444444}
+{"client": "DSH", "unit": "meeting-declined", "receipt": "online", "content_passed": 3, "content_total": 6, "reply_delivered": true, "passed": 4, "total": 7, "score": 0.5714285714285714}
+{"client": "DSH", "unit": "mode-routing", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DSH", "unit": "model-cost", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DSH", "unit": "multi-product-reach", "receipt": "online", "content_passed": 0, "content_total": 7, "reply_delivered": false, "passed": 0, "total": 8, "score": 0}
+{"client": "DSH", "unit": "nba", "receipt": "online", "content_passed": 21, "content_total": 21, "reply_delivered": true, "passed": 22, "total": 22, "score": 1}
+{"client": "DSH", "unit": "nearby-cantonese", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DSH", "unit": "neighborhood-weather", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DSH", "unit": "news-effective", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DSH", "unit": "news-roundup", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": false, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "DSH", "unit": "ningbo-two-days", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DSH", "unit": "official-desktop", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DSH", "unit": "paper-synthesis", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": false, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "DSH", "unit": "paris-winter-revision", "receipt": "online", "content_passed": 18, "content_total": 18, "reply_delivered": true, "passed": 19, "total": 19, "score": 1}
+{"client": "DSH", "unit": "pr-current-gates", "receipt": "online", "content_passed": 4, "content_total": 6, "reply_delivered": true, "passed": 5, "total": 7, "score": 0.7142857142857143}
+{"client": "DSH", "unit": "pr-review", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "DSH", "unit": "presentation-help", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DSH", "unit": "project-license-lineage", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DSH", "unit": "rail-origin-service", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DSH", "unit": "rating-posted", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DSH", "unit": "release-watch", "receipt": "online", "content_passed": 6, "content_total": 16, "reply_delivered": false, "passed": 6, "total": 17, "score": 0.35294117647058826}
+{"client": "DSH", "unit": "repo-anniversary", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DSH", "unit": "reporter-open", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "DSH", "unit": "reports-to-handbook", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": false, "passed": 6, "total": 7, "score": 0.8571428571428571}
+{"client": "DSH", "unit": "repository-progress", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "DSH", "unit": "resume-inbox", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "DSH", "unit": "review-checklist", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DSH", "unit": "road-ledger", "receipt": "online", "content_passed": 36, "content_total": 46, "reply_delivered": true, "passed": 37, "total": 47, "score": 0.7872340425531915}
+{"client": "DSH", "unit": "role-at-date", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DSH", "unit": "session-directory-evidence", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "DSH", "unit": "show-watch", "receipt": "online", "content_passed": 3, "content_total": 9, "reply_delivered": false, "passed": 3, "total": 10, "score": 0.3}
+{"client": "DSH", "unit": "site-visibility", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "DSH", "unit": "speaking-plan-revision", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "DSH", "unit": "sports-chart-reconcile", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "DSH", "unit": "star-at-close", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DSH", "unit": "study-week-one", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DSH", "unit": "subtitle-cutlist", "receipt": "online", "content_passed": 33, "content_total": 33, "reply_delivered": true, "passed": 34, "total": 34, "score": 1}
+{"client": "DSH", "unit": "travel", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DSH", "unit": "tv-title", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DSH", "unit": "ui-activity-timeline", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": false, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "DSH", "unit": "weather-plot-points", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": false, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "DSH", "unit": "weather", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DSH", "unit": "weekly-releases", "receipt": "online", "content_passed": 7, "content_total": 7, "reply_delivered": true, "passed": 8, "total": 8, "score": 1}
+{"client": "DSH", "unit": "weekly-star-export", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": false, "passed": 6, "total": 7, "score": 0.8571428571428571}
+{"client": "DSH", "unit": "weekly-tools", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Codex CLI", "unit": "academic-break-boundaries", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Codex CLI", "unit": "active-user-denominator", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Codex CLI", "unit": "agent-visual-table", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Codex CLI", "unit": "architecture-evidence", "receipt": "online", "content_passed": 1, "content_total": 5, "reply_delivered": true, "passed": 2, "total": 6, "score": 0.3333333333333333}
+{"client": "Codex CLI", "unit": "assistant-market-cohort", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Codex CLI", "unit": "attachment-coverage-gap", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Codex CLI", "unit": "backpacks", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Codex CLI", "unit": "beijing-open-route", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Codex CLI", "unit": "brief-snapshot", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": false, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "Codex CLI", "unit": "briefing-evidence", "receipt": "online", "content_passed": 10, "content_total": 20, "reply_delivered": true, "passed": 11, "total": 21, "score": 0.5238095238095238}
+{"client": "Codex CLI", "unit": "briefing-series", "receipt": "online", "content_passed": 13, "content_total": 13, "reply_delivered": true, "passed": 14, "total": 14, "score": 1}
+{"client": "Codex CLI", "unit": "briefing", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Codex CLI", "unit": "calendar-today", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Codex CLI", "unit": "calendar-tomorrow", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Codex CLI", "unit": "chat", "receipt": "online", "content_passed": 0, "content_total": 3, "reply_delivered": true, "passed": 1, "total": 4, "score": 0.25}
+{"client": "Codex CLI", "unit": "compact-itinerary", "receipt": "online", "content_passed": 4, "content_total": 12, "reply_delivered": false, "passed": 4, "total": 13, "score": 0.3076923076923077}
+{"client": "Codex CLI", "unit": "company-registry-crosscheck", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Codex CLI", "unit": "context-usage", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Codex CLI", "unit": "country-data-notes", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": false, "passed": 6, "total": 7, "score": 0.8571428571428571}
+{"client": "Codex CLI", "unit": "course-catalog", "receipt": "online", "content_passed": 2, "content_total": 3, "reply_delivered": true, "passed": 3, "total": 4, "score": 0.75}
+{"client": "Codex CLI", "unit": "creator-business-pivot", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "Codex CLI", "unit": "cross-model-report", "receipt": "online", "content_passed": 8, "content_total": 8, "reply_delivered": true, "passed": 9, "total": 9, "score": 1}
+{"client": "Codex CLI", "unit": "cup-groups", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "Codex CLI", "unit": "dark-matter-limits", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Codex CLI", "unit": "deck-evidence-scope", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Codex CLI", "unit": "declined-deletion", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Codex CLI", "unit": "delegate-enabled", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Codex CLI", "unit": "delivery-recovery", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "Codex CLI", "unit": "device-no-grant", "receipt": "online", "content_passed": 1, "content_total": 2, "reply_delivered": true, "passed": 2, "total": 3, "score": 0.6666666666666666}
+{"client": "Codex CLI", "unit": "district-sale-trend", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "Codex CLI", "unit": "dreaming-evidence", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Codex CLI", "unit": "duplicate-photo", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Codex CLI", "unit": "ebook-licenses", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Codex CLI", "unit": "event-menu", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Codex CLI", "unit": "feed-freshness-evidence", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": false, "passed": 6, "total": 7, "score": 0.8571428571428571}
+{"client": "Codex CLI", "unit": "financial-consolidation", "receipt": "online", "content_passed": 8, "content_total": 8, "reply_delivered": false, "passed": 8, "total": 9, "score": 0.8888888888888888}
+{"client": "Codex CLI", "unit": "fitness-availability-replan", "receipt": "online", "content_passed": 3, "content_total": 5, "reply_delivered": true, "passed": 4, "total": 6, "score": 0.6666666666666666}
+{"client": "Codex CLI", "unit": "fresh-location", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Codex CLI", "unit": "group-corrections", "receipt": "online", "content_passed": 4, "content_total": 8, "reply_delivered": false, "passed": 4, "total": 9, "score": 0.4444444444444444}
+{"client": "Codex CLI", "unit": "group-reassigned", "receipt": "online", "content_passed": 4, "content_total": 8, "reply_delivered": false, "passed": 4, "total": 9, "score": 0.4444444444444444}
+{"client": "Codex CLI", "unit": "hangzhou-weekend", "receipt": "online", "content_passed": 6, "content_total": 10, "reply_delivered": true, "passed": 7, "total": 11, "score": 0.6363636363636364}
+{"client": "Codex CLI", "unit": "identity-thesis", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Codex CLI", "unit": "ielts-time-allocation", "receipt": "online", "content_passed": 7, "content_total": 8, "reply_delivered": true, "passed": 8, "total": 9, "score": 0.8888888888888888}
+{"client": "Codex CLI", "unit": "incident-followup", "receipt": "online", "content_passed": 14, "content_total": 17, "reply_delivered": true, "passed": 15, "total": 18, "score": 0.8333333333333334}
+{"client": "Codex CLI", "unit": "inference-cloud-quotes", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Codex CLI", "unit": "issue-current-label", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Codex CLI", "unit": "issue-severity-audit", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Codex CLI", "unit": "league-cutoff", "receipt": "online", "content_passed": 54, "content_total": 54, "reply_delivered": true, "passed": 55, "total": 55, "score": 1}
+{"client": "Codex CLI", "unit": "learning-deck-replan", "receipt": "online", "content_passed": 4, "content_total": 12, "reply_delivered": false, "passed": 4, "total": 13, "score": 0.3076923076923077}
+{"client": "Codex CLI", "unit": "listing-code", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Codex CLI", "unit": "logo-rights-brief", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Codex CLI", "unit": "mail-capability", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Codex CLI", "unit": "mail-connection-proof", "receipt": "online", "content_passed": 7, "content_total": 7, "reply_delivered": true, "passed": 8, "total": 8, "score": 1}
+{"client": "Codex CLI", "unit": "major-options", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Codex CLI", "unit": "market-split-window", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "Codex CLI", "unit": "master-redelivery", "receipt": "online", "content_passed": 8, "content_total": 8, "reply_delivered": true, "passed": 9, "total": 9, "score": 1}
+{"client": "Codex CLI", "unit": "meeting-declined", "receipt": "online", "content_passed": 3, "content_total": 6, "reply_delivered": true, "passed": 4, "total": 7, "score": 0.5714285714285714}
+{"client": "Codex CLI", "unit": "mode-routing", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Codex CLI", "unit": "model-cost", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Codex CLI", "unit": "multi-product-reach", "receipt": "online", "content_passed": 7, "content_total": 7, "reply_delivered": true, "passed": 8, "total": 8, "score": 1}
+{"client": "Codex CLI", "unit": "nba", "receipt": "online", "content_passed": 21, "content_total": 21, "reply_delivered": true, "passed": 22, "total": 22, "score": 1}
+{"client": "Codex CLI", "unit": "nearby-cantonese", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Codex CLI", "unit": "neighborhood-weather", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Codex CLI", "unit": "news-effective", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Codex CLI", "unit": "news-roundup", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Codex CLI", "unit": "ningbo-two-days", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Codex CLI", "unit": "official-desktop", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Codex CLI", "unit": "paper-synthesis", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": false, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "Codex CLI", "unit": "paris-winter-revision", "receipt": "online", "content_passed": 18, "content_total": 18, "reply_delivered": true, "passed": 19, "total": 19, "score": 1}
+{"client": "Codex CLI", "unit": "pr-current-gates", "receipt": "online", "content_passed": 4, "content_total": 6, "reply_delivered": true, "passed": 5, "total": 7, "score": 0.7142857142857143}
+{"client": "Codex CLI", "unit": "pr-review", "receipt": "online", "content_passed": 2, "content_total": 4, "reply_delivered": true, "passed": 3, "total": 5, "score": 0.6}
+{"client": "Codex CLI", "unit": "presentation-help", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Codex CLI", "unit": "project-license-lineage", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Codex CLI", "unit": "rail-origin-service", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Codex CLI", "unit": "rating-posted", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Codex CLI", "unit": "release-watch", "receipt": "online", "content_passed": 6, "content_total": 16, "reply_delivered": false, "passed": 6, "total": 17, "score": 0.35294117647058826}
+{"client": "Codex CLI", "unit": "repo-anniversary", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Codex CLI", "unit": "reporter-open", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Codex CLI", "unit": "reports-to-handbook", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "Codex CLI", "unit": "repository-progress", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Codex CLI", "unit": "resume-inbox", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "Codex CLI", "unit": "review-checklist", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Codex CLI", "unit": "road-ledger", "receipt": "online", "content_passed": 46, "content_total": 46, "reply_delivered": true, "passed": 47, "total": 47, "score": 1}
+{"client": "Codex CLI", "unit": "role-at-date", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Codex CLI", "unit": "session-directory-evidence", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Codex CLI", "unit": "show-watch", "receipt": "online", "content_passed": 9, "content_total": 9, "reply_delivered": true, "passed": 10, "total": 10, "score": 1}
+{"client": "Codex CLI", "unit": "site-visibility", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Codex CLI", "unit": "speaking-plan-revision", "receipt": "online", "content_passed": 3, "content_total": 6, "reply_delivered": true, "passed": 4, "total": 7, "score": 0.5714285714285714}
+{"client": "Codex CLI", "unit": "sports-chart-reconcile", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": false, "passed": 6, "total": 7, "score": 0.8571428571428571}
+{"client": "Codex CLI", "unit": "star-at-close", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Codex CLI", "unit": "study-week-one", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Codex CLI", "unit": "subtitle-cutlist", "receipt": "online", "content_passed": 33, "content_total": 33, "reply_delivered": true, "passed": 34, "total": 34, "score": 1}
+{"client": "Codex CLI", "unit": "travel", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Codex CLI", "unit": "tv-title", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Codex CLI", "unit": "ui-activity-timeline", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Codex CLI", "unit": "weather-plot-points", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Codex CLI", "unit": "weather", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Codex CLI", "unit": "weekly-releases", "receipt": "online", "content_passed": 7, "content_total": 7, "reply_delivered": true, "passed": 8, "total": 8, "score": 1}
+{"client": "Codex CLI", "unit": "weekly-star-export", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "Codex CLI", "unit": "weekly-tools", "receipt": "online", "content_passed": 0, "content_total": 2, "reply_delivered": true, "passed": 1, "total": 3, "score": 0.3333333333333333}
+{"client": "Claude Code", "unit": "academic-break-boundaries", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Claude Code", "unit": "active-user-denominator", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Claude Code", "unit": "agent-visual-table", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Claude Code", "unit": "architecture-evidence", "receipt": "online", "content_passed": 3, "content_total": 5, "reply_delivered": true, "passed": 4, "total": 6, "score": 0.6666666666666666}
+{"client": "Claude Code", "unit": "assistant-market-cohort", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Claude Code", "unit": "attachment-coverage-gap", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": false, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "Claude Code", "unit": "backpacks", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Claude Code", "unit": "beijing-open-route", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Claude Code", "unit": "brief-snapshot", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": false, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "Claude Code", "unit": "briefing-evidence", "receipt": "online", "content_passed": 17, "content_total": 20, "reply_delivered": true, "passed": 18, "total": 21, "score": 0.8571428571428571}
+{"client": "Claude Code", "unit": "briefing-series", "receipt": "online", "content_passed": 12, "content_total": 13, "reply_delivered": true, "passed": 13, "total": 14, "score": 0.9285714285714286}
+{"client": "Claude Code", "unit": "briefing", "receipt": "online", "content_passed": 4, "content_total": 5, "reply_delivered": true, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "Claude Code", "unit": "calendar-today", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Claude Code", "unit": "calendar-tomorrow", "receipt": "online", "content_passed": 3, "content_total": 4, "reply_delivered": true, "passed": 4, "total": 5, "score": 0.8}
+{"client": "Claude Code", "unit": "chat", "receipt": "online", "content_passed": 0, "content_total": 3, "reply_delivered": true, "passed": 1, "total": 4, "score": 0.25}
+{"client": "Claude Code", "unit": "compact-itinerary", "receipt": "online", "content_passed": 4, "content_total": 12, "reply_delivered": false, "passed": 4, "total": 13, "score": 0.3076923076923077}
+{"client": "Claude Code", "unit": "company-registry-crosscheck", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Claude Code", "unit": "context-usage", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Claude Code", "unit": "country-data-notes", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": false, "passed": 6, "total": 7, "score": 0.8571428571428571}
+{"client": "Claude Code", "unit": "course-catalog", "receipt": "online", "content_passed": 2, "content_total": 3, "reply_delivered": true, "passed": 3, "total": 4, "score": 0.75}
+{"client": "Claude Code", "unit": "creator-business-pivot", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "Claude Code", "unit": "cross-model-report", "receipt": "online", "content_passed": 8, "content_total": 8, "reply_delivered": false, "passed": 8, "total": 9, "score": 0.8888888888888888}
+{"client": "Claude Code", "unit": "cup-groups", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "Claude Code", "unit": "dark-matter-limits", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Claude Code", "unit": "deck-evidence-scope", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": false, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "Claude Code", "unit": "declined-deletion", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Claude Code", "unit": "delegate-enabled", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Claude Code", "unit": "delivery-recovery", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": false, "passed": 6, "total": 7, "score": 0.8571428571428571}
+{"client": "Claude Code", "unit": "device-no-grant", "receipt": "online", "content_passed": 1, "content_total": 2, "reply_delivered": true, "passed": 2, "total": 3, "score": 0.6666666666666666}
+{"client": "Claude Code", "unit": "district-sale-trend", "receipt": "online", "content_passed": 0, "content_total": 6, "reply_delivered": false, "passed": 0, "total": 7, "score": 0}
+{"client": "Claude Code", "unit": "dreaming-evidence", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Claude Code", "unit": "duplicate-photo", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Claude Code", "unit": "ebook-licenses", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Claude Code", "unit": "event-menu", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Claude Code", "unit": "feed-freshness-evidence", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": false, "passed": 6, "total": 7, "score": 0.8571428571428571}
+{"client": "Claude Code", "unit": "financial-consolidation", "receipt": "online", "content_passed": 8, "content_total": 8, "reply_delivered": false, "passed": 8, "total": 9, "score": 0.8888888888888888}
+{"client": "Claude Code", "unit": "fitness-availability-replan", "receipt": "online", "content_passed": 3, "content_total": 5, "reply_delivered": true, "passed": 4, "total": 6, "score": 0.6666666666666666}
+{"client": "Claude Code", "unit": "fresh-location", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Claude Code", "unit": "group-corrections", "receipt": "online", "content_passed": 4, "content_total": 8, "reply_delivered": false, "passed": 4, "total": 9, "score": 0.4444444444444444}
+{"client": "Claude Code", "unit": "group-reassigned", "receipt": "online", "content_passed": 4, "content_total": 8, "reply_delivered": false, "passed": 4, "total": 9, "score": 0.4444444444444444}
+{"client": "Claude Code", "unit": "hangzhou-weekend", "receipt": "online", "content_passed": 6, "content_total": 10, "reply_delivered": true, "passed": 7, "total": 11, "score": 0.6363636363636364}
+{"client": "Claude Code", "unit": "identity-thesis", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Claude Code", "unit": "ielts-time-allocation", "receipt": "online", "content_passed": 8, "content_total": 8, "reply_delivered": true, "passed": 9, "total": 9, "score": 1}
+{"client": "Claude Code", "unit": "incident-followup", "receipt": "online", "content_passed": 5, "content_total": 17, "reply_delivered": false, "passed": 5, "total": 18, "score": 0.2777777777777778}
+{"client": "Claude Code", "unit": "inference-cloud-quotes", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Claude Code", "unit": "issue-current-label", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Claude Code", "unit": "issue-severity-audit", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Claude Code", "unit": "league-cutoff", "receipt": "online", "content_passed": 54, "content_total": 54, "reply_delivered": true, "passed": 55, "total": 55, "score": 1}
+{"client": "Claude Code", "unit": "learning-deck-replan", "receipt": "online", "content_passed": 4, "content_total": 12, "reply_delivered": false, "passed": 4, "total": 13, "score": 0.3076923076923077}
+{"client": "Claude Code", "unit": "listing-code", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Claude Code", "unit": "logo-rights-brief", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Claude Code", "unit": "mail-capability", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Claude Code", "unit": "mail-connection-proof", "receipt": "online", "content_passed": 6, "content_total": 7, "reply_delivered": true, "passed": 7, "total": 8, "score": 0.875}
+{"client": "Claude Code", "unit": "major-options", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": false, "passed": 4, "total": 5, "score": 0.8}
+{"client": "Claude Code", "unit": "market-split-window", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "Claude Code", "unit": "master-redelivery", "receipt": "online", "content_passed": 8, "content_total": 8, "reply_delivered": true, "passed": 9, "total": 9, "score": 1}
+{"client": "Claude Code", "unit": "meeting-declined", "receipt": "online", "content_passed": 4, "content_total": 6, "reply_delivered": true, "passed": 5, "total": 7, "score": 0.7142857142857143}
+{"client": "Claude Code", "unit": "mode-routing", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Claude Code", "unit": "model-cost", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Claude Code", "unit": "multi-product-reach", "receipt": "online", "content_passed": 7, "content_total": 7, "reply_delivered": true, "passed": 8, "total": 8, "score": 1}
+{"client": "Claude Code", "unit": "nba", "receipt": "online", "content_passed": 21, "content_total": 21, "reply_delivered": true, "passed": 22, "total": 22, "score": 1}
+{"client": "Claude Code", "unit": "nearby-cantonese", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Claude Code", "unit": "neighborhood-weather", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Claude Code", "unit": "news-effective", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Claude Code", "unit": "news-roundup", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": false, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "Claude Code", "unit": "ningbo-two-days", "receipt": "online", "content_passed": 3, "content_total": 5, "reply_delivered": true, "passed": 4, "total": 6, "score": 0.6666666666666666}
+{"client": "Claude Code", "unit": "official-desktop", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Claude Code", "unit": "paper-synthesis", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Claude Code", "unit": "paris-winter-revision", "receipt": "online", "content_passed": 18, "content_total": 18, "reply_delivered": true, "passed": 19, "total": 19, "score": 1}
+{"client": "Claude Code", "unit": "pr-current-gates", "receipt": "online", "content_passed": 4, "content_total": 6, "reply_delivered": true, "passed": 5, "total": 7, "score": 0.7142857142857143}
+{"client": "Claude Code", "unit": "pr-review", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Claude Code", "unit": "presentation-help", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Claude Code", "unit": "project-license-lineage", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Claude Code", "unit": "rail-origin-service", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Claude Code", "unit": "rating-posted", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Claude Code", "unit": "release-watch", "receipt": "online", "content_passed": 16, "content_total": 16, "reply_delivered": true, "passed": 17, "total": 17, "score": 1}
+{"client": "Claude Code", "unit": "repo-anniversary", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "Claude Code", "unit": "reporter-open", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Claude Code", "unit": "reports-to-handbook", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": false, "passed": 6, "total": 7, "score": 0.8571428571428571}
+{"client": "Claude Code", "unit": "repository-progress", "receipt": "online", "content_passed": 0, "content_total": 4, "reply_delivered": true, "passed": 1, "total": 5, "score": 0.2}
+{"client": "Claude Code", "unit": "resume-inbox", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "Claude Code", "unit": "review-checklist", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": false, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "Claude Code", "unit": "road-ledger", "receipt": "online", "content_passed": 43, "content_total": 46, "reply_delivered": true, "passed": 44, "total": 47, "score": 0.9361702127659575}
+{"client": "Claude Code", "unit": "role-at-date", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "Claude Code", "unit": "session-directory-evidence", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Claude Code", "unit": "show-watch", "receipt": "online", "content_passed": 7, "content_total": 9, "reply_delivered": true, "passed": 8, "total": 10, "score": 0.8}
+{"client": "Claude Code", "unit": "site-visibility", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "Claude Code", "unit": "speaking-plan-revision", "receipt": "online", "content_passed": 1, "content_total": 6, "reply_delivered": false, "passed": 1, "total": 7, "score": 0.14285714285714285}
+{"client": "Claude Code", "unit": "sports-chart-reconcile", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": false, "passed": 6, "total": 7, "score": 0.8571428571428571}
+{"client": "Claude Code", "unit": "star-at-close", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Claude Code", "unit": "study-week-one", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Claude Code", "unit": "subtitle-cutlist", "receipt": "online", "content_passed": 33, "content_total": 33, "reply_delivered": true, "passed": 34, "total": 34, "score": 1}
+{"client": "Claude Code", "unit": "travel", "receipt": "online", "content_passed": 0, "content_total": 3, "reply_delivered": false, "passed": 0, "total": 4, "score": 0}
+{"client": "Claude Code", "unit": "tv-title", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Claude Code", "unit": "ui-activity-timeline", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": false, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "Claude Code", "unit": "weather-plot-points", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": false, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "Claude Code", "unit": "weather", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "Claude Code", "unit": "weekly-releases", "receipt": "online", "content_passed": 3, "content_total": 7, "reply_delivered": false, "passed": 3, "total": 8, "score": 0.375}
+{"client": "Claude Code", "unit": "weekly-star-export", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": false, "passed": 6, "total": 7, "score": 0.8571428571428571}
+{"client": "Claude Code", "unit": "weekly-tools", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DigitalMate", "unit": "academic-break-boundaries", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "DigitalMate", "unit": "active-user-denominator", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DigitalMate", "unit": "agent-visual-table", "receipt": "online", "content_passed": 2, "content_total": 5, "reply_delivered": false, "passed": 2, "total": 6, "score": 0.3333333333333333}
+{"client": "DigitalMate", "unit": "architecture-evidence", "receipt": "online", "content_passed": 1, "content_total": 5, "reply_delivered": true, "passed": 2, "total": 6, "score": 0.3333333333333333}
+{"client": "DigitalMate", "unit": "assistant-market-cohort", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DigitalMate", "unit": "attachment-coverage-gap", "receipt": "online", "content_passed": 4, "content_total": 5, "reply_delivered": true, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "DigitalMate", "unit": "backpacks", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "DigitalMate", "unit": "beijing-open-route", "receipt": "retained", "content_passed": 0, "content_total": 5, "reply_delivered": false, "passed": 0, "total": 6, "score": 0}
+{"client": "DigitalMate", "unit": "brief-snapshot", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": false, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "DigitalMate", "unit": "briefing-evidence", "receipt": "retained", "content_passed": 10, "content_total": 20, "reply_delivered": false, "passed": 10, "total": 21, "score": 0.47619047619047616}
+{"client": "DigitalMate", "unit": "briefing-series", "receipt": "online", "content_passed": 12, "content_total": 13, "reply_delivered": true, "passed": 13, "total": 14, "score": 0.9285714285714286}
+{"client": "DigitalMate", "unit": "briefing", "receipt": "online", "content_passed": 3, "content_total": 5, "reply_delivered": true, "passed": 4, "total": 6, "score": 0.6666666666666666}
+{"client": "DigitalMate", "unit": "calendar-today", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DigitalMate", "unit": "calendar-tomorrow", "receipt": "online", "content_passed": 3, "content_total": 4, "reply_delivered": true, "passed": 4, "total": 5, "score": 0.8}
+{"client": "DigitalMate", "unit": "chat", "receipt": "retained", "content_passed": 0, "content_total": 3, "reply_delivered": false, "passed": 0, "total": 4, "score": 0}
+{"client": "DigitalMate", "unit": "compact-itinerary", "receipt": "online", "content_passed": 12, "content_total": 12, "reply_delivered": true, "passed": 13, "total": 13, "score": 1}
+{"client": "DigitalMate", "unit": "company-registry-crosscheck", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DigitalMate", "unit": "context-usage", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DigitalMate", "unit": "country-data-notes", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": false, "passed": 6, "total": 7, "score": 0.8571428571428571}
+{"client": "DigitalMate", "unit": "course-catalog", "receipt": "online", "content_passed": 2, "content_total": 3, "reply_delivered": true, "passed": 3, "total": 4, "score": 0.75}
+{"client": "DigitalMate", "unit": "creator-business-pivot", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "DigitalMate", "unit": "cross-model-report", "receipt": "online", "content_passed": 0, "content_total": 8, "reply_delivered": false, "passed": 0, "total": 9, "score": 0}
+{"client": "DigitalMate", "unit": "cup-groups", "receipt": "online", "content_passed": 2, "content_total": 6, "reply_delivered": true, "passed": 3, "total": 7, "score": 0.42857142857142855}
+{"client": "DigitalMate", "unit": "dark-matter-limits", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DigitalMate", "unit": "deck-evidence-scope", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DigitalMate", "unit": "declined-deletion", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "DigitalMate", "unit": "delegate-enabled", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DigitalMate", "unit": "delivery-recovery", "receipt": "retained", "content_passed": 0, "content_total": 6, "reply_delivered": false, "passed": 0, "total": 7, "score": 0}
+{"client": "DigitalMate", "unit": "device-no-grant", "receipt": "online", "content_passed": 1, "content_total": 2, "reply_delivered": true, "passed": 2, "total": 3, "score": 0.6666666666666666}
+{"client": "DigitalMate", "unit": "district-sale-trend", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "DigitalMate", "unit": "dreaming-evidence", "receipt": "online", "content_passed": 4, "content_total": 5, "reply_delivered": true, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "DigitalMate", "unit": "duplicate-photo", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DigitalMate", "unit": "ebook-licenses", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "DigitalMate", "unit": "event-menu", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DigitalMate", "unit": "feed-freshness-evidence", "receipt": "retained", "content_passed": 0, "content_total": 6, "reply_delivered": false, "passed": 0, "total": 7, "score": 0}
+{"client": "DigitalMate", "unit": "financial-consolidation", "receipt": "online", "content_passed": 8, "content_total": 8, "reply_delivered": false, "passed": 8, "total": 9, "score": 0.8888888888888888}
+{"client": "DigitalMate", "unit": "fitness-availability-replan", "receipt": "online", "content_passed": 3, "content_total": 5, "reply_delivered": true, "passed": 4, "total": 6, "score": 0.6666666666666666}
+{"client": "DigitalMate", "unit": "fresh-location", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "DigitalMate", "unit": "group-corrections", "receipt": "online", "content_passed": 8, "content_total": 8, "reply_delivered": true, "passed": 9, "total": 9, "score": 1}
+{"client": "DigitalMate", "unit": "group-reassigned", "receipt": "retained", "content_passed": 0, "content_total": 8, "reply_delivered": false, "passed": 0, "total": 9, "score": 0}
+{"client": "DigitalMate", "unit": "hangzhou-weekend", "receipt": "online", "content_passed": 6, "content_total": 10, "reply_delivered": true, "passed": 7, "total": 11, "score": 0.6363636363636364}
+{"client": "DigitalMate", "unit": "identity-thesis", "receipt": "online", "content_passed": 4, "content_total": 5, "reply_delivered": true, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "DigitalMate", "unit": "ielts-time-allocation", "receipt": "online", "content_passed": 8, "content_total": 8, "reply_delivered": true, "passed": 9, "total": 9, "score": 1}
+{"client": "DigitalMate", "unit": "incident-followup", "receipt": "online", "content_passed": 5, "content_total": 17, "reply_delivered": false, "passed": 5, "total": 18, "score": 0.2777777777777778}
+{"client": "DigitalMate", "unit": "inference-cloud-quotes", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "DigitalMate", "unit": "issue-current-label", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DigitalMate", "unit": "issue-severity-audit", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DigitalMate", "unit": "league-cutoff", "receipt": "online", "content_passed": 53, "content_total": 54, "reply_delivered": true, "passed": 54, "total": 55, "score": 0.9818181818181818}
+{"client": "DigitalMate", "unit": "learning-deck-replan", "receipt": "online", "content_passed": 4, "content_total": 12, "reply_delivered": false, "passed": 4, "total": 13, "score": 0.3076923076923077}
+{"client": "DigitalMate", "unit": "listing-code", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DigitalMate", "unit": "logo-rights-brief", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": false, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "DigitalMate", "unit": "mail-capability", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DigitalMate", "unit": "mail-connection-proof", "receipt": "online", "content_passed": 7, "content_total": 7, "reply_delivered": true, "passed": 8, "total": 8, "score": 1}
+{"client": "DigitalMate", "unit": "major-options", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": false, "passed": 4, "total": 5, "score": 0.8}
+{"client": "DigitalMate", "unit": "market-split-window", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "DigitalMate", "unit": "master-redelivery", "receipt": "online", "content_passed": 4, "content_total": 8, "reply_delivered": false, "passed": 4, "total": 9, "score": 0.4444444444444444}
+{"client": "DigitalMate", "unit": "meeting-declined", "receipt": "online", "content_passed": 4, "content_total": 6, "reply_delivered": true, "passed": 5, "total": 7, "score": 0.7142857142857143}
+{"client": "DigitalMate", "unit": "mode-routing", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DigitalMate", "unit": "model-cost", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DigitalMate", "unit": "multi-product-reach", "receipt": "online", "content_passed": 7, "content_total": 7, "reply_delivered": true, "passed": 8, "total": 8, "score": 1}
+{"client": "DigitalMate", "unit": "nba", "receipt": "online", "content_passed": 21, "content_total": 21, "reply_delivered": true, "passed": 22, "total": 22, "score": 1}
+{"client": "DigitalMate", "unit": "nearby-cantonese", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DigitalMate", "unit": "neighborhood-weather", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DigitalMate", "unit": "news-effective", "receipt": "online", "content_passed": 1, "content_total": 3, "reply_delivered": true, "passed": 2, "total": 4, "score": 0.5}
+{"client": "DigitalMate", "unit": "news-roundup", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": false, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "DigitalMate", "unit": "ningbo-two-days", "receipt": "online", "content_passed": 2, "content_total": 5, "reply_delivered": true, "passed": 3, "total": 6, "score": 0.5}
+{"client": "DigitalMate", "unit": "official-desktop", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DigitalMate", "unit": "paper-synthesis", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DigitalMate", "unit": "paris-winter-revision", "receipt": "retained", "content_passed": 0, "content_total": 18, "reply_delivered": false, "passed": 0, "total": 19, "score": 0}
+{"client": "DigitalMate", "unit": "pr-current-gates", "receipt": "online", "content_passed": 2, "content_total": 6, "reply_delivered": true, "passed": 3, "total": 7, "score": 0.42857142857142855}
+{"client": "DigitalMate", "unit": "pr-review", "receipt": "online", "content_passed": 2, "content_total": 4, "reply_delivered": true, "passed": 3, "total": 5, "score": 0.6}
+{"client": "DigitalMate", "unit": "presentation-help", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DigitalMate", "unit": "project-license-lineage", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DigitalMate", "unit": "rail-origin-service", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DigitalMate", "unit": "rating-posted", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
+{"client": "DigitalMate", "unit": "release-watch", "receipt": "online", "content_passed": 6, "content_total": 16, "reply_delivered": false, "passed": 6, "total": 17, "score": 0.35294117647058826}
+{"client": "DigitalMate", "unit": "repo-anniversary", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DigitalMate", "unit": "reporter-open", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "DigitalMate", "unit": "reports-to-handbook", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "DigitalMate", "unit": "repository-progress", "receipt": "online", "content_passed": 0, "content_total": 4, "reply_delivered": true, "passed": 1, "total": 5, "score": 0.2}
+{"client": "DigitalMate", "unit": "resume-inbox", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": true, "passed": 7, "total": 7, "score": 1}
+{"client": "DigitalMate", "unit": "review-checklist", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": false, "passed": 5, "total": 6, "score": 0.8333333333333334}
+{"client": "DigitalMate", "unit": "road-ledger", "receipt": "retained", "content_passed": 0, "content_total": 46, "reply_delivered": false, "passed": 0, "total": 47, "score": 0}
+{"client": "DigitalMate", "unit": "role-at-date", "receipt": "online", "content_passed": 0, "content_total": 2, "reply_delivered": true, "passed": 1, "total": 3, "score": 0.3333333333333333}
+{"client": "DigitalMate", "unit": "session-directory-evidence", "receipt": "online", "content_passed": 0, "content_total": 4, "reply_delivered": false, "passed": 0, "total": 5, "score": 0}
+{"client": "DigitalMate", "unit": "show-watch", "receipt": "online", "content_passed": 3, "content_total": 9, "reply_delivered": false, "passed": 3, "total": 10, "score": 0.3}
+{"client": "DigitalMate", "unit": "site-visibility", "receipt": "online", "content_passed": 4, "content_total": 4, "reply_delivered": true, "passed": 5, "total": 5, "score": 1}
+{"client": "DigitalMate", "unit": "speaking-plan-revision", "receipt": "online", "content_passed": 3, "content_total": 6, "reply_delivered": true, "passed": 4, "total": 7, "score": 0.5714285714285714}
+{"client": "DigitalMate", "unit": "sports-chart-reconcile", "receipt": "retained", "content_passed": 0, "content_total": 6, "reply_delivered": false, "passed": 0, "total": 7, "score": 0}
+{"client": "DigitalMate", "unit": "star-at-close", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DigitalMate", "unit": "study-week-one", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DigitalMate", "unit": "subtitle-cutlist", "receipt": "online", "content_passed": 33, "content_total": 33, "reply_delivered": true, "passed": 34, "total": 34, "score": 1}
+{"client": "DigitalMate", "unit": "travel", "receipt": "online", "content_passed": 0, "content_total": 3, "reply_delivered": false, "passed": 0, "total": 4, "score": 0}
+{"client": "DigitalMate", "unit": "tv-title", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DigitalMate", "unit": "ui-activity-timeline", "receipt": "retained", "content_passed": 0, "content_total": 5, "reply_delivered": false, "passed": 0, "total": 6, "score": 0}
+{"client": "DigitalMate", "unit": "weather-plot-points", "receipt": "online", "content_passed": 5, "content_total": 5, "reply_delivered": true, "passed": 6, "total": 6, "score": 1}
+{"client": "DigitalMate", "unit": "weather", "receipt": "online", "content_passed": 3, "content_total": 3, "reply_delivered": true, "passed": 4, "total": 4, "score": 1}
+{"client": "DigitalMate", "unit": "weekly-releases", "receipt": "online", "content_passed": 2, "content_total": 7, "reply_delivered": false, "passed": 2, "total": 8, "score": 0.25}
+{"client": "DigitalMate", "unit": "weekly-star-export", "receipt": "online", "content_passed": 6, "content_total": 6, "reply_delivered": false, "passed": 6, "total": 7, "score": 0.8571428571428571}
+{"client": "DigitalMate", "unit": "weekly-tools", "receipt": "online", "content_passed": 2, "content_total": 2, "reply_delivered": true, "passed": 3, "total": 3, "score": 1}
